@@ -1,9 +1,13 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { portalCta, type PortalEntryContext } from "@/components/commercial/portalEntryContext";
+import { CONTACT_FALLBACK_URL } from "@/lib/siteConfig";
 
 interface ProximosPassosProps {
-  waHref: string;
+  waHref?: string;
+  entry?: PortalEntryContext;
+  informational?: boolean;
   /** Public contextual message; optional for existing editorial consumers. */
   waMessage?: string;
   onCta?: () => void;
@@ -14,18 +18,19 @@ interface ProximosPassosProps {
 
 const PASSOS_PADRAO = [
   "Reúna as informações da triagem: sintoma, quando começou e o que mudou antes (atualização, queda de energia, líquido, instalação recente).",
-  "Envie essa descrição pelo WhatsApp. A triagem indica a família provável da falha e a modalidade de atendimento (remoto, domicílio ou bancada).",
+  "Use as verificações seguras desta página e anote apenas o que realmente observou. Se precisar de assistência, a triagem pode avaliar a modalidade adequada.",
   "Você recebe o que foi encontrado, o que será feito e o valor antes da execução. Nada é executado sem a sua aprovação.",
 ];
 
 const ATALHOS_PADRAO = [
   { to: "/como-funciona", label: "Como funciona o atendimento" },
   { to: "/precos-e-politicas", label: "Preços e políticas" },
-  { to: "/guia-tecnico-informatica", label: "Guia técnico de informática" },
+  { to: "/glossario", label: "Glossário técnico" },
 ];
 
 export const ProximosPassos = ({
-  waHref,
+  entry,
+  informational = false,
   waMessage,
   onCta,
   ctaLocation = "proximos_passos",
@@ -45,11 +50,14 @@ export const ProximosPassos = ({
       ))}
     </ol>
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-      <Button asChild size="lg" className="min-h-14">
-        <a href={waHref} onClick={onCta} data-cta-location={ctaLocation} data-wa-funnel={waMessage ? "required" : undefined} data-wa-message={waMessage}>
-          <MessageCircle className="mr-2 h-5 w-5" /> Descrever meu caso agora
+      {!informational && <Button asChild size="lg" className="min-h-14">
+        <a {...(entry ? portalCta({ ...entry, ctaLocation }, CONTACT_FALLBACK_URL) : {
+          href: CONTACT_FALLBACK_URL, "data-cta-location": ctaLocation,
+          "data-wa-funnel": "required", "data-wa-message": waMessage,
+        })} onClick={onCta}>
+          <MessageCircle className="mr-2 h-5 w-5" /> Descrever meu caso (opcional)
         </a>
-      </Button>
+      </Button>}
       <div className="flex flex-wrap gap-3">
         {atalhos.map((a) => (
           <Link

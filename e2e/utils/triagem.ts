@@ -122,7 +122,7 @@ export async function avancarAteWhatsApp(page: Page): Promise<string> {
       })
       .catch(() => undefined);
     for (const cb of await dialog.getByRole("checkbox").all()) {
-      if ((await cb.getAttribute("aria-checked")) !== "true") {
+      if (!(await cb.isChecked())) {
         await cb.click({ force: true }).catch(() => undefined);
         await page.waitForTimeout(200);
       }

@@ -229,8 +229,9 @@ export const canonicalEntryAdapter: EntryAdapter = {
     // A recoverable 404 uses the same canonical dialog as every healthy route.
     if (request.context.surface === "error" && request.context.ctaLocation !== "recovery_not_found_entry") return "unavailable";
     const transcript = previous
-      ? [...previous.messages.filter(({ role }) => role === "user").map(({ content }) => content), request.reply].filter(Boolean).join("\n")
-      : [request.description, request.reply].filter(Boolean).join("\n");
+      ? [...previous.messages.filter(({ role }) => role === "user").map(({ content }) => content),
+        ...(request.reportedResults ?? []), request.reply].filter(Boolean).join("\n")
+      : [request.description, ...(request.reportedResults ?? []), request.reply].filter(Boolean).join("\n");
     if (!previous && !transcript.trim()) {
       // Manual entry without a relato uses the existing contextual route preset.
       // Only static context is emitted, never visitor input.

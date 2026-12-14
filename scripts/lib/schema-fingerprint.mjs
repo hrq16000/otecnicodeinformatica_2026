@@ -18,12 +18,18 @@
  * declarada aqui e revisada manualmente.
  */
 import { createHash } from "node:crypto";
+import { JSDOM } from "jsdom";
 
 /** Campos legitimamente voláteis entre builds (não semânticos). */
 export const CAMPOS_VOLATEIS = new Set([]);
 
 /** Arrays cuja ordem É semântica e por isso nunca são reordenados. */
-const ORDEM_SEMANTICA = new Set(["itemListElement", "mainEntity", "step", "itemListOrder"]);
+const ORDEM_SEMANTICA = new Set([
+  "itemListElement",
+  "mainEntity",
+  "step",
+  "itemListOrder",
+]);
 
 export function extrairBlocosJsonLd(html) {
   return [
@@ -90,7 +96,10 @@ export function tiposDoGrafo(grafo) {
 export function schemaFingerprint(html) {
   const grafo = normalizarGrafo(html);
   return {
-    fingerprint: createHash("sha256").update(JSON.stringify(grafo)).digest("hex").slice(0, 16),
+    fingerprint: createHash("sha256")
+      .update(JSON.stringify(grafo))
+      .digest("hex")
+      .slice(0, 16),
     blocos: extrairBlocosJsonLd(html).length,
     nos: grafo.length,
     tipos: tiposDoGrafo(grafo),
@@ -98,32 +107,56 @@ export function schemaFingerprint(html) {
   };
 }
 
-const semTags = (s) =>
-  s
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/\s+/g, " ")
-    .trim();
+// Os elementos decorativos e conteúdo explicitamente oculto não são itens
+// semânticos da FAQ/trilha. O DOM é lido sem executar scripts.
+const OCULTO =
+  '[hidden], [aria-hidden="true" i], script, style, template, noscript';
+const oculto = (el) => Boolean(el.closest(OCULTO));
 
-/** Perguntas de FAQ VISÍVEIS no HTML (bloco <details><summary>). */
-export function faqVisivel(html) {
-  // Escopo: apenas a seção marcada com data-faq-visivel (o índice do artigo
-  // também usa <details>/<summary> e não é FAQ).
-  const secao = String(html).match(/<section[^>]*data-faq-visivel[^>]*>([\s\S]*?)<\/section>/i)?.[1];
-  const alvo = secao ?? "";
+function textoVisivel(el) {
+  const copia = el.cloneNode(true);
+  copia.querySelectorAll(OCULTO).forEach((filho) => filho.remove());
+  return copia.textContent.replace(/\s+/g, " ").trim();
+}
+
+/** FAQ do accordion e FAQ incorporada ao corpo editorial. */
+function faqDoDom(dom) {
   const perguntas = [];
-  for (const m of alvo.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
-    const texto = semTags(m[1]).replace(/\s*\+$/, "").trim();
+
+  // O índice também usa details/summary: somente o bloco marcado é FAQ.
+  for (const summary of dom.querySelectorAll(
+    "section[data-faq-visivel] summary",
+  )) {
+    if (oculto(summary)) continue;
+    const texto = textoVisivel(summary);
     if (texto) perguntas.push(texto);
+  }
+
+  // Mesmo contrato do extractEmbeddedFaq: H2 "Perguntas frequentes" e
+  // H3 irmãos até o próximo H2 do corpo do artigo, sem inferir do JSON-LD.
+  for (const artigo of dom.querySelectorAll("article")) {
+    if (oculto(artigo)) continue;
+    const headings = [...artigo.children];
+    const inicio = headings.findIndex(
+      (el) =>
+        el.tagName === "H2" &&
+        !oculto(el) &&
+        textoVisivel(el).toLocaleLowerCase("pt-BR") === "perguntas frequentes",
+    );
+    if (inicio < 0) continue;
+    for (const el of headings.slice(inicio + 1)) {
+      if (el.tagName === "H2") break;
+      if (el.tagName !== "H3" || oculto(el)) continue;
+      const texto = textoVisivel(el);
+      if (texto) perguntas.push(texto);
+    }
   }
   return perguntas;
 }
 
+export function faqVisivel(html) {
+  return faqDoDom(JSDOM.fragment(String(html)));
+}
 
 /** Perguntas declaradas no FAQPage do SSR. */
 export function faqSchema(grafo) {
@@ -132,20 +165,29 @@ export function faqSchema(grafo) {
     return (Array.isArray(t) ? t : [t]).includes("FAQPage");
   });
   if (!no) return null;
-  const entidades = Array.isArray(no.mainEntity) ? no.mainEntity : no.mainEntity ? [no.mainEntity] : [];
+  const entidades = Array.isArray(no.mainEntity)
+    ? no.mainEntity
+    : no.mainEntity
+      ? [no.mainEntity]
+      : [];
   return entidades.map((q) => ({
     q: String(q?.name ?? "").trim(),
     a: String(q?.acceptedAnswer?.text ?? "").trim(),
   }));
 }
 
-/** Itens do breadcrumb VISÍVEL (nav aria-label="Breadcrumb"). */
-export function breadcrumbVisivel(html) {
-  const nav = String(html).match(/<nav[^>]*aria-label=["']Breadcrumb["'][\s\S]*?<\/nav>/i)?.[0];
-  if (!nav) return [];
-  return [...nav.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
-    .map((m) => semTags(m[1]))
+/** Itens semânticos do breadcrumb visível, sem separadores aria-hidden. */
+function breadcrumbDoDom(dom) {
+  const nav = dom.querySelector('nav[aria-label="breadcrumb" i]');
+  if (!nav || oculto(nav)) return [];
+  return [...nav.querySelectorAll("li")]
+    .filter((el) => !oculto(el))
+    .map(textoVisivel)
     .filter(Boolean);
+}
+
+export function breadcrumbVisivel(html) {
+  return breadcrumbDoDom(JSDOM.fragment(String(html)));
 }
 
 /** Itens do BreadcrumbList no SSR. */
@@ -156,7 +198,10 @@ export function breadcrumbSchema(grafo) {
   });
   if (!no) return null;
   const itens = Array.isArray(no.itemListElement) ? no.itemListElement : [];
-  return itens.map((i) => ({ name: String(i?.name ?? "").trim(), item: i?.item ?? null }));
+  return itens.map((i) => ({
+    name: String(i?.name ?? "").trim(),
+    item: i?.item ?? null,
+  }));
 }
 
 /** Nó de artigo (Article/TechArticle/BlogPosting), quando existir. */
@@ -165,7 +210,9 @@ export function artigoDoGrafo(grafo) {
     grafo.find((n) => {
       const t = n["@type"];
       const lista = Array.isArray(t) ? t : [t];
-      return lista.some((x) => ["Article", "TechArticle", "BlogPosting", "HowTo"].includes(x));
+      return lista.some((x) =>
+        ["Article", "TechArticle", "BlogPosting", "HowTo"].includes(x),
+      );
     }) ?? null
   );
 }
@@ -173,11 +220,12 @@ export function artigoDoGrafo(grafo) {
 /** Relatório completo de uma página, pronto para diff entre runs/builds. */
 export function relatorioDeSchema(html) {
   const fp = schemaFingerprint(html);
+  const dom = JSDOM.fragment(String(html));
   return {
     ...fp,
-    faqVisivel: faqVisivel(html),
+    faqVisivel: faqDoDom(dom),
     faqSchema: faqSchema(fp.grafo),
-    breadcrumbVisivel: breadcrumbVisivel(html),
+    breadcrumbVisivel: breadcrumbDoDom(dom),
     breadcrumbSchema: breadcrumbSchema(fp.grafo),
     artigo: artigoDoGrafo(fp.grafo),
   };

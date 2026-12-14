@@ -1,0 +1,1831 @@
+{
+  "advanceSource": "while (target < currentSteps.length - 1 && currentSteps[target] !== \"terms\" && validateStep(target, current).ok) target++;",
+  "rows": [
+    {
+      "id": "lento",
+      "technicalPrompt": "meu computador desktop liga e inicia normalmente mas esta lento e travando e para em casa em preciso esta semana",
+      "redacted": "Meu computador desktop liga e inicia normalmente, mas está lento e travando. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.",
+      "explicit": {
+        "equipment": "pc",
+        "customerType": "residential",
+        "urgency": "semana",
+        "symptom": "virus-lentidao",
+        "urgencia": "media",
+        "tipo": "desktop",
+        "liga": "liga-normal",
+        "servicoSlug": "computador-lento"
+      },
+      "directEntry": {
+        "fields": {
+          "liga": "liga-normal",
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "virus-lentidao",
+        "modality": "visita",
+        "category": "computador-lento",
+        "problem": "Remover vírus ou lentidão",
+        "purpose": "virus-lentidao",
+        "functioning": "liga-normal"
+      },
+      "preset": {
+        "equipment": "pc",
+        "source": "cluster_informatica"
+      },
+      "entry": {
+        "fields": {
+          "liga": "liga-normal",
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "virus-lentidao",
+        "modality": "visita",
+        "category": "computador-lento",
+        "problem": "Remover vírus ou lentidão",
+        "purpose": "virus-lentidao",
+        "functioning": "liga-normal"
+      },
+      "locality": {
+        "city": "Curitiba",
+        "uf": "PR",
+        "ibge": "4106902",
+        "neighborhood": "Batel",
+        "label": "Batel, Curitiba"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "estimatedUrgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "modality": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "category": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "problem": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "purpose": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "functioning": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.neighborhood": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "tipo": "desktop",
+          "liga": "liga-normal",
+          "bairro": "Batel, Curitiba"
+        },
+        "business": {},
+        "symptom": "virus-lentidao",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu computador desktop liga e inicia normalmente, mas está lento e travando. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Computador lento\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "visita",
+      "adapted": {
+        "input": {
+          "equipment": "pc",
+          "equipmentWorks": true,
+          "serviceId": "manutencao-de-computador",
+          "kind": "maintenance",
+          "modality": "visita",
+          "requestedUrgency": "semana"
+        },
+        "provenance": {
+          "equipment": "triage-explicit",
+          "equipmentWorks": "triage-explicit",
+          "serviceId": "triage-derived",
+          "kind": "triage-derived",
+          "modality": "triage-derived",
+          "requestedUrgency": "triage-explicit"
+        },
+        "hints": {
+          "serviceSlug": null,
+          "equipment": null,
+          "source": null
+        }
+      },
+      "quote": {
+        "version": 1,
+        "status": "manual-assessment",
+        "kind": "maintenance",
+        "serviceSlug": "manutencao-de-computador",
+        "equipment": "pc",
+        "modality": "visita",
+        "complexity": null,
+        "facts": {
+          "requestedUrgency": "semana",
+          "coverage": null,
+          "localMinute": null,
+          "emergency": null,
+          "plannedMinutes": null,
+          "risk": null,
+          "assemblyType": null
+        },
+        "currency": "BRL",
+        "timezone": "America/Sao_Paulo",
+        "reference": null,
+        "items": [
+          {
+            "kind": "labor",
+            "label": "Manutenção técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar manutenção e mão de obra após avaliação."
+          },
+          {
+            "kind": "travel",
+            "label": "Deslocamento",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "kind": "parts",
+            "label": "Peças e componentes",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "materials",
+            "label": "Materiais e licenças",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "consumables",
+            "label": "Consumíveis",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "kind": "logistics",
+            "label": "Logística de coleta e entrega",
+            "status": "not-applicable",
+            "reference": null,
+            "condition": "Sem coleta no escopo informado."
+          },
+          {
+            "kind": "complexity",
+            "label": "Complexidade técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "kind": "risk",
+            "label": "Risco técnico",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          }
+        ],
+        "conditions": [
+          "Os valores anunciados aplicam-se somente ao escopo, horário e aos limites descritos. Urgência, distância, deslocamento e logística de coleta e entrega influenciam o orçamento. Deslocamento excedente, peças, componentes, licenças, materiais e serviços adicionais são informados e aprovados antes da execução.",
+          "Nenhum serviço é executado sem aprovação prévia do valor.",
+          "O prazo é informado no diagnóstico, conforme peça e complexidade.",
+          "Garantia sobre a mão de obra do serviço executado, registrada no orçamento aprovado. Peças seguem a garantia do fornecedor."
+        ],
+        "manualReasons": [
+          {
+            "code": "complexity",
+            "message": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "code": "coverage",
+            "message": "Confirmar cobertura e aplicação da política comercial local; parceiros exigem avaliação própria."
+          },
+          {
+            "code": "risk",
+            "message": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          },
+          {
+            "code": "urgency",
+            "message": "Confirmar a urgência expressamente."
+          },
+          {
+            "code": "maintenance",
+            "message": "Confirmar manutenção e mão de obra após avaliação."
+          },
+          {
+            "code": "travel",
+            "message": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "code": "parts",
+            "message": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "materials",
+            "message": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "consumables",
+            "message": "Identificar consumíveis e respectivos valores quando necessários."
+          }
+        ],
+        "requiresApproval": true
+      },
+      "projection": {
+        "modality": "Visita técnica",
+        "modalityStatus": {
+          "commercial": "Visita técnica — considerada na avaliação; contratação a confirmar.",
+          "availability": "Endereço, deslocamento e disponibilidade da visita a confirmar."
+        }
+      },
+      "failures": [
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "notebook",
+      "technicalPrompt": "meu notebook nao liga sinal de energia e para em casa em preciso esta semana",
+      "redacted": "Meu notebook não liga, nenhum sinal de energia. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.",
+      "explicit": {
+        "equipment": "pc",
+        "customerType": "residential",
+        "urgency": "semana",
+        "symptom": "nao-liga-placa",
+        "urgencia": "alta",
+        "tipo": "notebook",
+        "liga": "nao-liga",
+        "servicoSlug": "computador-nao-liga"
+      },
+      "directEntry": {
+        "fields": {
+          "liga": "nao-liga",
+          "tipo": "notebook"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "alta",
+        "equipment": "pc",
+        "symptom": "nao-liga-placa",
+        "modality": "coleta",
+        "category": "computador-nao-liga",
+        "problem": "Não liga ou possível defeito de placa",
+        "purpose": "nao-liga-placa",
+        "functioning": "nao-liga"
+      },
+      "preset": {
+        "equipment": "pc",
+        "source": "cluster_informatica"
+      },
+      "entry": {
+        "fields": {
+          "liga": "nao-liga",
+          "tipo": "notebook"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "alta",
+        "equipment": "pc",
+        "symptom": "nao-liga-placa",
+        "modality": "coleta",
+        "category": "computador-nao-liga",
+        "problem": "Não liga ou possível defeito de placa",
+        "purpose": "nao-liga-placa",
+        "functioning": "nao-liga"
+      },
+      "locality": {
+        "city": "São José dos Pinhais",
+        "uf": "PR",
+        "ibge": "4125506",
+        "label": "São José dos Pinhais, PR"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "estimatedUrgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "modality": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "category": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "problem": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "purpose": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "functioning": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "tipo": "notebook",
+          "liga": "nao-liga",
+          "bairro": "São José dos Pinhais, PR"
+        },
+        "business": {},
+        "symptom": "nao-liga-placa",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu notebook não liga, nenhum sinal de energia. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Computador não liga\n• Nível de urgência estimado (IA): alta\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "coleta",
+      "adapted": {
+        "input": {
+          "equipment": "notebook",
+          "equipmentWorks": false,
+          "serviceId": "manutencao-de-notebook",
+          "risk": "delicate",
+          "complexity": "complex",
+          "kind": "specialized",
+          "modality": "coleta",
+          "requestedUrgency": "semana"
+        },
+        "provenance": {
+          "equipment": "triage-explicit",
+          "equipmentWorks": "triage-explicit",
+          "serviceId": "triage-derived",
+          "risk": "triage-derived",
+          "complexity": "triage-derived",
+          "kind": "triage-derived",
+          "modality": "triage-derived",
+          "requestedUrgency": "triage-explicit"
+        },
+        "hints": {
+          "serviceSlug": null,
+          "equipment": null,
+          "source": null
+        }
+      },
+      "quote": {
+        "version": 1,
+        "status": "manual-assessment",
+        "kind": "specialized",
+        "serviceSlug": "manutencao-de-notebook",
+        "equipment": "notebook",
+        "modality": "coleta",
+        "complexity": "complex",
+        "facts": {
+          "requestedUrgency": "semana",
+          "coverage": null,
+          "localMinute": null,
+          "emergency": null,
+          "plannedMinutes": null,
+          "risk": "delicate",
+          "assemblyType": null
+        },
+        "currency": "BRL",
+        "timezone": "America/Sao_Paulo",
+        "reference": null,
+        "items": [
+          {
+            "kind": "labor",
+            "label": "Serviço especializado",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar o serviço especializado e seu escopo real."
+          },
+          {
+            "kind": "travel",
+            "label": "Deslocamento",
+            "status": "not-applicable",
+            "reference": null,
+            "condition": "Transporte de retirada e entrega tratado no item de logística."
+          },
+          {
+            "kind": "parts",
+            "label": "Peças e componentes",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "materials",
+            "label": "Materiais e licenças",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "consumables",
+            "label": "Consumíveis",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "kind": "logistics",
+            "label": "Logística de coleta e entrega",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar disponibilidade e logística de coleta e entrega."
+          },
+          {
+            "kind": "complexity",
+            "label": "Complexidade técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "kind": "risk",
+            "label": "Risco técnico",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          }
+        ],
+        "conditions": [
+          "Os valores anunciados aplicam-se somente ao escopo, horário e aos limites descritos. Urgência, distância, deslocamento e logística de coleta e entrega influenciam o orçamento. Deslocamento excedente, peças, componentes, licenças, materiais e serviços adicionais são informados e aprovados antes da execução.",
+          "Nenhum serviço é executado sem aprovação prévia do valor.",
+          "O prazo é informado no diagnóstico, conforme peça e complexidade.",
+          "Garantia sobre a mão de obra do serviço executado, registrada no orçamento aprovado. Peças seguem a garantia do fornecedor."
+        ],
+        "manualReasons": [
+          {
+            "code": "complexity",
+            "message": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "code": "coverage",
+            "message": "Confirmar cobertura e aplicação da política comercial local; parceiros exigem avaliação própria."
+          },
+          {
+            "code": "risk",
+            "message": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          },
+          {
+            "code": "urgency",
+            "message": "Confirmar a urgência expressamente."
+          },
+          {
+            "code": "specialized",
+            "message": "Avaliar o serviço especializado e seu escopo real."
+          },
+          {
+            "code": "parts",
+            "message": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "materials",
+            "message": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "consumables",
+            "message": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "code": "collection",
+            "message": "Confirmar disponibilidade e logística de coleta e entrega."
+          }
+        ],
+        "requiresApproval": true
+      },
+      "projection": {
+        "modality": "Coleta e entrega",
+        "modalityStatus": {
+          "commercial": "Coleta e entrega — considerada na avaliação; contratação a confirmar.",
+          "availability": "Coleta e entrega necessárias para esta triagem; logística, janela e retirada a confirmar."
+        }
+      },
+      "failures": [
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "impressora",
+      "technicalPrompt": "meu computador desktop liga e inicia normalmente mas impressora esta offline e nao imprime e para em casa em preciso esta semana",
+      "redacted": "Meu computador desktop liga e inicia normalmente, mas a impressora está offline e não imprime. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.",
+      "explicit": {
+        "equipment": "pc",
+        "customerType": "residential",
+        "urgency": "semana",
+        "symptom": "impressora-periferico",
+        "urgencia": "media",
+        "tipo": "desktop",
+        "liga": "liga-normal"
+      },
+      "directEntry": {
+        "fields": {
+          "liga": "liga-normal",
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "impressora-periferico",
+        "modality": "visita",
+        "problem": "Configurar impressora ou periférico",
+        "purpose": "impressora-periferico",
+        "functioning": "liga-normal"
+      },
+      "preset": null,
+      "entry": {
+        "fields": {
+          "liga": "liga-normal",
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "impressora-periferico",
+        "modality": "visita",
+        "problem": "Configurar impressora ou periférico",
+        "purpose": "impressora-periferico",
+        "functioning": "liga-normal"
+      },
+      "locality": {
+        "city": "Curitiba",
+        "uf": "PR",
+        "ibge": "4106902",
+        "neighborhood": "Batel",
+        "label": "Batel, Curitiba"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "estimatedUrgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "modality": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "problem": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "purpose": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "functioning": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.neighborhood": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "tipo": "desktop",
+          "liga": "liga-normal",
+          "bairro": "Batel, Curitiba"
+        },
+        "business": {},
+        "symptom": "impressora-periferico",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu computador desktop liga e inicia normalmente, mas a impressora está offline e não imprime. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.liga": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "visita",
+      "adapted": {
+        "input": {
+          "equipment": "pc",
+          "equipmentWorks": true,
+          "serviceId": "manutencao-de-computador",
+          "kind": "maintenance",
+          "modality": "visita",
+          "requestedUrgency": "semana"
+        },
+        "provenance": {
+          "equipment": "triage-explicit",
+          "equipmentWorks": "triage-explicit",
+          "serviceId": "triage-derived",
+          "kind": "triage-derived",
+          "modality": "triage-derived",
+          "requestedUrgency": "triage-explicit"
+        },
+        "hints": {
+          "serviceSlug": null,
+          "equipment": null,
+          "source": null
+        }
+      },
+      "quote": {
+        "version": 1,
+        "status": "manual-assessment",
+        "kind": "maintenance",
+        "serviceSlug": "manutencao-de-computador",
+        "equipment": "pc",
+        "modality": "visita",
+        "complexity": null,
+        "facts": {
+          "requestedUrgency": "semana",
+          "coverage": null,
+          "localMinute": null,
+          "emergency": null,
+          "plannedMinutes": null,
+          "risk": null,
+          "assemblyType": null
+        },
+        "currency": "BRL",
+        "timezone": "America/Sao_Paulo",
+        "reference": null,
+        "items": [
+          {
+            "kind": "labor",
+            "label": "Manutenção técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar manutenção e mão de obra após avaliação."
+          },
+          {
+            "kind": "travel",
+            "label": "Deslocamento",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "kind": "parts",
+            "label": "Peças e componentes",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "materials",
+            "label": "Materiais e licenças",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "consumables",
+            "label": "Consumíveis",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "kind": "logistics",
+            "label": "Logística de coleta e entrega",
+            "status": "not-applicable",
+            "reference": null,
+            "condition": "Sem coleta no escopo informado."
+          },
+          {
+            "kind": "complexity",
+            "label": "Complexidade técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "kind": "risk",
+            "label": "Risco técnico",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          }
+        ],
+        "conditions": [
+          "Os valores anunciados aplicam-se somente ao escopo, horário e aos limites descritos. Urgência, distância, deslocamento e logística de coleta e entrega influenciam o orçamento. Deslocamento excedente, peças, componentes, licenças, materiais e serviços adicionais são informados e aprovados antes da execução.",
+          "Nenhum serviço é executado sem aprovação prévia do valor.",
+          "O prazo é informado no diagnóstico, conforme peça e complexidade.",
+          "Garantia sobre a mão de obra do serviço executado, registrada no orçamento aprovado. Peças seguem a garantia do fornecedor."
+        ],
+        "manualReasons": [
+          {
+            "code": "complexity",
+            "message": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "code": "coverage",
+            "message": "Confirmar cobertura e aplicação da política comercial local; parceiros exigem avaliação própria."
+          },
+          {
+            "code": "risk",
+            "message": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          },
+          {
+            "code": "urgency",
+            "message": "Confirmar a urgência expressamente."
+          },
+          {
+            "code": "maintenance",
+            "message": "Confirmar manutenção e mão de obra após avaliação."
+          },
+          {
+            "code": "travel",
+            "message": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "code": "parts",
+            "message": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "materials",
+            "message": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "consumables",
+            "message": "Identificar consumíveis e respectivos valores quando necessários."
+          }
+        ],
+        "requiresApproval": true
+      },
+      "projection": {
+        "modality": "Visita técnica",
+        "modalityStatus": {
+          "commercial": "Visita técnica — considerada na avaliação; contratação a confirmar.",
+          "availability": "Endereço, deslocamento e disponibilidade da visita a confirmar."
+        }
+      },
+      "failures": [
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "wifi",
+      "technicalPrompt": "minha conexao wi fi cai e instavel em todos os e para em casa em preciso esta semana",
+      "redacted": "Minha conexão Wi-Fi cai e fica instável em todos os aparelhos. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.",
+      "explicit": {
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "directEntry": {
+        "fields": {},
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "preset": {
+        "equipment": "pc",
+        "source": "cluster_informatica"
+      },
+      "entry": {
+        "fields": {},
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "equipment": "pc"
+      },
+      "locality": {
+        "city": "Curitiba",
+        "uf": "PR",
+        "ibge": "4106902",
+        "neighborhood": "Batel",
+        "label": "Batel, Curitiba"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "route",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.neighborhood": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "bairro": "Batel, Curitiba"
+        },
+        "business": {},
+        "symptom": null,
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Minha conexão Wi-Fi cai e fica instável em todos os aparelhos. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "route",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "visita",
+      "adapted": {
+        "input": {
+          "requestedUrgency": "semana"
+        },
+        "provenance": {
+          "requestedUrgency": "triage-explicit"
+        },
+        "hints": {
+          "serviceSlug": null,
+          "equipment": null,
+          "source": null
+        }
+      },
+      "quote": {
+        "version": 1,
+        "status": "manual-assessment",
+        "kind": null,
+        "serviceSlug": null,
+        "equipment": null,
+        "modality": null,
+        "complexity": null,
+        "facts": {
+          "requestedUrgency": "semana",
+          "coverage": null,
+          "localMinute": null,
+          "emergency": null,
+          "plannedMinutes": null,
+          "risk": null,
+          "assemblyType": null
+        },
+        "currency": "BRL",
+        "timezone": "America/Sao_Paulo",
+        "reference": null,
+        "items": [
+          {
+            "kind": "labor",
+            "label": "Mão de obra técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Escopo e valor sujeitos à avaliação técnica."
+          },
+          {
+            "kind": "travel",
+            "label": "Deslocamento",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "kind": "parts",
+            "label": "Peças e componentes",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "materials",
+            "label": "Materiais e licenças",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "consumables",
+            "label": "Consumíveis",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "kind": "logistics",
+            "label": "Logística de coleta e entrega",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar disponibilidade e logística de coleta e entrega."
+          },
+          {
+            "kind": "complexity",
+            "label": "Complexidade técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "kind": "risk",
+            "label": "Risco técnico",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          }
+        ],
+        "conditions": [
+          "Os valores anunciados aplicam-se somente ao escopo, horário e aos limites descritos. Urgência, distância, deslocamento e logística de coleta e entrega influenciam o orçamento. Deslocamento excedente, peças, componentes, licenças, materiais e serviços adicionais são informados e aprovados antes da execução.",
+          "Nenhum serviço é executado sem aprovação prévia do valor.",
+          "O prazo é informado no diagnóstico, conforme peça e complexidade.",
+          "Garantia sobre a mão de obra do serviço executado, registrada no orçamento aprovado. Peças seguem a garantia do fornecedor."
+        ],
+        "manualReasons": [
+          {
+            "code": "service",
+            "message": "Identificar o serviço no catálogo existente."
+          },
+          {
+            "code": "kind",
+            "message": "Confirmar a finalidade do orçamento."
+          },
+          {
+            "code": "equipment",
+            "message": "Confirmar o equipamento e sua compatibilidade."
+          },
+          {
+            "code": "complexity",
+            "message": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "code": "modality",
+            "message": "Confirmar a modalidade adequada ao serviço."
+          },
+          {
+            "code": "coverage",
+            "message": "Confirmar cobertura e aplicação da política comercial local; parceiros exigem avaliação própria."
+          },
+          {
+            "code": "risk",
+            "message": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          },
+          {
+            "code": "urgency",
+            "message": "Confirmar a urgência expressamente."
+          },
+          {
+            "code": "custom",
+            "message": "Elaborar orçamento personalizado após avaliação técnica."
+          },
+          {
+            "code": "travel",
+            "message": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "code": "parts",
+            "message": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "materials",
+            "message": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "consumables",
+            "message": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "code": "collection",
+            "message": "Confirmar disponibilidade e logística de coleta e entrega."
+          }
+        ],
+        "requiresApproval": true
+      },
+      "projection": {
+        "modality": null,
+        "modalityStatus": {
+          "commercial": "A confirmar após avaliação comercial.",
+          "availability": "Disponibilidade e condições de atendimento a confirmar."
+        }
+      },
+      "failures": [
+        "wifi-preset-not-explicit",
+        "wifi-unclassified",
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "visita",
+      "technicalPrompt": "preciso de visita no meu e para em casa em preciso esta semana",
+      "redacted": "Preciso de uma visita técnica no meu . É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.",
+      "explicit": {
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "directEntry": {
+        "fields": {},
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "preset": null,
+      "entry": {
+        "fields": {},
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana"
+      },
+      "locality": {
+        "city": "Curitiba",
+        "uf": "PR",
+        "ibge": "4106902",
+        "neighborhood": "Batel",
+        "label": "Batel, Curitiba"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.neighborhood": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": null,
+        "fields": {
+          "bairro": "Batel, Curitiba"
+        },
+        "business": {},
+        "symptom": null,
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Preciso de uma visita técnica no meu . É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "equipment",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "coleta",
+      "adapted": {
+        "input": {
+          "requestedUrgency": "semana"
+        },
+        "provenance": {
+          "requestedUrgency": "triage-explicit"
+        },
+        "hints": {
+          "serviceSlug": null,
+          "equipment": null,
+          "source": null
+        }
+      },
+      "quote": {
+        "version": 1,
+        "status": "manual-assessment",
+        "kind": null,
+        "serviceSlug": null,
+        "equipment": null,
+        "modality": null,
+        "complexity": null,
+        "facts": {
+          "requestedUrgency": "semana",
+          "coverage": null,
+          "localMinute": null,
+          "emergency": null,
+          "plannedMinutes": null,
+          "risk": null,
+          "assemblyType": null
+        },
+        "currency": "BRL",
+        "timezone": "America/Sao_Paulo",
+        "reference": null,
+        "items": [
+          {
+            "kind": "labor",
+            "label": "Mão de obra técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Escopo e valor sujeitos à avaliação técnica."
+          },
+          {
+            "kind": "travel",
+            "label": "Deslocamento",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "kind": "parts",
+            "label": "Peças e componentes",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "materials",
+            "label": "Materiais e licenças",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "consumables",
+            "label": "Consumíveis",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "kind": "logistics",
+            "label": "Logística de coleta e entrega",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar disponibilidade e logística de coleta e entrega."
+          },
+          {
+            "kind": "complexity",
+            "label": "Complexidade técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "kind": "risk",
+            "label": "Risco técnico",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          }
+        ],
+        "conditions": [
+          "Os valores anunciados aplicam-se somente ao escopo, horário e aos limites descritos. Urgência, distância, deslocamento e logística de coleta e entrega influenciam o orçamento. Deslocamento excedente, peças, componentes, licenças, materiais e serviços adicionais são informados e aprovados antes da execução.",
+          "Nenhum serviço é executado sem aprovação prévia do valor.",
+          "O prazo é informado no diagnóstico, conforme peça e complexidade.",
+          "Garantia sobre a mão de obra do serviço executado, registrada no orçamento aprovado. Peças seguem a garantia do fornecedor."
+        ],
+        "manualReasons": [
+          {
+            "code": "service",
+            "message": "Identificar o serviço no catálogo existente."
+          },
+          {
+            "code": "kind",
+            "message": "Confirmar a finalidade do orçamento."
+          },
+          {
+            "code": "equipment",
+            "message": "Confirmar o equipamento e sua compatibilidade."
+          },
+          {
+            "code": "complexity",
+            "message": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "code": "modality",
+            "message": "Confirmar a modalidade adequada ao serviço."
+          },
+          {
+            "code": "coverage",
+            "message": "Confirmar cobertura e aplicação da política comercial local; parceiros exigem avaliação própria."
+          },
+          {
+            "code": "risk",
+            "message": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          },
+          {
+            "code": "urgency",
+            "message": "Confirmar a urgência expressamente."
+          },
+          {
+            "code": "custom",
+            "message": "Elaborar orçamento personalizado após avaliação técnica."
+          },
+          {
+            "code": "travel",
+            "message": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "code": "parts",
+            "message": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "materials",
+            "message": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "consumables",
+            "message": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "code": "collection",
+            "message": "Confirmar disponibilidade e logística de coleta e entrega."
+          }
+        ],
+        "requiresApproval": true
+      },
+      "projection": {
+        "modality": null,
+        "modalityStatus": {
+          "commercial": "A confirmar após avaliação comercial.",
+          "availability": "Disponibilidade e condições de atendimento a confirmar."
+        }
+      },
+      "failures": [
+        "equipment",
+        "tipo",
+        "symptom",
+        "modality-skip"
+      ]
+    },
+    {
+      "id": "montagem",
+      "technicalPrompt": "quero montar computador desktop com que e para em casa em preciso esta semana",
+      "redacted": "Quero montar um computador desktop com as peças que já tenho. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.",
+      "explicit": {
+        "equipment": "pc",
+        "customerType": "residential",
+        "urgency": "semana",
+        "symptom": "trocar-componente",
+        "urgencia": "media",
+        "tipo": "desktop",
+        "servicoSlug": "montagem-de-pc"
+      },
+      "directEntry": {
+        "fields": {
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "trocar-componente",
+        "modality": "coleta",
+        "category": "montagem-de-pc",
+        "problem": "Trocar ou instalar componente",
+        "purpose": "trocar-componente"
+      },
+      "preset": {
+        "equipment": "pc",
+        "source": "cluster_informatica"
+      },
+      "entry": {
+        "fields": {
+          "tipo": "desktop"
+        },
+        "business": {},
+        "customerType": "residential",
+        "urgency": "semana",
+        "estimatedUrgency": "media",
+        "equipment": "pc",
+        "symptom": "trocar-componente",
+        "modality": "coleta",
+        "category": "montagem-de-pc",
+        "problem": "Trocar ou instalar componente",
+        "purpose": "trocar-componente"
+      },
+      "locality": {
+        "city": "São José dos Pinhais",
+        "uf": "PR",
+        "ibge": "4125506",
+        "label": "São José dos Pinhais, PR"
+      },
+      "entryProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "estimatedUrgency": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "modality": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "category": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "problem": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "purpose": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.city": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "locality.uf": {
+          "source": "derived",
+          "confirmed": false
+        },
+        "locality.ibge": {
+          "source": "derived",
+          "confirmed": false
+        }
+      },
+      "answers": {
+        "customerType": "residential",
+        "equipment": "pc",
+        "fields": {
+          "tipo": "desktop",
+          "bairro": "São José dos Pinhais, PR"
+        },
+        "business": {},
+        "symptom": "trocar-componente",
+        "urgency": "semana",
+        "termsAccepted": {},
+        "finalNotes": "🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Quero montar um computador desktop com as peças que já tenho. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Montagem de PC\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento."
+      },
+      "mergeProvenance": {
+        "customerType": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "equipment": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "symptom": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "fields.tipo": {
+          "source": "explicit",
+          "confirmed": false
+        },
+        "urgency": {
+          "source": "explicit",
+          "confirmed": false
+        }
+      },
+      "firstMissing": "identity",
+      "modalityValid": true,
+      "transition": {
+        "from": "details",
+        "expected": "modality",
+        "actual": "terms"
+      },
+      "route": "coleta",
+      "adapted": {
+        "input": {
+          "equipment": "pc",
+          "serviceId": "montagem-de-pc",
+          "kind": "assembly",
+          "requestedUrgency": "semana"
+        },
+        "provenance": {
+          "equipment": "triage-explicit",
+          "serviceId": "triage-explicit",
+          "kind": "triage-derived",
+          "requestedUrgency": "triage-explicit"
+        },
+        "hints": {
+          "serviceSlug": null,
+          "equipment": null,
+          "source": null
+        }
+      },
+      "quote": {
+        "version": 1,
+        "status": "manual-assessment",
+        "kind": "assembly",
+        "serviceSlug": "montagem-de-pc",
+        "equipment": "pc",
+        "modality": null,
+        "complexity": null,
+        "facts": {
+          "requestedUrgency": "semana",
+          "coverage": null,
+          "localMinute": null,
+          "emergency": null,
+          "plannedMinutes": null,
+          "risk": null,
+          "assemblyType": null
+        },
+        "currency": "BRL",
+        "timezone": "America/Sao_Paulo",
+        "reference": null,
+        "items": [
+          {
+            "kind": "labor",
+            "label": "Montagem de PC",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar configuração, compatibilidade, montagem e escopo; a referência não é preço fechado."
+          },
+          {
+            "kind": "travel",
+            "label": "Deslocamento",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "kind": "parts",
+            "label": "Peças e componentes",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "materials",
+            "label": "Materiais e licenças",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "kind": "consumables",
+            "label": "Consumíveis",
+            "status": "manual",
+            "reference": null,
+            "condition": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "kind": "logistics",
+            "label": "Logística de coleta e entrega",
+            "status": "manual",
+            "reference": null,
+            "condition": "Confirmar disponibilidade e logística de coleta e entrega."
+          },
+          {
+            "kind": "complexity",
+            "label": "Complexidade técnica",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "kind": "risk",
+            "label": "Risco técnico",
+            "status": "manual",
+            "reference": null,
+            "condition": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          }
+        ],
+        "conditions": [
+          "Os valores anunciados aplicam-se somente ao escopo, horário e aos limites descritos. Urgência, distância, deslocamento e logística de coleta e entrega influenciam o orçamento. Deslocamento excedente, peças, componentes, licenças, materiais e serviços adicionais são informados e aprovados antes da execução.",
+          "Nenhum serviço é executado sem aprovação prévia do valor.",
+          "O prazo é informado no diagnóstico, conforme peça e complexidade.",
+          "Garantia sobre a mão de obra do serviço executado, registrada no orçamento aprovado. Peças seguem a garantia do fornecedor."
+        ],
+        "manualReasons": [
+          {
+            "code": "complexity",
+            "message": "Avaliar a complexidade e o risco técnico."
+          },
+          {
+            "code": "modality",
+            "message": "Confirmar a modalidade adequada ao serviço."
+          },
+          {
+            "code": "coverage",
+            "message": "Confirmar cobertura e aplicação da política comercial local; parceiros exigem avaliação própria."
+          },
+          {
+            "code": "risk",
+            "message": "Avaliar procedimento delicado ou risco técnico; não há adicional tarifado automaticamente."
+          },
+          {
+            "code": "urgency",
+            "message": "Confirmar a urgência expressamente."
+          },
+          {
+            "code": "assembly",
+            "message": "Confirmar configuração, compatibilidade, montagem e escopo; a referência não é preço fechado."
+          },
+          {
+            "code": "assemblyType",
+            "message": "Confirmar se a montagem é convencional ou gamer."
+          },
+          {
+            "code": "incompatible",
+            "message": "O escopo ou o estado do equipamento não confirma atendimento inicial compatível."
+          },
+          {
+            "code": "travel",
+            "message": "Confirmar distância, cobertura e condições de deslocamento antes de informar adicional."
+          },
+          {
+            "code": "parts",
+            "message": "Identificar peças e compatibilidade; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "materials",
+            "message": "Identificar materiais e licenças; definir valores separadamente quando necessário."
+          },
+          {
+            "code": "consumables",
+            "message": "Identificar consumíveis e respectivos valores quando necessários."
+          },
+          {
+            "code": "collection",
+            "message": "Confirmar disponibilidade e logística de coleta e entrega."
+          }
+        ],
+        "requiresApproval": true
+      },
+      "projection": {
+        "modality": null,
+        "modalityStatus": {
+          "commercial": "A confirmar após avaliação comercial.",
+          "availability": "Disponibilidade e condições de atendimento a confirmar."
+        }
+      },
+      "failures": [
+        "assembly-purpose",
+        "assembly-symptom",
+        "assembly-route",
+        "modality-skip"
+      ]
+    }
+  ]
+}

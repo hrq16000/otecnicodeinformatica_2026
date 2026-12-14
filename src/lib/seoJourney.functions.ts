@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {isQaEvent} from "@/lib/qaExclusion";
 import { readJourneyEventTypes } from "@/lib/journeyEventReader";
-import { normalizeOrderPhone } from "@/lib/os/orderOperations";
+import { missingFinancialColumn, normalizeOrderPhone } from "@/lib/os/orderOperations";
+import { prepareCommercialOrderReview, type CommercialOrderLead, type CommercialLinkedOrder, type CommercialOrderReview } from "@/lib/os/commercialOrderAdapter";
 import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
@@ -68,14 +69,53 @@ export const createSeoOrder = createServerFn({method:"POST"})
 
   });
 
+// Targeted mode of the existing authenticated read. The bounded reporting
+// list cannot prove absence of a lead/order or uniqueness of a link.
+async function readCommercialContext(context: JourneyContext, leadId: string) {
+  const lead = await readMutationRow<CommercialOrderLead & Pick<LeadRow, "wa_message">>(
+    context, async () => await context.supabase.from("funnel_submissions")
+      .select("id,created_at,session_id,utm_source,utm_medium,utm_campaign,journey_id,origin_route,city,neighborhood_slug,service_slug,sintoma,equipamento,marca,requires_coleta,wa_message")
+      .eq("id",leadId).maybeSingle(),
+  );
+  const review = (orderLink: Parameters<typeof prepareCommercialOrderReview>[0]["orderLink"]): CommercialOrderReview =>
+    prepareCommercialOrderReview({
+      leadRead: lead ? { status: "confirmed", lead } : { status: "unconfirmed" },
+      orderLink, quote: null, approval: null,
+    });
+  const eligible = review({status:"absent"});
+  if (!lead || lead.id !== leadId || eligible.status === "blocked")
+    return {review: lead && lead.id !== leadId ? {status:"blocked" as const,reason:"invalid_lead" as const} : eligible, history:null};
+  const read = async (financial: boolean) => {
+    const columns = financial
+      ? "id,lead_id,created_at,updated_at,status,protocolo,etapas,valor_cobrado,custo_real" as const
+      : "id,lead_id,created_at,updated_at,status,protocolo,etapas" as const;
+    let result: {data:CommercialLinkedOrder|null; error:{code?:string;message:string}|null} | null = null;
+    try {
+      result = await context.supabase.from("ordens_servico").select(columns)
+        .eq("lead_id",leadId).limit(2).maybeSingle();
+    } catch { /* Never equate a rejected lookup with absence. */ }
+    await requireJourneyAdmin(context);
+    return result;
+  };
+  let result = await read(true);
+  if (result?.error && missingFinancialColumn(result.error)) result = await read(false);
+  if (result?.error?.code === "PGRST116") return {review:review({status:"conflict"}),history:null};
+  if (!result || result.error) return {review:review({status:"unknown"}),history:null};
+  const prepared = review(result.data ? {status:"linked",order:result.data} : {status:"absent"});
+  return {review:prepared,history:prepared.status === "review" ? lead.wa_message : null};
+}
+
 export const readSeoJourney = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator((input: { days: number }) => {
-    if (![7,30,90].includes(input.days)) throw new Error("Período inválido");
-    return input;
-  })
+  .validator((input: unknown) => z.union([
+    z.object({ days: z.number().refine(days => [7,30,90].includes(days), "Período inválido") }).strict(),
+    z.object({ commercialLeadId: z.string().uuid() }).strict(),
+  ]).parse(input))
   .handler(async ({ data, context }) => {
     await requireJourneyAdmin(context);
+    if ("commercialLeadId" in data) return {
+      kind: "commercial" as const, ...await readCommercialContext(context,data.commercialLeadId),
+    };
     const since = new Date(Date.now() - data.days * 86400000).toISOString();
     const [events, leads, orders] = await Promise.all([
       readJourneyEventTypes(type => context.supabase.from("click_events").select("event_id,cta_location,created_at,session_id,utm_source,utm_medium,utm_campaign,journey_id,event_type,path,problema,cidade,neighborhood_slug,attribution_channel").gte("created_at",since).eq("event_type",type).order("created_at",{ascending:false}).limit(1000)),
@@ -85,7 +125,7 @@ export const readSeoJourney = createServerFn({ method: "POST" })
     await requireJourneyAdmin(context);
     const error = leads.error ?? orders.error;
     if (error || !Array.isArray(leads.data) || !Array.isArray(orders.data)) throw new Error("Não foi possível confirmar a leitura da jornada.");
-    return { events: events.data, leads: leads.data, orders: orders.data, since, limited: events.limited || [leads.data,orders.data].some(rows => (rows?.length ?? 0) >= 1000), fetchedAt: new Date().toISOString() };
+    return { kind:"journey" as const, events: events.data, leads: leads.data, orders: orders.data, since, limited: events.limited || [leads.data,orders.data].some(rows => (rows?.length ?? 0) >= 1000), fetchedAt: new Date().toISOString() };
   });
 
 export const linkSeoOrder = createServerFn({method:"POST"})

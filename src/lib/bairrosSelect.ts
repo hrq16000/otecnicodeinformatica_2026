@@ -97,3 +97,11 @@ export const LOCALIDADE_GRUPOS: LocalidadeGrupo[] = [
 
 /** Lista plana usada em datalist/autocomplete. */
 export const LOCALIDADES: string[] = LOCALIDADE_GRUPOS.flatMap((g) => g.opcoes);
+
+// Separate new functional selection from legacy editorial/Home consumers.
+import { FUNCTIONAL_CURITIBA_OPTIONS, RMC_MUNICIPALITY_NAMES } from "./territorialCatalog";
+
+export const LOCALIDADES_FUNCIONAIS = [
+  ...FUNCTIONAL_CURITIBA_OPTIONS.map(b => `${b}, Curitiba`),
+  ...RMC_MUNICIPALITY_NAMES.map(c => `${c}, PR`),
+];

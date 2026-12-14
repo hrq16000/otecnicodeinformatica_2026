@@ -3,7 +3,7 @@ import type { DiagnosticoIa } from "@/lib/diagnosticoIa.functions";
 import { applyChatExtraction, applyEntryLocation, catalogSymptom, extractDiagnosticChat, firstMissingStep, generateWhatsAppLink } from "./chatBridge";
 import { resolveEntry } from "./entryExtraction";
 import { EMPTY_ANSWERS, PRICING, type TriageAnswers } from "./triageConfig";
-import { buildTriageSummary, buildWhatsAppMessage, getPricingRules, getSteps, getTermsForAnswers } from "./triageMachine";
+import { buildTriageSummary, buildWhatsAppMessage, getPricingRules, getSteps, getTermsForAnswers, validateStep } from "./triageMachine";
 
 const reported = "notebook não liga e cheira queimado";
 const ai: DiagnosticoIa = {
@@ -16,19 +16,22 @@ const known = { customerType: "residential", fields: { nome: "Cliente QA", bairr
 const stage = (a: TriageAnswers) => getSteps(a)[firstMissingStep(a)];
 
 describe("chatBridge — contrato canônico", () => {
-  it("aproveita diagnóstico completo, pula somente etapas válidas e usa preço oficial", () => {
+  it("aproveita diagnóstico completo mas exibe modalidade antes dos termos", () => {
     const { answers, triagePreset } = applyChatExtraction({ ...EMPTY_ANSWERS, ...known, equipment: "pc", symptom: "nao-liga-placa", fields: { ...known.fields } }, diagnostic);
     expect(answers.equipment).toBe("pc");
     expect(answers.fields).toMatchObject({ tipo: "notebook", liga: "nao-liga" });
     expect(answers.symptom).toBe("nao-liga-placa");
-    expect(stage(answers)).toBe("terms");
+    expect(stage(answers)).toBe("modality");
     expect(triagePreset).toEqual({ equipment: "pc", symptom: "nao-liga-placa", source: "chat_ia" });
     expect(getPricingRules(answers)).toMatchObject({ route: "coleta", minPrice: PRICING.coletaMin });
     expect(PRICING.coletaMin).toBe("R$ 299,99");
     expect(JSON.stringify(buildTriageSummary(answers))).toContain(PRICING.coletaMin);
     expect(answers.finalNotes).toContain(reported);
     const accepted = { ...answers, termsAccepted: Object.fromEntries(getTermsForAnswers(answers).map(t => [t.id, true])) };
-    expect(stage(accepted)).toBe("review");
+    // Restored terms alone never prove that this revision displayed the modality.
+    expect(stage(accepted)).toBe("modality");
+    expect(getSteps(accepted)[firstMissingStep(accepted, true)]).toBe("review");
+    expect(validateStep(getSteps(accepted).indexOf("terms"), accepted).ok).toBe(true);
     const message = buildWhatsAppMessage(accepted, "QA-CHAT");
     expect(message).toContain("Serviço sugerido (preliminar): Computador não liga");
     expect(message).toContain(PRICING.coletaMin);

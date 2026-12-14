@@ -63,6 +63,14 @@ describe("R3 locality continuity", () => {
     expect(screen.getByText(/Região aproximada detectada automaticamente/)).toBeVisible();
   });
 
+  it("promotes a locality only after the visitor edits the field", () => {
+    render(<Fixture />);
+    const field = screen.getByLabelText("Bairro e cidade");
+    fireEvent.change(field, { target: { value: "Batel, Curitiba" } });
+    fireEvent.blur(field);
+    expect(geo).toHaveBeenCalledWith(expect.objectContaining({ city: "Curitiba" }));
+  });
+
   it("keeps manual input available after an unknown CEP", async () => {
     lookup.mockResolvedValueOnce(null);
     render(<Fixture />);

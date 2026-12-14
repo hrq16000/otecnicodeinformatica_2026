@@ -25,10 +25,19 @@ test.describe("SEO — sitemap & robots", () => {
     expect(urls).not.toContain(`${SITE_URL}/termos-e-condicoes`);
   });
 
+  test("sitemap-servicos.xml inclui a página dedicada de conserto de impressora", async ({ request }) => {
+    const res = await request.get(`${BASE}/sitemap-servicos.xml`);
+    expect(res.ok()).toBeTruthy();
+    const body = await res.text();
+    const urls = [...body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+    expect(urls).toContain(`${SITE_URL}/conserto-impressora-curitiba`);
+  });
+
   for (const { path, robots, description } of [
     { path: "/empresas", robots: "noindex, follow", description: "Solicite atendimento técnico empresarial" },
     { path: "/oferta-suporte-brasil", robots: "index, follow", description: "Solicite suporte de informática em todo o Brasil" },
     { path: "/oferta-suporte-curitiba", robots: "index, follow", description: "Suporte remoto e atendimento presencial de informática em Curitiba e RMC." },
+    { path: "/conserto-impressora-curitiba", robots: "index, follow", description: "Assistência técnica e conserto de impressora em Curitiba" },
   ]) {
     test(`${path}: robots e descrição presentes no head SSR, sem JavaScript`, async ({ request }) => {
       // Não aceitar tags reveladas apenas durante a hidratação ou em um template

@@ -33,6 +33,20 @@ export type FechoContextual = {
   depois: string;
 };
 
+/** Fotografia instrutiva com atribuição específica, sem inferir acervo próprio. */
+export type FotoInstrutiva = {
+  src: string;
+  srcSet: string;
+  width: number;
+  height: number;
+  alt: string;
+  legenda: string;
+  autor: string;
+  origem: string;
+  licenca: string;
+  licencaUrl: string;
+};
+
 /** Bloco livre (decisão, comparação, urgência, glossário, expectativa real). */
 export type BlocoTecnico = {
   id: string;
@@ -42,6 +56,7 @@ export type BlocoTecnico = {
   itens: { titulo: string; desc: string }[];
   /** Link interno contextual em texto corrido — não é bloco de "veja também". */
   fecho?: FechoContextual;
+  fotoInstrutiva?: FotoInstrutiva;
 };
 
 /** Fonte primária citada de forma visível (fabricante, órgão técnico). */

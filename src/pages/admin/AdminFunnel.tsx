@@ -3,6 +3,7 @@ import { Link, Navigate } from "@/lib/router-compat";
 import { Helmet } from "react-helmet";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { CommercialOrderReviewPanel } from "@/components/admin/CommercialOrderReviewPanel";
 import FunnelStatusDiario from "@/components/admin/FunnelStatusDiario";
 import FunnelBairroServico from "@/components/admin/FunnelBairroServico";
 import FunnelAcoesBairro from "@/components/admin/FunnelAcoesBairro";
@@ -501,7 +502,7 @@ const AdminFunnel = () => {
                   <p>
                     📦 <strong>Coleta e Entrega:</strong>{" "}
                     {selected.requires_coleta
-                      ? <span className="text-amber-700 dark:text-amber-400 font-semibold">Obrigatória · autorizada pelo cliente</span>
+                      ? <span className="text-amber-700 dark:text-amber-400 font-semibold">Indicada na triagem; confirme o atendimento</span>
                       : <span className="text-muted-foreground">Não exigida</span>}
                   </p>
                   <p>
@@ -521,10 +522,7 @@ const AdminFunnel = () => {
                   <Field label="Session" value={selected.session_id} />
                 </div>
 
-                <div>
-                  <div className="text-xs font-semibold text-muted-foreground mb-1">Mensagem WhatsApp (pré-preenchida)</div>
-                  <pre className="text-[11px] whitespace-pre-wrap bg-muted p-2 rounded max-h-60 overflow-y-auto">{selected.wa_message || "— (não gerada)"}</pre>
-                </div>
+                <CommercialOrderReviewPanel key={selected.id} leadId={selected.id} onOrderChanged={()=>void fetchData()} />
 
 
                 <div>
