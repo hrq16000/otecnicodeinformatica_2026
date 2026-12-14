@@ -928,8 +928,8 @@ export const WhatsAppFunnel = () => {
     }
     openRef.current = true;
     setOpen(true);
-    // Contexto de rota/IP não representa a localização do visitante.
-    // O LocalidadeInput permite edição manual; apenas relato validado entra automaticamente.
+    // GeoIP fornece cidade/UF aproximadas, nunca endereço nem confirmação de cobertura.
+    // Quando integrado, entra como sugestão derivada não confirmada; edição manual ou relato explícito prevalecem.
     // Acquisition is captured by the existing root; this bridge only consumes sanitized tags.
     // Auditoria de produção: registra ENFILEIRADO → ENVIADO do wa_funnel_open,
     // sem PII (apenas local do CTA, presença de preset e carimbos de tempo).
