@@ -105,6 +105,7 @@ export const resetFunnelBranchContext = () => {
  * triagem — nunca sobrescrevem uma escolha explícita do usuário.
  */
 const BUSINESS_PATH_HINTS = [
+  "/seguranca-eletronica",
   "/empresa-de-ti-curitiba",
   "/servicos/suporte-tecnico-empresarial",
   "/servicos/redes-e-wifi-empresarial",

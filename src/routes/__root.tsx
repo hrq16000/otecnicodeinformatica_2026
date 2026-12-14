@@ -188,13 +188,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         // Manter a descoberta antecipada também na Home móvel: o relatório
         // LHCI atribuiu CLS de 0,133 à chegada tardia da fonte neste viewport.
       },
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "/fonts/outfit-var.woff2",
-        crossOrigin: "anonymous",
-      },
+      // On Home let the heading request Outfit via @font-face after the photo
+      // preload. Keep the body font early to stabilize the first layout.
+      ...(matches.some((match: { routeId: string }) => match.routeId === "/")
+        ? []
+        : [
+            {
+              rel: "preload",
+              as: "font",
+              type: "font/woff2",
+              href: "/fonts/outfit-var.woff2",
+              crossOrigin: "anonymous" as const,
+            },
+          ]),
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", sizes: "192x192", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },

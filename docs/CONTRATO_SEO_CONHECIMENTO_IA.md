@@ -476,3 +476,43 @@
 Serviços técnicos: alta aderência. Matriz de elegibilidade remoto/presencial por equipamento/procedimento e requisito de dispositivo funcionando; implementar R$ 69,99 antecipados apenas na oferta remota remunerada pertinente após conferir fonte comercial e checkout. Preservar preços/contratos de visita, bancada, diagnóstico, retirada, garantia e cobertura. Não expor dados operacionais nem registrar fotos públicas. Suporte de cadastro não deve ser confundido com início de atendimento técnico.
 
 Aplique as rodadas de acordo com o negócio, sem impor módulos comerciais incompatíveis. As regras de SEO técnico e imagem social aplicam-se somente à superfície pública autorizada; Schema.org descreve entidades e conteúdo verificáveis; base de preços, simulador e recomendação devem ser adotados quando houver fonte real e aderência comercial. Sem ativar gastos, IA paga, coleta real, banco, pagamentos, DNS ou integrações novas nesta micro-rodada documental.
+
+## Diretriz permanente OTI Conhecimento Vivo 360° — Fix & Solve (R17, 10/12/2026)
+
+Mandatos #409, #728, #483, #518. Nome interno de evolução, não nova marca ou seção de blog. Estado: contrato normativo, implementação incremental sujeita aos gates e publicação autorizada.
+
+### Contrato de conhecimento distribuído
+
+- Distribuir conhecimento entre equipamentos, categorias, problemas, sintomas, situações, condições, tecnologias, componentes, sistemas operacionais, ferramentas, decisões, serviços, contextos empresariais e atendimento territorial. Usar o conteúdo existente como fonte reutilizável, com explicação contextual própria em cada destino, evitando cópia integral ou duplicação de fonte.
+- Cada relação deve justificar por que o destino ajuda a entender, verificar, decidir ou resolver a situação de origem. Interligar palavras, frases e conceitos somente onde a relação for útil; preferir âncoras descritivas e destinos canônicos existentes, deduplicar por destino e contexto, não fazer link em massa. Relações inversas somente quando editorialmente úteis. Sem destino validado, omitir a ponte.
+- Aceitar aprender, investigar, resolver sozinho e contratar como resultados independentes. Entregar resposta direta, hipóteses condicionais, verificações seguras, limites de competência e critérios de parada antes de propor assistência; sem exigir telefone, triagem comercial ou cadastro para aprender. Ajudar sem prometer diagnóstico remoto ou resultado. Manter autoria, revisão, fontes primárias e proveniência verificável; material novo com data e responsável, atualização localizada quando a fonte mudar.
+- Fotografias reais próprias/autorizadas ou licenciadas devem explicar um componente, sintoma, conexão, posição ou procedimento seguro; alt e legenda instrutivos, crédito/licença, dimensões e variantes responsivas. Imagem ilustrativa não comprova caso, laboratório ou cobertura. Preservar proteção de dados, LCP/CLS e acessibilidade, sem mídia gerada por IA.
+- Continuidade inteligente reutiliza PortalEntry, compositor e motor existentes; conserva rota, intenção e fatos confirmados, permite voltar, editar e recusar assistência. Contexto não implica cobertura, preço, autorização, urgência ou disponibilidade; nenhuma dupla emissão/cobrança, nenhuma informação privada em URLs/analytics. Revisão explícita antes do WhatsApp, fallback SSR conforme contrato vigente. Não inserir CTA comercial intrusivo em conteúdo educativo.
+- Preservar /blog/*, /guias/*, /guia-tecnico-informatica, /decisoes/*, /glossario/* e /ferramentas/*, seus conteúdos, backlinks, canonicals, políticas de indexação e contratos de compatibilidade. Não restaurar blog cronológico como eixo central, remover URL histórica ou promover URLs por volume de relações. Sitemap curado fail-closed.
+
+### Inventário de fronteiras existente (main e3ffa30f)
+
+| Fonte/componente | Responsabilidade e consumidor/fronteira | Proprietário |
+| --- | --- | --- |
+| `enriquecimentoConteudo.ts` | Mapa por caminho, agrega lotes 4A/4B; blocos autorais e enriquecimento de páginas existentes; não criar segundo registro de copy | F4 |
+| `atlasInformatica.ts` | Nove temas e trilhas aprender/identificar/verificar/parar/resolver; hub GuiaTecnicoInformatica, cards; aprovação de artigos via registry | F2 (relações), F4 (texto) |
+| `atlasPontes.ts`, `atlasPontesArtigos.ts` | Sintoma/artigo → tema/decisão/passos; AtlasPonteProblema/AtlasPonteArtigo; reutilizar tema, sem duplicar Atlas | F2 |
+| `bibliotecaPontes.ts` | Relações curadas página → ferramenta/glossário; BibliotecaPonte resolve slugs nas fontes existentes; gate check:biblioteca | F2 |
+| `guiasDecisao.ts` | Guias completos /decisoes, aprofundam cards do Atlas, não nova fonte de preços | F4 |
+| `technicalDecisionProtocols.ts` | Protocolos condicionais, segurança, critérios de parada/aceite; TechnicalDecisionProtocols; não inventário de atendimentos | F4 |
+| `problemIntentSources.ts` | Adaptador normalizado de legado/cluster/owners dedicados para inventário, gates e interlinks; #739 deve unificar metadata sem segunda fonte | F2 |
+| `interlinksGerados.ts` | Saída gerada de generate-interlinks.mjs; não editar à mão; validar intenção, destino e duplicidade antes de ampliar | F2 |
+| `blogEditorialRegistry.ts` | Aprovação explícita fail-closed, autoria, imagem e indexação de artigos; não substituir por status inferido nem excluir artigos históricos | F4 |
+| `PortalEntry` | Wrapper do ConversationalEntry por rota, portalComposerProps/portalEntryContext; não criar outro motor | F3 |
+| `RealImageSection` | IMAGES/imageCredits, figura/legenda/licença; reaproveitar para instrução contextual real | F4 |
+| `ProximosPassos` | Atalhos, orientação e ponte contextual existentes; distinguir autonomia do contato comercial e usar funil canônico quando aplicável | F3/F4 |
+
+F2 coordena semântica/metadata; F4 edita conhecimento e visual; F3 garante continuidade conversacional/comercial; F5 valida SSR, links, schema, acessibilidade, imagens, segurança e performance; F1 integra em ordem e #483 comprova publicação. F2/F4 devem validar consumidores efetivos e evitar duplicação entre cards Atlas e guias, pontes curadas e links gerados, snapshots de metadata e owner dedicado, enriquecimento e protocolos; o inventário não autoriza reestruturação ampla.
+
+### Expansão incremental e aceite
+
+1. Inventariar rotas existentes e relações úteis por cluster; começar por equipamento → sintoma → conceito → verificação → decisão → ferramenta, com retornos úteis. Não criar URL por combinatória.
+2. Enriquecer pequenos lotes na fonte proprietária, com texto instrutivo e fotografias reais quando disponíveis; preservar histórico, intenção, fonte e limites. Separar desbloqueio das candidatas anteriores de expansão nova; nenhum lote novo impede merge de entrega independente aprovada.
+3. Testar HTML SSR frio, H1, conteúdo e JSON-LD visíveis, links canônicos sem destinos duplicados, navegação/teclado, 390/768/1440, imagens/créditos, intenção e continuidade comercial simulada sem envio real. Usar gates oficiais sem redução ou retrabalho desnecessário.
+4. Integrar por PR validada, confirmar SHA/árvore/marker/bundle/buildTime público com #483; #518 mede separadamente elegibilidade, indexação, posição, citação e resultados de aprendizagem/assistência quando houver fonte autorizada. Não inventar métricas nem tratar visita educativa sem conversão como fracasso. Só solicitar revisão de indexação de mudança material elegível publicada.
+5. Manter origem, owner, data, rotas, evidência e motivo da mudança nos mecanismos existentes (#409/#728/#483/#518 e scorecard); não criar CMS, Atlas, motor, banco ou relatório paralelo. Preservar Home, Hero, LPs, política comercial, segurança, thresholds e histórico. Engenharia apenas GitHub.

@@ -1,7 +1,7 @@
 import "@/features/motion-f3/commercial-editorial.css";
 import { ConversationalEntry } from "@/components/ConversationalEntry";
 import { portalComposerProps } from "@/components/commercial/portalComposerProps";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
@@ -14,6 +14,7 @@ import { BlocosB2b4d } from "@/components/b2b/BlocosB2b4d";
 import { WaterCoolerTecnico } from "@/components/editorial/WaterCoolerTecnico";
 import { Button } from "@/components/ui/button";
 import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
+import { captureUtmsFromUrl } from "@/lib/utmCapture";
 import { trackPageView } from "@/lib/analytics";
 import { AlertTriangle, Building2, Network, Printer, ShieldCheck } from "lucide-react";
 
@@ -66,7 +67,13 @@ const businessEntry = createPortalEntry({
 });
 
 const Empresas = () => {
+  const [campaignHref, setCampaignHref] = useState("/seguranca-eletronica");
   useEffect(() => {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(captureUtmsFromUrl())) {
+      if (value) params.set(key, value);
+    }
+    if (params.size) setCampaignHref(`/seguranca-eletronica?${params}`);
     trackPageView("/empresas", "Empresas");
   }, []);
 
@@ -122,6 +129,38 @@ const Empresas = () => {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section
+          className="container mx-auto py-4 md:py-6"
+          aria-labelledby="projectt-security-title"
+        >
+          <div className="grid gap-5 rounded-2xl border border-border bg-secondary/40 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+                Outra frente de atuação · OTI × PROJECTT
+              </p>
+              <h2
+                id="projectt-security-title"
+                className="mt-2 font-heading text-xl font-bold text-foreground md:text-2xl"
+              >
+                Segurança eletrônica e controle de acesso
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
+                Soluções para condomínios, administradoras e empresas: controle
+                de acesso, visitantes, entregas e comunicação. A avaliação tem
+                apresentação e funil próprios, separados do suporte de informática.
+              </p>
+            </div>
+            <Button asChild size="lg" className="w-full md:w-auto">
+              <a
+                href={campaignHref}
+                data-cta-location="empresas_projectt_campaign"
+              >
+                Conhecer a campanha OTI × PROJECTT
+              </a>
+            </Button>
+          </div>
         </section>
 
         <WaterCoolerTecnico variant="empresas" />

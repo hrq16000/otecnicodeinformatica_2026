@@ -113,6 +113,7 @@ export const CLUSTER_EQUIPAMENTOS: ClusterEquipamento[] = [
     relacionados: [
       { to: "/problemas/computador-lento", titulo: "Computador ou notebook lento", desc: "O que realmente causa a lentidão e o que muda com SSD e memória." },
       { to: "/problemas/notebook-nao-liga", titulo: "Notebook não liga", desc: "Como separar fonte, bateria, placa e tela antes do orçamento." },
+      { to: "/problemas/computador-nao-da-imagem", titulo: "Notebook liga, mas não aparece imagem", desc: "Se há LEDs ou sinais de energia, diferencie tela, vídeo e inicialização antes de concluir que é falha de alimentação." },
       { to: "/servicos/manutencao-de-notebook", titulo: "Manutenção de notebook", desc: "Limpeza interna, pasta térmica, reparo de carga e troca de tela." },
     ],
   },
@@ -197,6 +198,7 @@ export const CLUSTER_EQUIPAMENTOS: ClusterEquipamento[] = [
     relacionados: [
       { to: "/problemas/computador-lento", titulo: "Computador lento", desc: "Onde o tempo é perdido e o que realmente muda o desempenho." },
       { to: "/problemas/tela-azul", titulo: "Tela azul no Windows", desc: "Quando é driver, quando é memória e quando é disco." },
+      { to: "/problemas/computador-nao-da-imagem", titulo: "PC ligado, mas sem imagem", desc: "Separe monitor, cabo, memória e inicialização antes de suspeitar da placa de vídeo ou comprar peças." },
       { to: "/servicos/montagem-de-pc", titulo: "Montagem e upgrade de PC", desc: "Conferência de compatibilidade, montagem e testes de estabilidade." },
     ],
   },
@@ -279,6 +281,7 @@ export const CLUSTER_EQUIPAMENTOS: ClusterEquipamento[] = [
       },
     ],
     relacionados: [
+      { to: "/problemas/impressora-nao-imprime", titulo: "Impressora offline ou não imprime", desc: "Separe fila, driver, conexão e falha do aparelho antes de reinstalar o sistema de impressão." },
       { to: "/problemas/wifi-instavel", titulo: "Wi-Fi instável", desc: "Quando o problema da impressora é, na verdade, a rede." },
       { to: "/conserto-impressora-curitiba", titulo: "Conserto e instalação de impressora", desc: "Driver, rede, compartilhamento e teste em cada estação." },
       { to: "/empresas", titulo: "Atendimento para empresas", desc: "Padronização de impressão e suporte para vários pontos." },

@@ -112,6 +112,7 @@ export interface Field {
   placeholder?: string;
   helper?: string;
   minLength?: number;
+  maxLength?: number;
   /** Visibilidade condicional dependente das respostas atuais. */
   visibleWhen?: (a: TriageAnswers) => boolean;
 }
@@ -147,6 +148,9 @@ export interface EquipmentConfig {
 
 /** PF (residencial) × PJ (empresa/organização). */
 export type CustomerType = "residential" | "business";
+
+export const PROJECTT_TRIAGE_CONTEXT = "projectt-security" as const;
+export type TriageContext = typeof PROJECTT_TRIAGE_CONTEXT;
 
 /** Atendimento avulso × interesse em avaliação de suporte recorrente. */
 export type BusinessEngagement = "one_time" | "recurring_evaluation";
@@ -356,6 +360,65 @@ export const BUSINESS_FIELDS: Record<string, Field> = {
     type: "single",
     required: true,
     options: Object.values(BUSINESS_MODALITY_OPTIONS),
+  },
+};
+
+export const PROJECTT_FIELDS: Record<string, Field> = {
+  establishment: {
+    id: "biz-projectt-establishment",
+    label: "Tipo de empreendimento",
+    type: "single",
+    required: true,
+    options: [
+      { value: "condominio-residencial", label: "Condomínio residencial" },
+      { value: "condominio-comercial", label: "Condomínio comercial" },
+      { value: "administradora", label: "Administradora" },
+      { value: "empresa", label: "Empresa" },
+      { value: "outro", label: "Outro" },
+    ],
+  },
+  units: {
+    id: "biz-projectt-units",
+    label: "Quantidade aproximada de unidades / acessos (opcional)",
+    type: "single",
+    required: false,
+    options: [
+      { value: "1-10", label: "1 a 10 unidades / acessos" },
+      { value: "11-30", label: "11 a 30 unidades / acessos" },
+      { value: "31-60", label: "31 a 60 unidades / acessos" },
+      { value: "61-100", label: "61 a 100 unidades / acessos" },
+      { value: "100+", label: "Mais de 100 unidades / acessos" },
+      { value: "nao-sei", label: "Ainda não sei" },
+    ],
+  },
+  needs: {
+    id: "biz-projectt-needs",
+    label: "O que deseja avaliar ou modernizar?",
+    type: "multi",
+    required: true,
+    helper: "Você pode selecionar mais de uma solução.",
+    options: [
+      { value: "cftv", label: "CFTV / câmeras" },
+      { value: "controle-acesso", label: "Controle de acesso" },
+      { value: "visitantes", label: "Portaria e controle de visitantes" },
+      { value: "interfonia", label: "Interfonia" },
+      { value: "alarmes", label: "Alarmes" },
+      { value: "entregas", label: "Gestão de entregas" },
+      { value: "aplicativo", label: "Aplicativo e comunicação" },
+      { value: "integracao", label: "Integração de sistemas" },
+      { value: "modernizacao", label: "Manutenção ou modernização" },
+      { value: "implantacao", label: "Projeto novo / implantação" },
+      { value: "outro", label: "Outro" },
+    ],
+  },
+  details: {
+    id: "biz-projectt-details",
+    label: "Detalhes adicionais (opcional)",
+    type: "textarea",
+    required: false,
+    maxLength: 700,
+    placeholder: "Ex.: controle de visitantes, acesso por QR Code, gestão de entregas ou integração com o aplicativo.",
+    helper: "Não informe senhas, códigos de acesso ou dados pessoais de moradores e usuários.",
   },
 };
 

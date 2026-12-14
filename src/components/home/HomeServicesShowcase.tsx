@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { captureUtmsFromUrl } from "@/lib/utmCapture";
 import { ALEM_DA_INFORMATICA } from "@/lib/homeContextos";
 import { HOME_PHOTOGRAPHY } from "./homePhotography";
 import "./home-services.css";
@@ -138,9 +139,20 @@ const services: readonly ShowcaseService[] = [
 export const HOME_SERVICES_SHOWCASE_ROUTES: readonly string[] =
   services.flatMap((service) => service.links.map((link) => link.href));
 
-const otherSpecialties = [
+type OtherSpecialty = {
+  label: string;
+  href: string;
+  analyticsLocation?: string;
+};
+
+const otherSpecialties: OtherSpecialty[] = [
   ...ALEM_DA_INFORMATICA,
   { label: "Equipamentos de áudio", href: "/conserto-som-curitiba" },
+  {
+    label: "Segurança eletrônica (OTI × PROJECTT)",
+    href: "/seguranca-eletronica",
+    analyticsLocation: "home_projectt_security_campaign",
+  },
 ];
 
 // O evento GA4 permanece home_navegacao; location identifica apenas o link.
@@ -237,22 +249,46 @@ export function HomeServicesShowcase() {
           <div>
             <h3 id="home-services-other-title">Outras especialidades</h3>
             <p>
-              Equipamentos e instalações atendidos mediante consulta e
-              disponibilidade.
+              Soluções complementares, incluindo segurança eletrônica e
+              controle de acesso, com avaliação e escopo próprios.
             </p>
           </div>
           <ul>
-            {otherSpecialties.map((item, index) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  data-cta-location={`home_services_other_${index + 1}`}
-                  onClick={() => trackHomeNavigation("alem_da_informatica")}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {otherSpecialties.map((item, index) => {
+              const location =
+                item.analyticsLocation ?? `home_services_other_${index + 1}`;
+              const track = () =>
+                trackHomeNavigation(item.analyticsLocation ?? "alem_da_informatica");
+
+              return (
+                <li key={item.href}>
+                  {item.href === "/seguranca-eletronica" ? (
+                    <a
+                      href={item.href}
+                      data-cta-location={location}
+                      onClick={(event) => {
+                        track();
+                        const destination = new URL(item.href, window.location.origin);
+                        for (const [key, value] of Object.entries(captureUtmsFromUrl())) {
+                          if (value) destination.searchParams.set(key, value);
+                        }
+                        event.currentTarget.href = destination.pathname + destination.search;
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <a
+                      href={item.href}
+                      data-cta-location={location}
+                      onClick={track}
+                    >
+                      {item.label}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
