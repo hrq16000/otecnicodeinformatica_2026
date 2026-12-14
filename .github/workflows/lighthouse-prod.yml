@@ -83,6 +83,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lighthouse-prod-reports
+          retention-days: 2
           path: |
             lh-mobile.report.html
             lh-mobile.report.json

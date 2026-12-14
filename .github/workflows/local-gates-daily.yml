@@ -113,6 +113,7 @@ jobs:
         if: always()
         with:
           name: gates-locais-diarios
+          retention-days: 2
           path: |
             reports/
             public/gsc-local-status.json

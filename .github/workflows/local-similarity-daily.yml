@@ -38,4 +38,5 @@ jobs:
         if: always()
         with:
           name: relatorios-similaridade-local
+          retention-days: 2
           path: reports/

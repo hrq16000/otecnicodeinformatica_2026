@@ -41,4 +41,5 @@ jobs:
         if: always()
         with:
           name: post-deploy-indexacao
+          retention-days: 2
           path: reports/post-deploy-indexacao.*
