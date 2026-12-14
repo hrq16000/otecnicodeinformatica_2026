@@ -36,6 +36,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
     const resultsRef = useRef<HTMLUListElement>(null);
     const suggestions = manual ? rankLocalidades(LOCALIDADES_FUNCIONAIS, manualQuery) : [];
     const cepRequest = useRef(0);
+    const localityEdited = useRef(false);
     const [cep, setCep] = useState("");
     const [cepStatus, setCepStatus] = useState<"idle" | "loading" | "ok" | "erro">("idle");
 
@@ -92,8 +93,15 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
           inputMode="text"
           autoComplete="address-level3"
           enterKeyHint="next"
-          onChange={(e) => { cepRequest.current++; setCepStatus("idle"); onChange(e.target.value); }}
+          onChange={(e) => {
+            localityEdited.current = true;
+            cepRequest.current++;
+            setCepStatus("idle");
+            onChange(e.target.value);
+          }}
           onBlur={(e) => {
+            if (!localityEdited.current) return;
+            localityEdited.current = false;
             const v = e.target.value.trim();
             if (!v) return;
             const context = catalogLocalidadeContext(LOCALIDADES_FUNCIONAIS, v);
