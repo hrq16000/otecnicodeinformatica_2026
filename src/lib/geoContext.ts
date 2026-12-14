@@ -62,6 +62,14 @@ function normalizeMunicipalityName(value: string): string {
     .toLowerCase().replace(/\s+/g, " ").trim();
 }
 
+type IbgeMunicipalityRecord = {
+  id?: unknown;
+  nome?: unknown;
+  microrregiao?: { mesorregiao?: { UF?: { sigla?: unknown } | null } | null } | null;
+  "regiao-imediata"?: { "regiao-intermediaria"?: { UF?: { sigla?: unknown } | null } | null } | null;
+  UF?: { sigla?: unknown } | null;
+};
+
 /** Match an IP city against the official IBGE list for the same UF. */
 export function matchIpMunicipalityToIbge(
   city: string,
@@ -73,7 +81,7 @@ export function matchIpMunicipalityToIbge(
   const wanted = normalizeMunicipalityName(city);
   const matches = value.flatMap((raw) => {
     if (!raw || typeof raw !== "object") return [];
-    const item = raw as Record<string, any>;
+    const item = raw as IbgeMunicipalityRecord;
     const id = Number(item.id);
     const name = typeof item.nome === "string" ? item.nome.trim() : "";
     const rawUF = item.microrregiao?.mesorregiao?.UF?.sigla ??
