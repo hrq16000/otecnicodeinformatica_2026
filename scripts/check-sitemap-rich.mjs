@@ -10,7 +10,7 @@
  * Falha o build quando:
  *  1) Um bairro anunciado no sitemap não é RICH pela política central.
  *  2) Um bairro RICH ficou de fora do sitemap (perda de cobertura silenciosa).
- *  3) Um serviço curado não existe em servicosCore.ts (URL fantasma).
+ *  3) Um serviço curado não corresponde a uma página real e indexável (URL fantasma).
  *
  * Fonte única: scripts/lib/local-index-policy.mjs (mesmo JSON que o runtime
  * consome em src/lib/localIndexPolicy.json), portanto gate e app não podem
