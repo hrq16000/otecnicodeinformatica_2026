@@ -227,8 +227,11 @@ const OrdemDeServico = () => {
                     id="os-local"
                     value={form.local}
                     onChange={set("local")}
-                    placeholder="Ex.: Batel, Curitiba"
+                    placeholder="Ex.: Batel, Curitiba/PR"
                   />
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    Se preenchida automaticamente, a cidade/UF é uma sugestão aproximada da rede; confira ou corrija.
+                  </p>
                 </div>
               </div>
 
