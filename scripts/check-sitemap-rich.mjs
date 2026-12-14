@@ -56,21 +56,26 @@ function hasDedicatedIndexablePage(routePath) {
       line.trim().startsWith('"' + routePath + '":') ||
       line.trim().startsWith("'" + routePath + "':"),
   );
-  const componentMatch = routeLine?.match(/=>\s*<([A-Z][A-Za-z0-9]*)\s*\/>/);
+  const componentMatch = routeLine?.match(
+    /=>\s*<([A-Z][A-Za-z0-9]*)\s*\/>/,
+  );
   if (!componentMatch) return false;
 
   const componentName = componentMatch[1];
-  const importPattern = new RegExp(
-    "const\\s+" + componentName + "\\s*=\\s*lazyPagina\\(\\(\\)\\s*=>\\s*import\\([\"']([^\"']+)[\"']\\)\\)",
+  const importLine = routeRegistry.split(/\r?\n/).find((line) =>
+    line.trim().startsWith(
+      "const " + componentName + " = lazyPagina(() => import(",
+    ),
   );
-  const importMatch = routeRegistry.match(importPattern);
+  const importMatch = importLine?.match(/import\(["']([^"']+)["']\)/);
   if (!importMatch) return false;
 
   const modulePath = path.resolve("src", importMatch[1]);
   const candidates = [
     modulePath,
-    ...[".tsx", ".ts", ".jsx", ".js"].map((extension) => modulePath + extension),
-    ...["index.tsx", "index.ts", "index.jsx", "index.js"].map((file) => path.join(modulePath, file)),
+    ...[".tsx", ".ts", ".jsx", ".js"].map(
+      (extension) => modulePath + extension,
+    ),
   ];
   const sourcePath = candidates.find((candidate) => fs.existsSync(candidate));
   if (!sourcePath) return false;
