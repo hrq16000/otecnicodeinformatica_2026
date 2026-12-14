@@ -34,7 +34,7 @@ describe("R3 locality continuity", () => {
   });
 
   it("does not promote a silent IP-prefilled city/UF to an explicit manual choice", () => {
-    render(<LocalidadeInput id="localidade" value="Curitiba/PR" onChange={vi.fn()} />);
+    render(<><label htmlFor="localidade">Bairro e cidade</label><LocalidadeInput id="localidade" value="Curitiba/PR" onChange={vi.fn()} /></>);
     fireEvent.blur(screen.getByLabelText("Bairro e cidade"));
     expect(geo).not.toHaveBeenCalled();
   });
