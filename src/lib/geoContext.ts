@@ -109,7 +109,7 @@ export function getGeoContext(): GeoContext | null {
 
 export function subscribeGeo(fn: (g: GeoContext | null) => void) {
   listeners.add(fn);
-  return () => listeners.delete(fn);
+  return () => { listeners.delete(fn); };
 }
 
 /** Sugestão pronta para pré-preencher "Bairro e cidade". Vazio se incerto. */
