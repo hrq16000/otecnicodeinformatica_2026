@@ -50,30 +50,18 @@ const coreSlugs = new Set(
 );
 const routeRegistry = fs.readFileSync("src/legacyRouteElements.tsx", "utf8");
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\// 3 — todo serviço curado precisa existir em servicosCore.ts
-const core = fs.readFileSync("src/lib/servicosCore.ts", "utf8");
-const coreSlugs = new Set(
-  [...core.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*\{/gm)].map((m) => m[1]),
-);
-for (const { path } of SERVICOS) {
-  const slug = path.replace("/servicos/", "");
-  if (!coreSlugs.has(slug)) {
-    errors.push(`Serviço no sitemap sem página em servicosCore.ts: ${path}`);
-  }
-}");
-}
-
 function hasDedicatedIndexablePage(routePath) {
-  const routePattern = new RegExp(
-    `["']${escapeRegExp(routePath)}["']\\s*:\\s*\\(\\)\\s*=>\\s*<([A-Z][A-Za-z0-9]*)\\s*\\/>`,
+  const routeLine = routeRegistry.split(/\r?\n/).find(
+    (line) =>
+      line.trim().startsWith(\`"\${routePath}":\`) ||
+      line.trim().startsWith(\`'\${routePath}':\`),
   );
-  const routeMatch = routeRegistry.match(routePattern);
-  if (!routeMatch) return false;
+  const componentMatch = routeLine?.match(/=>\s*<([A-Z][A-Za-z0-9]*)\s*\/>/);
+  if (!componentMatch) return false;
 
-  const componentName = routeMatch[1];
+  const componentName = componentMatch[1];
   const importPattern = new RegExp(
-    `const\\s+${componentName}\\s*=\\s*lazyPagina\\(\\(\\)\\s*=>\\s*import\\(["']([^"']+)["']\\)\\)`,
+    \`const\\s+\${componentName}\\s*=\\s*lazyPagina\\(\\(\\)\\s*=>\\s*import\\(["']([^"']+)["']\\)\\)\`,
   );
   const importMatch = routeRegistry.match(importPattern);
   if (!importMatch) return false;
@@ -88,12 +76,12 @@ function hasDedicatedIndexablePage(routePath) {
   if (!sourcePath) return false;
 
   const pageSource = fs.readFileSync(sourcePath, "utf8");
-  const seoTag = pageSource.match(/<PageSEO\\b[\\s\\S]*?\\/>/);
+  const seoTag = pageSource.match(/<PageSEO\b[\s\S]*?\/>/);
   return (
-    pageSource.includes(`const PATH = "${routePath}"`) &&
+    pageSource.includes(\`const PATH = "\${routePath}"\`) &&
     seoTag !== null &&
-    /\\bpath=\\{PATH\\}/.test(seoTag[0]) &&
-    !/\\bnoindex(?:\\s|=|>)/.test(seoTag[0])
+    /\bpath=\{PATH\}/.test(seoTag[0]) &&
+    !/\bnoindex(?:\s|=|>)/.test(seoTag[0])
   );
 }
 
