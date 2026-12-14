@@ -112,7 +112,7 @@ jobs:
       - name: Copy proibida e claims de confiança
         run: npm run check:copy
       - name: NAP / WhatsApp oficial
-        run: npm run check:nap
+        run: npm run check:nap -- --confirm-owner-policy --require-all-pages
 
       # ── HTML estático + JSON-LD do build compilado
       - name: JSON-LD validation
