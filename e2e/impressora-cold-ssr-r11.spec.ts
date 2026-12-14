@@ -69,21 +69,41 @@ test.describe("Impressora Curitiba — SSR frio sem JavaScript", () => {
         // The global consent notice is a non-modal fixed panel. Center the
         // native summary before hit-testing so its box is not underneath it.
         await summary.evaluate((element) =>
-          element.scrollIntoView({ block: "center", inline: "nearest" }),
+          element.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }),
         );
         const hitTest = await summary.evaluate((element) => {
           const rect = element.getBoundingClientRect();
-          const top = document.elementFromPoint(
-            rect.left + rect.width / 2,
-            rect.top + rect.height / 2,
-          );
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const pointInViewport =
+            x >= 0 && x < window.innerWidth && y >= 0 && y < window.innerHeight;
+          const top = pointInViewport ? document.elementFromPoint(x, y) : null;
           return {
+            pointInViewport,
             receivesPointer: top === element || Boolean(top && element.contains(top)),
             consentIntercepts: Boolean(top?.closest("[data-consent-banner-shell]")),
+            rect: {
+              left: rect.left,
+              top: rect.top,
+              right: rect.right,
+              bottom: rect.bottom,
+              width: rect.width,
+              height: rect.height,
+            },
+            viewport: { width: window.innerWidth, height: window.innerHeight },
+            hitTarget: top
+              ? {
+                  tag: top.tagName,
+                  id: top.id,
+                  role: top.getAttribute("role"),
+                  className: top.getAttribute("class")?.slice(0, 120) ?? "",
+                }
+              : null,
           };
         });
-        expect(hitTest.consentIntercepts).toBe(false);
-        expect(hitTest.receivesPointer).toBe(true);
+        expect(hitTest.pointInViewport, JSON.stringify(hitTest)).toBe(true);
+        expect(hitTest.consentIntercepts, JSON.stringify(hitTest)).toBe(false);
+        expect(hitTest.receivesPointer, JSON.stringify(hitTest)).toBe(true);
 
         await summary.click();
         await expect(item).toHaveAttribute("open", "");
@@ -190,7 +210,14 @@ test.describe("Impressora Curitiba — CTAs contextuais no funil canônico", () 
     // A confirmed visitor answer must still require explicit discard confirmation.
     await cta.click();
     await expect(dialog).toBeVisible();
-    await dialog.getByRole("button", { name: "Para mim ou minha residência", exact: true }).click();
+    await expect(dialog.getByText("Este atendimento é para quem?", { exact: true })).toBeVisible();
+    const residentialChoice = dialog.getByRole("radio", { name: "Para mim ou minha residência", exact: true });
+    const businessChoice = dialog.getByRole("radio", { name: "Para uma empresa ou organização", exact: true });
+    await expect(residentialChoice).toBeVisible();
+    await expect(businessChoice).toBeVisible();
+    await expect(residentialChoice).toHaveAttribute("aria-checked", "false");
+    await expect(businessChoice).toHaveAttribute("aria-checked", "false");
+    await residentialChoice.click();
     await expect(dialog.getByLabel("Bairro e cidade")).toBeVisible();
 
     // Escape closes the manual locality suggestions first and restores focus.
