@@ -185,9 +185,6 @@ export const TriageField = forwardRef<HTMLDivElement, Props>(
             placeholder={field.placeholder}
             ariaDescribedBy={field.helper ? describedById : undefined}
           />
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            Se preenchida automaticamente, a cidade/UF é uma sugestão aproximada da rede; confira ou corrija antes de continuar.
-          </p>
         )}
 
         {field.type === "text" && field.id !== "bairro" && (
