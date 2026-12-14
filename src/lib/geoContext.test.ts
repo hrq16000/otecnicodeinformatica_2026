@@ -21,7 +21,7 @@ describe("OTI coarse GeoIP locality", () => {
 
 
   it("suggests city and UF together instead of a city-only value", () => {
-    setGeoFromUser({ city: "Curitiba", uf: "PR", region: "Paraná", source: "ip" });
+    setGeoFromUser({ city: "Curitiba", uf: "PR", region: "Paraná", source: "manual" });
     expect(geoSuggestion()).toBe("Curitiba/PR");
   });
 
