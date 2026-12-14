@@ -53,15 +53,15 @@ const routeRegistry = fs.readFileSync("src/legacyRouteElements.tsx", "utf8");
 function hasDedicatedIndexablePage(routePath) {
   const routeLine = routeRegistry.split(/\r?\n/).find(
     (line) =>
-      line.trim().startsWith(\`"\${routePath}":\`) ||
-      line.trim().startsWith(\`'\${routePath}':\`),
+      line.trim().startsWith('"' + routePath + '":') ||
+      line.trim().startsWith("'" + routePath + "':"),
   );
   const componentMatch = routeLine?.match(/=>\s*<([A-Z][A-Za-z0-9]*)\s*\/>/);
   if (!componentMatch) return false;
 
   const componentName = componentMatch[1];
   const importPattern = new RegExp(
-    \`const\\s+\${componentName}\\s*=\\s*lazyPagina\\(\\(\\)\\s*=>\\s*import\\(["']([^"']+)["']\\)\\)\`,
+    "const\\s+" + componentName + "\\s*=\\s*lazyPagina\\(\\(\\)\\s*=>\\s*import\\([\"']([^\"']+)[\"']\\)\\)",
   );
   const importMatch = routeRegistry.match(importPattern);
   if (!importMatch) return false;
@@ -78,7 +78,7 @@ function hasDedicatedIndexablePage(routePath) {
   const pageSource = fs.readFileSync(sourcePath, "utf8");
   const seoTag = pageSource.match(/<PageSEO\b[\s\S]*?\/>/);
   return (
-    pageSource.includes(\`const PATH = "\${routePath}"\`) &&
+    pageSource.includes('const PATH = "' + routePath + '"') &&
     seoTag !== null &&
     /\bpath=\{PATH\}/.test(seoTag[0]) &&
     !/\bnoindex(?:\s|=|>)/.test(seoTag[0])
