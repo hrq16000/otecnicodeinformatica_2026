@@ -9,6 +9,8 @@
 export interface GeoContext {
   city?: string;
   region?: string;
+  /** Canonical Brazilian state abbreviation when the source provides it. */
+  uf?: string;
   neighborhood?: string;
   /**
    * "ip" = aproximado pela operadora; "cep" = consulta de CEP informado;
@@ -28,6 +30,31 @@ const CONFIANCA: Record<GeoContext["source"], number> = {
 
 const KEY = "__geo_ctx__";
 const TTL = 1000 * 60 * 60 * 6; // 6h
+const BR_UFS = new Set("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" "));
+
+function normalizeIpUf(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const raw = value.trim().toUpperCase();
+  const uf = raw.startsWith("BR-") ? raw.slice(3) : raw;
+  return BR_UFS.has(uf) ? uf : undefined;
+}
+
+/** Pure parser for the coarse IP provider response; never accepts coordinates or raw IP. */
+export function parseIpGeoResponse(value: unknown, now = Date.now()): GeoContext | null {
+  if (!value || typeof value !== "object") return null;
+  const data = value as Record<string, unknown>;
+  const city = typeof data.city === "string" ? data.city.trim().replace(/\\s+/g, " ") : "";
+  const uf = normalizeIpUf(data.region_code);
+  if (data.success !== true || String(data.country_code ?? "").toUpperCase() !== "BR" ||
+      !uf || !/^[\\p{L}\\p{M}0-9 .'-]{2,80}$/u.test(city)) return null;
+  return {
+    city,
+    region: typeof data.region === "string" ? data.region : undefined,
+    uf,
+    source: "ip",
+    at: now,
+  };
+}
 
 let current: GeoContext | null = null;
 const listeners = new Set<(g: GeoContext | null) => void>();
@@ -59,6 +86,7 @@ export function setGeoFromUser(input: {
   neighborhood?: string;
   region?: string;
   source?: "cep" | "manual";
+  uf?: string;
 }): GeoContext | null {
   const city = input.city?.trim();
   if (!city) return null;
@@ -66,6 +94,7 @@ export function setGeoFromUser(input: {
     city,
     neighborhood: input.neighborhood?.trim() || undefined,
     region: input.region?.trim() || undefined,
+    uf: normalizeIpUf(input.uf) ?? normalizeIpUf(input.region),
     source: input.source ?? "manual",
     at: Date.now(),
   };
@@ -87,7 +116,8 @@ export function subscribeGeo(fn: (g: GeoContext | null) => void) {
 export function geoSuggestion(): string {
   const g = read();
   if (!g?.city) return "";
-  return g.neighborhood ? `${g.neighborhood}, ${g.city}` : g.city;
+  const city = g.uf ? `${g.city}/${g.uf}` : g.city;
+  return g.neighborhood ? `${g.neighborhood}, ${city}` : city;
 }
 
 const withTimeout = (ms: number) => {
@@ -101,11 +131,10 @@ export async function detectByIp(): Promise<GeoContext | null> {
   if (read()) return read();
   const t = withTimeout(3500);
   try {
-    const res = await fetch("https://ipwho.is/?fields=city,region,success", { signal: t.signal });
+    const res = await fetch("https://ipwho.is/?fields=success,country_code,city,region,region_code", { signal: t.signal });
     if (!res.ok) return null;
-    const data = (await res.json()) as { success?: boolean; city?: string; region?: string };
-    if (!data?.success || !data.city) return null;
-    const next: GeoContext = { city: data.city, region: data.region, source: "ip", at: Date.now() };
+    const next = parseIpGeoResponse(await res.json());
+    if (!next) return null;
     write(next);
     return next;
   } catch {
@@ -134,6 +163,7 @@ async function reverseGeocode(lat: number, lng: number): Promise<GeoContext | nu
     return {
       city,
       region: d.principalSubdivisionCode?.replace("BR-", ""),
+      uf: normalizeIpUf(d.principalSubdivisionCode),
       neighborhood,
       source: "precise",
       at: Date.now(),
