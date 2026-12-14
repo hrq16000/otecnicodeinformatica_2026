@@ -35,3 +35,5 @@ Base 64508c7. Integração em branch isolada. Homologação e publicação depen
 ### Homologação do SHA
 
 - Os testes e workflows do novo SHA ainda precisam executar. Nenhuma aprovação anterior é transferida. Sem merge, publicação, alteração de banco, migrations, credenciais ou Lovable.
+
+- O teste novo `e2e/impressora-cold-ssr-r11.spec.ts` foi incluído nas listas funcionais existentes de Chromium e Firefox; nenhuma condição, threshold, assertion de performance ou gate foi relaxado.

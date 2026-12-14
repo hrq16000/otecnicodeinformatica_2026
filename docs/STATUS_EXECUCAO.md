@@ -739,3 +739,5 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - CTAs de impressoras migrados dos encaminhamentos `window.open(wa.me)` para o contrato canônico F3 `createPortalEntry` + `portalCta`, com quatro origens distintas e Curitiba/PR como sugestão, nunca localidade confirmada.
 - LCP Home: não alterado sem causa demonstrada. A Home/root/ponte on-demand mantêm blobs iguais entre main e candidata; a captura bruta de trace e a comparação do job de main foram puladas pelos gates de escopo. O gate LCP continua pendente/bloqueante. Evidências e limites em [OTI-FILA-ZERO-20261213-R1.md](OTI-FILA-ZERO-20261213-R1.md).
 - Novo SHA: aguardar CI, E2E, Lighthouse e weekly-gates integrais. Não integrar nem declarar publicação enquanto qualquer gate obrigatório estiver vermelho.
+
+- O teste novo `e2e/impressora-cold-ssr-r11.spec.ts` foi incluído nas listas funcionais existentes de Chromium e Firefox; nenhuma condição, threshold, assertion de performance ou gate foi relaxado.
