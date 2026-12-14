@@ -51,22 +51,24 @@ const coreSlugs = new Set(
 const routeRegistry = fs.readFileSync("src/legacyRouteElements.tsx", "utf8");
 
 function hasDedicatedIndexablePage(routePath) {
-  const routeLine = routeRegistry.split(/\r?\n/).find(
-    (line) =>
-      line.trim().startsWith('"' + routePath + '":') ||
-      line.trim().startsWith("'" + routePath + "':"),
-  );
-  const componentMatch = routeLine?.match(
-    /=>\s*<([A-Z][A-Za-z0-9]*)\s*\/>/,
-  );
+  const routeLine = routeRegistry
+    .split(/\r?\n/)
+    .find(
+      (line) =>
+        line.trim().startsWith('"' + routePath + '":') ||
+        line.trim().startsWith("'" + routePath + "':"),
+    );
+  const componentMatch = routeLine?.match(/=>\s*<([A-Z][A-Za-z0-9]*)\s*\/>/);
   if (!componentMatch) return false;
 
   const componentName = componentMatch[1];
-  const importLine = routeRegistry.split(/\r?\n/).find((line) =>
-    line.trim().startsWith(
-      "const " + componentName + " = lazyPagina(() => import(",
-    ),
-  );
+  const importLine = routeRegistry
+    .split(/\r?\n/)
+    .find((line) =>
+      line
+        .trim()
+        .startsWith("const " + componentName + " = lazyPagina(() => import("),
+    );
   const importMatch = importLine?.match(/import\(["']([^"']+)["']\)/);
   if (!importMatch) return false;
 
@@ -95,12 +97,16 @@ for (const { path: routePath } of SERVICOS) {
     ? routePath.slice("/servicos/".length)
     : routePath;
   if (!coreSlugs.has(slug) && !hasDedicatedIndexablePage(routePath)) {
-    errors.push(`Serviço no sitemap sem página indexável registrada: ${routePath}`);
+    errors.push(
+      `Serviço no sitemap sem página indexável registrada: ${routePath}`,
+    );
   }
 }
 
 if (errors.length) {
-  console.error("❌ check:sitemap-rich falhou:\n" + errors.map((e) => ` - ${e}`).join("\n"));
+  console.error(
+    "❌ check:sitemap-rich falhou:\n" + errors.map((e) => ` - ${e}`).join("\n"),
+  );
   process.exit(1);
 }
 console.log(
