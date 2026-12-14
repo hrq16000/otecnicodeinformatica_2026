@@ -37,3 +37,34 @@ Base 64508c7. Integração em branch isolada. Homologação e publicação depen
 - Os testes e workflows do novo SHA ainda precisam executar. Nenhuma aprovação anterior é transferida. Sem merge, publicação, alteração de banco, migrations, credenciais ou Lovable.
 
 - O teste novo `e2e/impressora-cold-ssr-r11.spec.ts` foi incluído nas listas funcionais existentes de Chromium e Firefox; nenhuma condição, threshold, assertion de performance ou gate foi relaxado.
+
+
+## R1.2 — 14/12/2026 — correção dos testes de impressoras
+
+**PR:** #754 · **branch:** `integration/fila-zero-20261213-r1` · **SHA de código:** `4bf6fc2fd5ed0b73bfb365bf0128cd6de5d4ae1b` · **SHA de testes:** `6190bd063505d25ea6cc8b40cd105b91665d33fa`.
+
+### Falha A — FAQ SSR e consentimento
+
+- A FAQ usa HTML nativo `<details>/<summary>` e o FAQPage permanece único/coerente. A causa observada foi o banner global de consentimento: painel fixo, não modal, com `z-index` alto, interceptando o ponto de ponteiro quando o `summary` ficava próximo à borda inferior após a rolagem mínima do Playwright.
+- O teste agora centraliza cada `summary`, valida o alvo real com `document.elementFromPoint` e confirma que o banner não intercepta o ponto antes do clique normal (sem `force`). Também verifica abertura/fechamento por Enter e a resposta visível sem JavaScript.
+- Não foi escondido nem removido o consentimento; não houve alteração no contrato LGPD ou na implementação da FAQ.
+
+### Falha B — fechamento e origem das respostas
+
+- A rota `/conserto-impressora-curitiba` fornece `equipment: outro` e `fields.equip-nome: impressora` com proveniência `route`. O antigo `hasAnswers` tratava a mera presença de equipamento/ramo como resposta do visitante e disparava `window.confirm` indevidamente.
+- Sem listener de diálogo, Playwright descarta a confirmação nativa; `handleOpenChange` recebe `false` e mantém o diálogo aberto. Isso explica as falhas de `toBeHidden` nos três tamanhos e projetos.
+- `hasVisitorProvidedAnswers` agora exclui somente valores marcados como `route`; respostas do chat, campos digitados/selecionados, observações, termos aceitos e confirmações comerciais continuam protegidos. Valores restaurados sem proveniência permanecem conservadoramente protegidos.
+- A bateria E2E cobre: Escape sem confirmação para preset puro; seleção residencial efetiva; primeiro Escape fecha sugestões de localidade e devolve foco; próximo Escape mostra confirmação; dismiss mantém a triagem; accept fecha.
+
+### Arquivos alterados em R1.2
+
+- `src/components/WhatsAppFunnel.tsx`
+- `e2e/impressora-cold-ssr-r11.spec.ts`
+- `docs/OTI-FILA-ZERO-20261213-R1.md`
+- `docs/STATUS_EXECUCAO.md`
+
+### Homologação
+
+- SHA de código: `4bf6fc2fd5ed0b73bfb365bf0128cd6de5d4ae1b`; SHA de testes: `6190bd063505d25ea6cc8b40cd105b91665d33fa`. A atualização documental é o commit seguinte na mesma branch.
+- CI funcional, E2E integral, Lighthouse, SSR gates e Weekly Gates integral (incluindo mutação) precisam concluir no HEAD final. Resultados de SHAs anteriores não são transferidos.
+- Sem merge na MAIN, sem publicação, sem alterações de banco/migrations, credenciais, Supabase dedicado ou Lovable. A autorização de integração permanece com o orquestrador.

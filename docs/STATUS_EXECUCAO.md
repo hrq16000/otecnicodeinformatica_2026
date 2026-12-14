@@ -741,3 +741,13 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - Novo SHA: aguardar CI, E2E, Lighthouse e weekly-gates integrais. Não integrar nem declarar publicação enquanto qualquer gate obrigatório estiver vermelho.
 
 - O teste novo `e2e/impressora-cold-ssr-r11.spec.ts` foi incluído nas listas funcionais existentes de Chromium e Firefox; nenhuma condição, threshold, assertion de performance ou gate foi relaxado.
+
+
+## 14/12/2026 — OTI-FILA-ZERO-20261213-R1.2
+
+- PR #754 / branch `integration/fila-zero-20261213-r1`. Código: `4bf6fc2fd5ed0b73bfb365bf0128cd6de5d4ae1b`; teste: `6190bd063505d25ea6cc8b40cd105b91665d33fa`.
+- FAQ SSR: causa comprovada foi hit-test interceptado pelo banner fixo de consentimento em mobile após rolagem mínima. Teste centraliza, confere `elementFromPoint`, mantém consentimento visível e valida pointer + teclado nativo sem JS.
+- Triagem: route preset de impressora preenchia equipamento/nome com proveniência `route`, mas o antigo guard disparava confirmação como se fossem respostas do visitante. Guard agora distingue proveniência; respostas reais/restauradas continuam protegidas.
+- E2E adicional cobre preset sem confirmação, resposta residencial com confirmação nativa, Escape para fechar sugestões de localidade primeiro, dismiss/accept e fechamento final. Nenhum click forçado, teste ignorado ou gate enfraquecido.
+- Gates oficiais devem executar no HEAD final após a atualização documental: Unit, TypeScript, Build, Security, Quality CI, E2E funcional/integral, Lighthouse, SSR e Weekly Gates integral com mutação. Nenhuma aprovação de SHA anterior é transferida.
+- Não fazer merge nem publicar nesta rodada. Sem banco, migrations, credenciais, Supabase dedicado ou Lovable.
