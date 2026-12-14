@@ -1,36 +1,8 @@
-import { useEffect, useRef } from "react";
-
 /**
- * Invisible component that triggers browser geolocation permission
- * when it enters the viewport (via IntersectionObserver).
- * Place it above sections that benefit from location data.
+ * Legacy compatibility component.
+ * Visitor location is resolved silently by GeoAutoDetect using coarse IP data.
+ * Never request browser GPS because a section enters the viewport.
  */
-export const GeolocationTrigger = () => {
-  const triggerRef = useRef<HTMLDivElement>(null);
-  const triggered = useRef(false);
+export const GeolocationTrigger = () => null;
 
-  useEffect(() => {
-    const el = triggerRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !triggered.current) {
-          triggered.current = true;
-          navigator.geolocation?.getCurrentPosition(
-            () => {},
-            () => {},
-            { enableHighAccuracy: false, timeout: 5000 }
-          );
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "200px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return <div ref={triggerRef} aria-hidden="true" className="h-0 w-0 overflow-hidden" />;
-};
+export default GeolocationTrigger;

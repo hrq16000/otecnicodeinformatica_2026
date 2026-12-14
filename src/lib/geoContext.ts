@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // GEO CONTEXTO (uso interno)
-// 1) Aproximação por IP (cidade/UF) logo no carregamento.
+// 1) Aproximação por IP (cidade/UF) em segundo plano ou sob demanda.
 // 2) Localização precisa somente após ação explicitamente autorizada.
 // Regra: se não houver confiança, NÃO exibir nada. Melhor ocultar
 // do que errar. O valor é usado apenas para pré-sugerir campos.
@@ -9,6 +9,9 @@
 export interface GeoContext {
   city?: string;
   region?: string;
+  /** Canonical Brazilian state abbreviation when the source provides it. */
+  uf?: string;
+  municipalityIbgeId?: number;
   neighborhood?: string;
   /**
    * "ip" = aproximado pela operadora; "cep" = consulta de CEP informado;
@@ -28,6 +31,95 @@ const CONFIANCA: Record<GeoContext["source"], number> = {
 
 const KEY = "__geo_ctx__";
 const TTL = 1000 * 60 * 60 * 6; // 6h
+const BR_UFS = new Set("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" "));
+
+function normalizeIpUf(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const raw = value.trim().toUpperCase();
+  const uf = raw.startsWith("BR-") ? raw.slice(3) : raw;
+  return BR_UFS.has(uf) ? uf : undefined;
+}
+
+/** Pure parser for the coarse IP provider response; never accepts coordinates or raw IP. */
+export function parseIpGeoResponse(value: unknown, now = Date.now()): GeoContext | null {
+  if (!value || typeof value !== "object") return null;
+  const data = value as Record<string, unknown>;
+  const city = typeof data.city === "string" ? data.city.trim().replace(/\s+/g, " ") : "";
+  const uf = normalizeIpUf(data.region_code);
+  if (data.success !== true || String(data.country_code ?? "").toUpperCase() !== "BR" ||
+      !uf || !/^[\p{L}\p{M}0-9 .'-]{2,80}$/u.test(city)) return null;
+  return {
+    city,
+    region: typeof data.region === "string" ? data.region : undefined,
+    uf,
+    source: "ip",
+    at: now,
+  };
+}
+
+function normalizeMunicipalityName(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+type IbgeMunicipalityRecord = {
+  id?: unknown;
+  nome?: unknown;
+  microrregiao?: { mesorregiao?: { UF?: { sigla?: unknown } | null } | null } | null;
+  "regiao-imediata"?: { "regiao-intermediaria"?: { UF?: { sigla?: unknown } | null } | null } | null;
+  UF?: { sigla?: unknown } | null;
+};
+
+/** Match an IP city against the official IBGE list for the same UF. */
+export function matchIpMunicipalityToIbge(
+  city: string,
+  uf: string,
+  value: unknown,
+): { id: number; city: string; uf: string } | null {
+  const state = normalizeIpUf(uf);
+  if (!state || !Array.isArray(value)) return null;
+  const wanted = normalizeMunicipalityName(city);
+  const matches = value.flatMap((raw) => {
+    if (!raw || typeof raw !== "object") return [];
+    const item = raw as IbgeMunicipalityRecord;
+    const id = Number(item.id);
+    const name = typeof item.nome === "string" ? item.nome.trim() : "";
+    const rawUF = item.microrregiao?.mesorregiao?.UF?.sigla ??
+      item["regiao-imediata"]?.["regiao-intermediaria"]?.UF?.sigla ??
+      item.UF?.sigla;
+    const rowUF = normalizeIpUf(rawUF);
+    if (!Number.isSafeInteger(id) || id <= 0 || !name || rowUF !== state ||
+        normalizeMunicipalityName(name) !== wanted) return [];
+    return [{ id, city: name, uf: state }];
+  });
+  return matches.length === 1 ? matches[0] : null;
+}
+
+const ibgeMunicipalityCache = new Map<string, Promise<unknown>>();
+
+async function resolveIpMunicipality(city: string, uf: string) {
+  const state = normalizeIpUf(uf);
+  if (!state) return null;
+  let pending = ibgeMunicipalityCache.get(state);
+  if (!pending) {
+    pending = (async () => {
+      const timeout = withTimeout(3500);
+      try {
+        const response = await fetch(
+          `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${state}/municipios?orderBy=nome`,
+          { signal: timeout.signal, cache: "force-cache" },
+        );
+        if (!response.ok) throw new Error("IBGE catalogue unavailable");
+        return await response.json();
+      } finally {
+        timeout.done();
+      }
+    })();
+    ibgeMunicipalityCache.set(state, pending);
+    void pending.catch(() => ibgeMunicipalityCache.delete(state));
+  }
+  return matchIpMunicipalityToIbge(city, state, await pending);
+}
 
 let current: GeoContext | null = null;
 const listeners = new Set<(g: GeoContext | null) => void>();
@@ -59,6 +151,8 @@ export function setGeoFromUser(input: {
   neighborhood?: string;
   region?: string;
   source?: "cep" | "manual";
+  uf?: string;
+  municipalityIbgeId?: number;
 }): GeoContext | null {
   const city = input.city?.trim();
   if (!city) return null;
@@ -66,6 +160,9 @@ export function setGeoFromUser(input: {
     city,
     neighborhood: input.neighborhood?.trim() || undefined,
     region: input.region?.trim() || undefined,
+    uf: normalizeIpUf(input.uf) ?? normalizeIpUf(input.region),
+    municipalityIbgeId: Number.isSafeInteger(input.municipalityIbgeId) && (input.municipalityIbgeId ?? 0) > 0
+      ? input.municipalityIbgeId : undefined,
     source: input.source ?? "manual",
     at: Date.now(),
   };
@@ -80,14 +177,15 @@ export function getGeoContext(): GeoContext | null {
 
 export function subscribeGeo(fn: (g: GeoContext | null) => void) {
   listeners.add(fn);
-  return () => listeners.delete(fn);
+  return () => { listeners.delete(fn); };
 }
 
 /** Sugestão pronta para pré-preencher "Bairro e cidade". Vazio se incerto. */
 export function geoSuggestion(): string {
   const g = read();
   if (!g?.city) return "";
-  return g.neighborhood ? `${g.neighborhood}, ${g.city}` : g.city;
+  const city = g.uf ? `${g.city}/${g.uf}` : g.city;
+  return g.neighborhood ? `${g.neighborhood}, ${city}` : city;
 }
 
 const withTimeout = (ms: number) => {
@@ -97,21 +195,44 @@ const withTimeout = (ms: number) => {
 };
 
 /** Aproximação por IP/operadora — silenciosa, sem bloquear render. */
+let ipDetectionPromise: Promise<GeoContext | null> | null = null;
+
+/** Aproximação por IP/operadora — deduplicada, silenciosa e sem bloquear render. */
 export async function detectByIp(): Promise<GeoContext | null> {
-  if (read()) return read();
-  const t = withTimeout(3500);
+  const existing = read();
+  if (existing) return existing;
+  if (ipDetectionPromise) return ipDetectionPromise;
+
+  const pending = (async (): Promise<GeoContext | null> => {
+    const t = withTimeout(3500);
+    try {
+      const res = await fetch("https://ipwho.is/?fields=success,country_code,city,region,region_code", { signal: t.signal });
+      if (!res.ok) return null;
+      const hint = parseIpGeoResponse(await res.json());
+      if (!hint || !hint.uf) return null;
+      const municipality = await resolveIpMunicipality(hint.city ?? "", hint.uf);
+      if (!municipality) return null;
+      const next: GeoContext = {
+        ...hint,
+        city: municipality.city,
+        uf: municipality.uf,
+        municipalityIbgeId: municipality.id,
+        at: Date.now(),
+      };
+      write(next);
+      return next;
+    } catch {
+      return null;
+    } finally {
+      t.done();
+    }
+  })();
+
+  ipDetectionPromise = pending;
   try {
-    const res = await fetch("https://ipwho.is/?fields=city,region,success", { signal: t.signal });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { success?: boolean; city?: string; region?: string };
-    if (!data?.success || !data.city) return null;
-    const next: GeoContext = { city: data.city, region: data.region, source: "ip", at: Date.now() };
-    write(next);
-    return next;
-  } catch {
-    return null;
+    return await pending;
   } finally {
-    t.done();
+    if (ipDetectionPromise === pending) ipDetectionPromise = null;
   }
 }
 
@@ -134,6 +255,7 @@ async function reverseGeocode(lat: number, lng: number): Promise<GeoContext | nu
     return {
       city,
       region: d.principalSubdivisionCode?.replace("BR-", ""),
+      uf: normalizeIpUf(d.principalSubdivisionCode),
       neighborhood,
       source: "precise",
       at: Date.now(),

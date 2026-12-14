@@ -685,6 +685,21 @@ export const WhatsAppFunnel = () => {
     [applyField, commit],
   );
 
+  /** Applies an IP-derived locality as an editable suggestion, never as confirmation. */
+  const suggestField = useCallback((id: string, value: string) => {
+    if (!value.trim()) return;
+    const key = id === "symptom" ? id : id.startsWith("biz-") ? `business.${id}` : `fields.${id}`;
+    const current = answersRef.current;
+    const existing = id === "symptom" ? current.symptom : id.startsWith("biz-")
+      ? current.business[id]
+      : current.fields[id];
+    if (existing?.trim() || current.fields["private-address"]?.trim()) return;
+
+    commit(applyField(current, id, value));
+    suggestedRef.current[key] = value;
+    provenanceRef.current[key] = { source: "derived", confirmed: false };
+  }, [applyField, commit]);
+
   const setCustomerType = useCallback(
     (value: CustomerType) => {
       setInvalidField(null);
@@ -929,7 +944,7 @@ export const WhatsAppFunnel = () => {
     openRef.current = true;
     setOpen(true);
     // GeoIP fornece cidade/UF aproximadas, nunca endereço nem confirmação de cobertura.
-    // Quando integrado, entra como sugestão derivada não confirmada; edição manual ou relato explícito prevalecem.
+    // A estimativa entra somente como sugestão derivada não confirmada; edição manual ou relato explícito prevalecem.
     // Acquisition is captured by the existing root; this bridge only consumes sanitized tags.
     // Auditoria de produção: registra ENFILEIRADO → ENVIADO do wa_funnel_open,
     // sem PII (apenas local do CTA, presença de preset e carimbos de tempo).
@@ -1542,6 +1557,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                         onSelect={(v) => maybeAutoAdvance(computeNext(f.id, v))}
                       />
                     ))}
@@ -1566,6 +1582,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                         onSelect={(v) => maybeAutoAdvance(computeNext(f.id, v))}
                       />
                     ))}
@@ -1585,6 +1602,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                       />
                     ))}
                     <div ref={registerRef("__urgency")} className={`space-y-1.5 scroll-mt-4 ${invalidField === "__urgency" ? "rounded-lg ring-2 ring-destructive/70" : ""}`}>
@@ -1660,6 +1678,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                         onSelect={(v) => maybeAutoAdvance(computeNext(f.id, v))}
                       />
                     ))}
@@ -1684,6 +1703,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                         onSelect={(v) => maybeAutoAdvance(computeNext(f.id, v))}
                       />
                     ))}

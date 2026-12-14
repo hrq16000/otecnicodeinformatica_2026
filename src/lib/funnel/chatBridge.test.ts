@@ -231,3 +231,19 @@ describe("R3 business dossier continuity", () => {
     expect(applyChatExtraction(EMPTY_ANSWERS, { entrada: changed, description }).answers.business["biz-modality"]).toBeUndefined();
   });
 });
+
+
+it("replaces an IP-derived locality suggestion with a later explicit visitor correction", () => {
+  const prior = { ...EMPTY_ANSWERS, fields: { bairro: "Curitiba/PR" } };
+  const incoming = {
+    equipment: "pc",
+    symptom: "nao-liga-placa",
+    description: "Meu computador não liga. Estou em Pinhais, PR.",
+  };
+  const options = {
+    suggested: { "fields.bairro": "Curitiba/PR" },
+    provenance: { "fields.bairro": { source: "derived" as const, confirmed: false } },
+  };
+  const updated = applyEntryLocation(prior, incoming, options);
+  expect(updated.fields.bairro).toBe("Pinhais, PR");
+});

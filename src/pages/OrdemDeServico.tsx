@@ -66,7 +66,10 @@ const OrdemDeServico = () => {
       /* rascunho corrompido é descartado em silêncio */
     }
 
-    if (pre || salvo?.form) setForm((p) => restaurarCamposOs(p, salvo?.form, pre));
+    if (pre || salvo?.form) {
+      const draftForm = salvo?.form ? { ...salvo.form, local: "" } : undefined;
+      setForm((p) => restaurarCamposOs(p, draftForm, pre));
+    }
     if (pre && Object.keys(pre.aceites).length) {
       setAceitos((p) => ({ ...p, ...pre.aceites }));
     } else if (salvo?.aceitos) {
@@ -80,7 +83,9 @@ const OrdemDeServico = () => {
   useEffect(() => {
     if (!restaurado) return;
     try {
-      window.localStorage.setItem(OS_DRAFT_KEY, JSON.stringify({ form, aceitos, codigo }));
+      // Localidade livre (inclusive sugestão GeoIP) permanece em memória; não vai para storage.
+      const formForStorage = { ...form, local: "" };
+      window.localStorage.setItem(OS_DRAFT_KEY, JSON.stringify({ form: formForStorage, aceitos, codigo }));
     } catch {
       /* storage cheio ou bloqueado: o formulário segue funcionando */
     }
@@ -222,8 +227,11 @@ const OrdemDeServico = () => {
                     id="os-local"
                     value={form.local}
                     onChange={set("local")}
-                    placeholder="Ex.: Batel, Curitiba"
+                    placeholder="Ex.: Batel, Curitiba/PR"
                   />
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    Se preenchida automaticamente, a cidade/UF é uma sugestão aproximada da rede; confira ou corrija.
+                  </p>
                 </div>
               </div>
 

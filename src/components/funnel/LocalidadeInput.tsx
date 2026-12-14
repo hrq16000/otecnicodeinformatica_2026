@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { LOCALIDADES_FUNCIONAIS } from "@/lib/bairrosSelect";
 import { catalogLocalidadeContext, rankLocalidades } from "@/lib/localidade-filter";
 import { cepToLocalidade, formatCep, isValidCep, lookupCep } from "@/lib/cepLookup";
-import { parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
+import { detectByIp, getGeoContext, geoSuggestion, parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
 
 interface Props {
   id: string;
@@ -43,6 +43,12 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
     useEffect(() => {
       if (manual) searchRef.current?.focus();
     }, [manual]);
+
+    // If the visitor opens the locality field before the deferred global lookup,
+    // resolve GeoIP now; this runs after an explicit funnel interaction.
+    useEffect(() => {
+      if (!getGeoContext()) void detectByIp();
+    }, []);
 
     useEffect(() => () => { cepRequest.current++; }, []);
 
@@ -104,6 +110,8 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
             localityEdited.current = false;
             const v = e.target.value.trim();
             if (!v) return;
+            const currentGeo = getGeoContext();
+            if (currentGeo?.source === "ip" && geoSuggestion() === v) return;
             const context = catalogLocalidadeContext(LOCALIDADES_FUNCIONAIS, v);
             if (context) {
               setGeoFromUser(context);
@@ -123,6 +131,11 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
             <option key={l} value={l} />
           ))}
         </datalist>
+        {getGeoContext()?.source === "ip" && geoSuggestion() === value.trim() && (
+          <p className="mt-1 text-xs text-muted-foreground" role="status">
+            Região aproximada detectada automaticamente. Corrija se o atendimento for em outro local.
+          </p>
+        )}
 
         <div className="mt-2">
           <label htmlFor={cepId} className="text-xs font-medium text-muted-foreground">

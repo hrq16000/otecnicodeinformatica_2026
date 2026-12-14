@@ -1,8 +1,9 @@
-import { forwardRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { LocalidadeInput } from "@/components/funnel/LocalidadeInput";
 import type { Field } from "@/lib/funnel/triageConfig";
+import { geoSuggestion, subscribeGeo } from "@/lib/geoContext";
 
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
   /** Mensagem de erro exibida abaixo do campo (role="alert"). */
   error?: string;
   onChange: (value: string) => void;
+  /** Sugestão automática sem confirmar nem descartar a procedência. */
+  onSuggestion?: (value: string) => void;
   /** Disparado quando um valor é escolhido (para foco/auto-advance). */
   onSelect?: (value: string) => void;
 }
@@ -22,7 +25,24 @@ interface Props {
  * O container recebe a ref para foco/scroll ao validar.
  */
 export const TriageField = forwardRef<HTMLDivElement, Props>(
-  ({ field, value, invalid, error, onChange, onSelect }, ref) => {
+  ({ field, value, invalid, error, onChange, onSuggestion, onSelect }, ref) => {
+    const onChangeRef = useRef(onChange);
+    const onSuggestionRef = useRef(onSuggestion);
+    const locationEdited = useRef(false);
+    onChangeRef.current = onChange;
+    onSuggestionRef.current = onSuggestion;
+
+    useEffect(() => {
+      if (field.type !== "text" || field.id !== "bairro") return;
+      const applySuggestion = () => {
+        if (locationEdited.current || value.trim()) return;
+        const suggestion = geoSuggestion();
+        if (suggestion) (onSuggestionRef.current ?? onChangeRef.current)(suggestion);
+      };
+      applySuggestion();
+      return subscribeGeo(applySuggestion);
+    }, [field.id, field.type, value]);
+
     const describedById = `${field.id}-help`;
     const errorId = `${field.id}-error`;
     const describedBy = [field.helper ? describedById : null, invalid && error ? errorId : null]
@@ -158,7 +178,10 @@ export const TriageField = forwardRef<HTMLDivElement, Props>(
           <LocalidadeInput
             id={field.id}
             value={value}
-            onChange={onChange}
+            onChange={(next) => {
+              locationEdited.current = true;
+              onChange(next);
+            }}
             placeholder={field.placeholder}
             ariaDescribedBy={field.helper ? describedById : undefined}
           />
