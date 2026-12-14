@@ -86,7 +86,9 @@ function hasDedicatedIndexablePage(routePath) {
 }
 
 for (const { path: routePath } of SERVICOS) {
-  const slug = routePath.replace(/^\\/servicos\\//, "");
+  const slug = routePath.startsWith("/servicos/")
+    ? routePath.slice("/servicos/".length)
+    : routePath;
   if (!coreSlugs.has(slug) && !hasDedicatedIndexablePage(routePath)) {
     errors.push(`Serviço no sitemap sem página indexável registrada: ${routePath}`);
   }
