@@ -17,6 +17,7 @@
  * divergir por construção.
  */
 import fs from "node:fs";
+import path from "node:path";
 import { BAIRROS, SERVICOS } from "./lib/curated-urls.mjs";
 import { BAIRROS_ANCORA } from "./lib/local-index-policy.mjs";
 
@@ -39,7 +40,18 @@ for (const slug of rich) {
   }
 }
 
-// 3 — todo serviço curado precisa existir em servicosCore.ts
+// 3 — todo serviço curado precisa corresponder a uma página real.
+// Serviços no formato /servicos/:slug vivem em SERVICOS_CORE. Algumas páginas
+// comerciais independentes (ex.: conserto de impressora) têm componente próprio
+// e são registradas em legacyRouteElements.tsx; elas também são páginas válidas.
+const core = fs.readFileSync("src/lib/servicosCore.ts", "utf8");
+const coreSlugs = new Set(
+  [...core.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*\{/gm)].map((m) => m[1]),
+);
+const routeRegistry = fs.readFileSync("src/legacyRouteElements.tsx", "utf8");
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\// 3 — todo serviço curado precisa existir em servicosCore.ts
 const core = fs.readFileSync("src/lib/servicosCore.ts", "utf8");
 const coreSlugs = new Set(
   [...core.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*\{/gm)].map((m) => m[1]),
@@ -48,6 +60,47 @@ for (const { path } of SERVICOS) {
   const slug = path.replace("/servicos/", "");
   if (!coreSlugs.has(slug)) {
     errors.push(`Serviço no sitemap sem página em servicosCore.ts: ${path}`);
+  }
+}");
+}
+
+function hasDedicatedIndexablePage(routePath) {
+  const routePattern = new RegExp(
+    `["']${escapeRegExp(routePath)}["']\\s*:\\s*\\(\\)\\s*=>\\s*<([A-Z][A-Za-z0-9]*)\\s*\\/>`,
+  );
+  const routeMatch = routeRegistry.match(routePattern);
+  if (!routeMatch) return false;
+
+  const componentName = routeMatch[1];
+  const importPattern = new RegExp(
+    `const\\s+${componentName}\\s*=\\s*lazyPagina\\(\\(\\)\\s*=>\\s*import\\(["']([^"']+)["']\\)\\)`,
+  );
+  const importMatch = routeRegistry.match(importPattern);
+  if (!importMatch) return false;
+
+  const modulePath = path.resolve("src", importMatch[1]);
+  const candidates = [
+    modulePath,
+    ...[".tsx", ".ts", ".jsx", ".js"].map((extension) => modulePath + extension),
+    ...["index.tsx", "index.ts", "index.jsx", "index.js"].map((file) => path.join(modulePath, file)),
+  ];
+  const sourcePath = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!sourcePath) return false;
+
+  const pageSource = fs.readFileSync(sourcePath, "utf8");
+  const seoTag = pageSource.match(/<PageSEO\\b[\\s\\S]*?\\/>/);
+  return (
+    pageSource.includes(`const PATH = "${routePath}"`) &&
+    seoTag !== null &&
+    /\\bpath=\\{PATH\\}/.test(seoTag[0]) &&
+    !/\\bnoindex(?:\\s|=|>)/.test(seoTag[0])
+  );
+}
+
+for (const { path: routePath } of SERVICOS) {
+  const slug = routePath.replace(/^\\/servicos\\//, "");
+  if (!coreSlugs.has(slug) && !hasDedicatedIndexablePage(routePath)) {
+    errors.push(`Serviço no sitemap sem página indexável registrada: ${routePath}`);
   }
 }
 
