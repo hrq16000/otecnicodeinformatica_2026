@@ -471,6 +471,21 @@ export const WhatsAppFunnel = () => {
     [applyField, commit],
   );
 
+  /** Applies an IP-derived locality as an editable suggestion, never as confirmation. */
+  const suggestField = useCallback((id: string, value: string) => {
+    if (!value.trim()) return;
+    const key = id === "symptom" ? id : id.startsWith("biz-") ? `business.${id}` : `fields.${id}`;
+    const current = answersRef.current;
+    const existing = id === "symptom" ? current.symptom : id.startsWith("biz-")
+      ? current.business[id]
+      : current.fields[id];
+    if (existing?.trim()) return;
+
+    commit(applyField(current, id, value));
+    suggestedRef.current[key] = value;
+    provenanceRef.current[key] = { source: "derived", confirmed: false };
+  }, [applyField, commit]);
+
   const setCustomerType = useCallback(
     (value: CustomerType) => {
       setInvalidField(null);
@@ -1266,6 +1281,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                         onSelect={(v) => maybeAutoAdvance(computeNext(f.id, v))}
                       />
                     ))}
@@ -1309,6 +1325,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                       />
                     ))}
                     <div ref={registerRef("__urgency")} className={`space-y-1.5 scroll-mt-4 ${invalidField === "__urgency" ? "rounded-lg ring-2 ring-destructive/70" : ""}`}>
