@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchIpMunicipalityToIbge, parseIpGeoResponse } from "./geoContext";
+import { geoSuggestion, matchIpMunicipalityToIbge, parseIpGeoResponse, setGeoFromUser } from "./geoContext";
 
 describe("OTI coarse GeoIP locality", () => {
   it("accepts a Brazilian city and its canonical UF from one IP response", () => {
@@ -18,6 +18,12 @@ describe("OTI coarse GeoIP locality", () => {
     });
   });
 
+
+
+  it("suggests city and UF together instead of a city-only value", () => {
+    setGeoFromUser({ city: "Curitiba", uf: "PR", region: "Paraná", source: "ip" });
+    expect(geoSuggestion()).toBe("Curitiba/PR");
+  });
 
   it("confirms the same municipality/UF pair against the official IBGE list", () => {
     const ibge = [
