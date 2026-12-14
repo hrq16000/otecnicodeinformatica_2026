@@ -29,12 +29,12 @@ const regions: RegionData[] = [
 // Map detected city names to region indices
 const cityToRegionMap: Record<string, number[]> = {
   "curitiba": [0, 1, 2, 3],
-  "são josé dos pinhais": [4],
-  "araucária": [5],
+  "sao jose dos pinhais": [4],
+  "araucaria": [5],
   "campo largo": [6],
   "pinhais": [7],
   "colombo": [1], // closest to north
-  "almirante tamandaré": [1],
+  "almirante tamandare": [1],
   "fazenda rio grande": [2],
   "piraquara": [4],
 };
@@ -100,7 +100,8 @@ export const CoverageMapSection = () => {
   // Use the visitor's real coarse city when it matches our coverage map.
   // Unknown/foreign regions show a stable Curitiba coverage view, never a random city.
   const visibleIndices = useMemo(() => {
-    const matched = cityToRegionMap[city.trim().toLowerCase()] || [];
+    const cityKey = city.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+    const matched = cityToRegionMap[cityKey] || [];
     const remaining = Array.from({ length: regions.length }, (_, i) => i)
       .filter(i => !matched.includes(i));
     return [...matched, ...remaining].slice(0, MAX_VISIBLE);
