@@ -479,7 +479,7 @@ export const WhatsAppFunnel = () => {
     const existing = id === "symptom" ? current.symptom : id.startsWith("biz-")
       ? current.business[id]
       : current.fields[id];
-    if (existing?.trim()) return;
+    if (existing?.trim() || current.fields["private-address"]?.trim()) return;
 
     commit(applyField(current, id, value));
     suggestedRef.current[key] = value;
