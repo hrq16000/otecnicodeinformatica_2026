@@ -731,3 +731,11 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - #737 base efetiva `03d2211d9b12b067128b843c1d436afe03095d01`. Reprodução com WOFF2 atrasadas confirmou mudança de geometria no título a 390px, texto de apoio a 768px e formulário em 390px; a contração da campanha movia o radar porque seu `top` depende da altura da seção. CSS escopado reserva apenas essa geometria em até 1023px; não fixa o radar nem altera conteúdo, foto, Home ou movimento reduzido.
 - Teste focal `e2e/campaign-font-geometry.spec.ts`: 3/3 Chromium (390/768/1440), fontes realmente bloqueadas e liberadas, banner de consentimento visível, reduced-motion ativo; seção/radar estáveis a ≤0,5px e CLS por troca de fontes 0,00010 / 0,00215 / 0,00298 (limite 0,02). Capturas locais `test-results/r20-f4-737/campaign-{390,768,1440}.png`. A aprovação local não substitui gates oficiais do novo HEAD.
 - Expansão do micro-lote editorial segue HOLD até integração; nenhuma merge na main, publicação, Home/Hero, preço, banco ou Lovable.
+
+
+## 13/12/2026 — OTI-FILA-ZERO-20261213-R1.1
+
+- #754: delta SSR da #729 aplicado à rota de impressoras com `Page` + `JsonLdSsrSink`; teste cold SSR/SEO/FAQ e CTAs em 390/768/1440 adicionado.
+- CTAs de impressoras migrados dos encaminhamentos `window.open(wa.me)` para o contrato canônico F3 `createPortalEntry` + `portalCta`, com quatro origens distintas e Curitiba/PR como sugestão, nunca localidade confirmada.
+- LCP Home: não alterado sem causa demonstrada. A Home/root/ponte on-demand mantêm blobs iguais entre main e candidata; a captura bruta de trace e a comparação do job de main foram puladas pelos gates de escopo. O gate LCP continua pendente/bloqueante. Evidências e limites em [OTI-FILA-ZERO-20261213-R1.md](OTI-FILA-ZERO-20261213-R1.md).
+- Novo SHA: aguardar CI, E2E, Lighthouse e weekly-gates integrais. Não integrar nem declarar publicação enquanto qualquer gate obrigatório estiver vermelho.
