@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseIpGeoResponse } from "./geoContext";
+import { matchIpMunicipalityToIbge, parseIpGeoResponse } from "./geoContext";
 
 describe("OTI coarse GeoIP locality", () => {
   it("accepts a Brazilian city and its canonical UF from one IP response", () => {
@@ -16,6 +16,18 @@ describe("OTI coarse GeoIP locality", () => {
       source: "ip",
       at: 123,
     });
+  });
+
+
+  it("confirms the same municipality/UF pair against the official IBGE list", () => {
+    const ibge = [
+      { id: 4106902, nome: "Curitiba", microrregiao: { mesorregiao: { UF: { sigla: "PR" } } } },
+      { id: 1721000, nome: "Palmas", microrregiao: { mesorregiao: { UF: { sigla: "TO" } } } },
+    ];
+    expect(matchIpMunicipalityToIbge("Curitiba", "PR", ibge))
+      .toEqual({ id: 4106902, city: "Curitiba", uf: "PR" });
+    expect(matchIpMunicipalityToIbge("Curitiba", "SP", ibge)).toBeNull();
+    expect(matchIpMunicipalityToIbge("Palmas", "RS", ibge)).toBeNull();
   });
 
   it("rejects foreign, incomplete and invalid city/UF results", () => {
