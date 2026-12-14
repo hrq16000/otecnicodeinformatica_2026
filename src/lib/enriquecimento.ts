@@ -31,6 +31,11 @@ export type FechoContextual = {
   to: string;
   anchor: string;
   depois: string;
+  /** Qualificação editorial: condição observável, nunca diagnóstico confirmado. */
+  relacao?: {
+    tipo: "sintoma-exige-verificacao" | "condicao-impede-procedimento" | "ferramenta-auxilia-decisao" | "tecnologia-explica-funcionamento";
+    condicao: string;
+  };
 };
 
 /** Bloco livre (decisão, comparação, urgência, glossário, expectativa real). */
