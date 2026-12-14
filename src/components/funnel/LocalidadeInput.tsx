@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { LOCALIDADES } from "@/lib/bairrosSelect";
 import { catalogLocalidadeContext, rankLocalidades } from "@/lib/localidade-filter";
 import { cepToLocalidade, formatCep, isValidCep, lookupCep } from "@/lib/cepLookup";
-import { parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
+import { getGeoContext, geoSuggestion, parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
 
 interface Props {
   id: string;
@@ -96,6 +96,8 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
           onBlur={(e) => {
             const v = e.target.value.trim();
             if (!v) return;
+            const currentGeo = getGeoContext();
+            if (currentGeo?.source === "ip" && geoSuggestion() === v) return;
             const context = catalogLocalidadeContext(LOCALIDADES, v);
             if (context) {
               setGeoFromUser(context);
@@ -115,6 +117,11 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
             <option key={l} value={l} />
           ))}
         </datalist>
+        {getGeoContext()?.source === "ip" && geoSuggestion() === value.trim() && (
+          <p className="mt-1 text-xs text-muted-foreground" role="status">
+            Região aproximada detectada automaticamente. Corrija se o atendimento for em outro local.
+          </p>
+        )}
 
         <div className="mt-2">
           <label htmlFor={cepId} className="text-xs font-medium text-muted-foreground">
