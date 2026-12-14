@@ -214,7 +214,7 @@ export function getBusinessModalityFields(a: TriageAnswers, context?: TriageCont
       ...QUALIFICATION_BAIRRO,
       label: "Cidade / UF do empreendimento",
       placeholder: "Ex.: Curitiba / PR",
-      helper: "Informe a localidade do empreendimento. Não utilizamos GPS automático.",
+      helper: "A cidade/UF pode ser sugerida pela rede; é aproximada e editável. Não solicitamos GPS automaticamente.",
     }];
   }
   const options = getBusinessModalityValues(a.business["biz-intent"], a.business["biz-engagement"]);
