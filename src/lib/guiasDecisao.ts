@@ -240,9 +240,9 @@ export const GUIAS_DECISAO: GuiaDecisaoPagina[] = [
     resumo:
       "Reparo que se aproxima do valor de um equipamento equivalente deixa de fazer sentido. Este guia mostra os critérios objetivos para decidir sem contar com achismo.",
     respostaDireta:
-      "Conserte quando o defeito é isolado, a peça é substituível e o custo fica bem abaixo de um equipamento equivalente. Substitua quando a soma das peças se aproxima desse valor, quando a placa limita memória e processador para o uso pretendido, ou quando há falhas em série no mesmo equipamento.",
+      "Conserte quando houver procedimento tecnicamente viável e seguro, peça compatível e confiável disponível e custo total bem abaixo de um equipamento equivalente, considerando o tempo útil esperado. Substitua quando a soma das peças se aproxima desse valor, quando a placa limita memória e processador para o uso pretendido, ou quando há falhas em série no mesmo equipamento.",
     contexto: [
-      "A decisão entre consertar e trocar quase nunca é técnica pura: é econômica. Nem todo defeito é reparável com segurança ou com peças disponíveis. A pergunta certa é se o dinheiro do conserto compra mais tempo útil do que o mesmo dinheiro aplicado em outro equipamento.",
+      "A decisão entre consertar e trocar exige três avaliações independentes: viabilidade técnica (existe um procedimento seguro e adequado?), disponibilidade de peça (há componente compatível, confiável e com procedência?) e viabilidade econômica (o custo total compensa o tempo útil esperado?). Um reparo pode ser tecnicamente possível, mas não executável por falta de peça; também pode ser executável e, ainda assim, não compensar financeiramente. A pergunta final é se o dinheiro do conserto compra mais tempo útil do que o mesmo dinheiro aplicado em outro equipamento.",
       "Um erro frequente é comparar o custo do reparo com o preço de um equipamento novo de configuração muito superior. A comparação honesta é com um equipamento equivalente ao que se tem — mesma faixa de uso, mesma capacidade.",
       "Também entra na conta o que já foi reparado antes. Um equipamento com histórico de falhas em componentes diferentes indica desgaste geral, não azar isolado.",
     ],

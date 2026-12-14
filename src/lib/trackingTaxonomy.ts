@@ -84,7 +84,7 @@ export function routeTypeFromPath(pathname: string): RouteType {
   if (p === "/") return "home";
   if (/(empresa|empresas|corporativ|pj|suporte-empresas|ti-curitiba)/.test(p)) return "pj";
   if (/(pessoa-fisica|residencial|domicilio|pf)\b/.test(p)) return "pf";
-  if (/^\/(servicos|servico|arrumar-pc|problemas|marcas|cftv)/.test(p)) return "servico";
+  if (/^\/(servicos|servico|arrumar-pc|problemas|marcas|cftv|seguranca-eletronica)/.test(p)) return "servico";
   if (/^\/(bairros?|tecnico-informatica-|assistencia-tecnica-)/.test(p)) return "local";
   if (
     /^\/(sobre|contato|faq|blog|precos-e-politicas|termos-e-condicoes|politica-privacidade|como-funciona|ordem-de-servico|seja-parceiro|status)/.test(
@@ -131,6 +131,7 @@ export function cityFromPath(pathname: string): string {
 /** Slug do serviço quando a rota pertence à família /servicos. */
 export function serviceSlugFromPath(pathname: string): string {
   const p = (pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+  if (p === "/seguranca-eletronica") return "seguranca_eletronica";
   const m = p.match(/^\/servicos\/([^/]+)/);
   return m ? normalizeTrackingLabel(m[1]) : "nao_aplicavel";
 }

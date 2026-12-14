@@ -226,6 +226,16 @@ const megaGrupos: MegaGrupo[] = [
           { label: "Redes e cabeamento", href: "/servicos/redes-e-wifi" },
         ],
       },
+      {
+        titulo: "Segurança eletrônica",
+        links: [
+          {
+            label: "Segurança eletrônica (OTI × PROJECTT)",
+            href: "/seguranca-eletronica",
+            hint: "Controle de acesso, visitantes, entregas e comunicação",
+          },
+        ],
+      },
     ],
     destaque: {
       titulo: "Estação parada custa caro",
