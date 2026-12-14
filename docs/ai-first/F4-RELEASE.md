@@ -138,3 +138,12 @@ Primeira regressão E2E: 2/7 PASS, falha real de chunk provocava reload global, 
 - Correções focais na fronteira autorizada F4/Home/campanha: CSS cinematográfico existente transferido para link do head SSR com URL de asset Vite, removidos os três imports lazy redundantes (sem motor/estilo global novo). Foto licenciada preservada com crédito, fontes responsivas mobile/desktop, moldura editorial de proporção explícita dentro do aside e lazy/low, em vez de cobrir o hero inteiro; gradiente e radar preservados, eliminado blur do fundo do aside. Nenhum preço, texto, SEO, CTA, política ou funil alterado. ConsentBanner, adjacente ao root, explicita tipografia, quebra de texto e aparência de controles para reduzir divergências de CSS na primeira pintura, sem alterar escolhas, textos, consentimento/telemetria, mecanismo de foco ou condições de armazenamento.
 - QA: sete arquivos TS/TSX passaram parsing Babel TypeScript/JSX. Browser local indisponível (binário Chromium ausente), não alegar homologação por fixture. Gate visual existente amplia a geometria do aviso SSR para incluir todo CSS real servido e mantém os seis viewports. Três casos novos verificam painel, grid, radio desabilitado SSR, foto dimensionada e não prioritária, crédito e overflow sem JavaScript (390/768/1440). Limiares CLS, LCP, pixels, máscaras, baselines e workflows intactos. Falhas oficiais devem ser corrigidas, não dispensadas. Solicitação prévia de execução das suites dedicadas F2/F3/F4 permanece pendente.
 - **HOLD**: novos gates oficiais no SHA exato, mais smoke e confirmação da versão pública após merge/main→Lovable sincronizado→Cloudflare. Sem deploy paralelo, Max ou publicação antecipada.
+
+
+## Adoção da localização automática universal — 14/12/2026
+
+- `GeoAutoDetect` agora executa somente consulta GeoIP silenciosa de cidade + UF pelo IP, validada para Brasil e UF canônica; não solicita GPS, não abre popup e não coleta coordenadas.
+- `TriageField` reaproveita o contexto e preenche o campo de localidade apenas quando vazio; a edição manual tem precedência e não é sobrescrita por resposta tardia.
+- `GeolocationTrigger` foi neutralizado: entrar em viewport nunca solicita permissão de GPS.
+- `useGeolocation` não inventa município aleatório. O mapa de cobertura usa a cidade real quando reconhecida e, sem correspondência, mantém visualização estável da cobertura Curitiba/RMC.
+- GeoIP é sugestão de região do visitante, não prova de sede, endereço ou cobertura. GPS permanece somente por ação explícita e permissão.
