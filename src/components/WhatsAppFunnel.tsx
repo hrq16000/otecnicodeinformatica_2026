@@ -1306,6 +1306,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                         onSelect={(v) => maybeAutoAdvance(computeNext(f.id, v))}
                       />
                     ))}
@@ -1407,6 +1408,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                         onSelect={(v) => maybeAutoAdvance(computeNext(f.id, v))}
                       />
                     ))}
@@ -1431,6 +1433,7 @@ export const WhatsAppFunnel = () => {
                         invalid={invalidField === f.id}
                         error={invalidField === f.id ? invalidMessage ?? undefined : undefined}
                         onChange={(v) => setField(f.id, v)}
+                        onSuggestion={(v) => suggestField(f.id, v)}
                         onSelect={(v) => maybeAutoAdvance(computeNext(f.id, v))}
                       />
                     ))}
