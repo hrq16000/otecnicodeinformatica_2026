@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { legacyRouteElements } from "@/legacyRouteElements";
+import Page from "@/pages/ConsertoImpressoraCuritiba";
+import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 
-const RouteComponent = legacyRouteElements["/conserto-impressora-curitiba"];
+// Keep primary content and JSON-LD in the route-owned chunk for cold SSR.
+function RouteComponent() {
+  return (
+    <>
+      <Page />
+      <JsonLdSsrSink />
+    </>
+  );
+}
 
 export const Route = createFileRoute("/conserto-impressora-curitiba")({
   component: RouteComponent,

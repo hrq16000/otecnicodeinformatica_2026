@@ -174,35 +174,31 @@ export async function requestPreciseLocation(authorized = false): Promise<GeoCon
 
 // Localidade de atendimento escrita pelo visitante. Não usa IP, GPS,
 // busca externa ou inferência do modelo. Cobertura limitada ao catálogo local.
-import { CURITIBA_BAIRROS_NOMES, CIDADES_RMC_NOMES } from "./bairrosSelect";
+import { FUNCTIONAL_CURITIBA_OPTIONS as CURITIBA_BAIRROS_NOMES, RMC_MUNICIPALITY_IDS, RMC_MUNICIPALITY_NAMES, SJP_MAPPED_LOCALITIES, SJP_CLASSIFICATION_PENDING } from "./territorialCatalog";
 import type { EntryLocality, EntryPrivateAddress } from "./funnel/entryContract";
 import type { ServiceRoute } from "./funnel/triageConfig";
 import { normalizeEntryText } from "./funnel/entryPrivacy";
 
-const municipalityIds: Record<string, string> = {
-  Curitiba: "4106902",
-  "Almirante Tamandaré": "4100400",
-  "Araucária": "4101804",
-  "Campina Grande do Sul": "4104006",
-  "Campo Largo": "4104204",
-  "Campo Magro": "4104253",
-  Colombo: "4105805",
-  "Fazenda Rio Grande": "4107652",
-  Pinhais: "4119152",
-  Piraquara: "4119509",
-  "Quatro Barras": "4120804",
-  "São José dos Pinhais": "4125506",
-};
-const cities = ["Curitiba", ...CIDADES_RMC_NOMES];
+const municipalityIds = RMC_MUNICIPALITY_IDS;
+const cities = RMC_MUNICIPALITY_NAMES;
 const UFS = "ac al ap am ba ce df es go ma mt ms mg pa pb pr pe pi rj rn rs ro rr sc sp se to".split(" ");
 const localityNormalize = (value: string) => normalizeEntryText(value)
   .replace(/\b(?:em|no|na)\s+/g, " ")
   .replace(/(?:^|[,/])\s*(?:cidade|municipio|estado|uf)\s+/g, " ")
   .replace(/\bbairro\s+(?!alto(?:\s*[,/]|\s+curitiba\b|$))/g, "")
-  .replace(/parana/g, "pr").replace(/[,/–-]/g, " ").replace(/\s+/g, " ").trim();
+  .replace(/parana/g, "pr").replace(/[,/–-]/g, " ").replace(/\bsjp\b/g, "sao jose dos pinhais").replace(/\s+/g, " ").trim();
 const cityByName = (value: string) => cities.find(city => normalizeEntryText(city) === value);
 const neighborhoodByName = (value: string) =>
   CURITIBA_BAIRROS_NOMES.find(bairro => normalizeEntryText(bairro) === value);
+// These map labels are not yet classified for the EntryLocality contract.
+// Recognize qualified mentions as pending, without dropping the neighborhood.
+const isQualifiedMappedSjp = (value: string) => SJP_MAPPED_LOCALITIES.some(record =>
+  [record.name, ...record.aliases].some(name => {
+    const n = localityNormalize(name);
+    const c = "sao jose dos pinhais";
+    return [n + " " + c, c + " " + n].some(label => value === label || value === label + " pr");
+  }),
+);
 
 function resolveLocality(city: string, neighborhood?: string): EntryLocality {
   return { city, uf: "PR", ibge: municipalityIds[city], ...(neighborhood ? { neighborhood } : {}),
@@ -232,12 +228,25 @@ export function parseExplicitLocality(text: string): { locality?: EntryLocality;
   // Standalone canonical answers and address-free "Bairro, Cidade, UF".
   for (const line of normalized.split(/[.!;\n]/)) {
     const v = localityNormalize(line);
-    if (cityByName(v) || neighborhoodByName(v) || cities.some(c => UFS.some(uf => v === normalizeEntryText(c) + " " + uf)) ||
+    if (cityByName(v) || neighborhoodByName(v) || isQualifiedMappedSjp(v) || cities.some(c => UFS.some(uf => v === normalizeEntryText(c) + " " + uf)) ||
         CURITIBA_BAIRROS_NOMES.some(b => v === normalizeEntryText(b) + " curitiba" || v === normalizeEntryText(b) + " curitiba pr")) {
       fragments.push(line);
     }
   }
-  if (!fragments.length) return { localityPending: false };
+  if (!fragments.length) {
+    // A service query can mention a place without confirming the customer's
+    // location. Flag a bounded catalog match for confirmation, never assign it.
+    const serviceMention = /^(?:tecnico|assistencia|conserto|computador|atendimento|wi[ -]?fi|suporte)\b/;
+    const candidates = [
+      ...cities, ...CURITIBA_BAIRROS_NOMES,
+      ...SJP_MAPPED_LOCALITIES.flatMap(record => [record.name, ...record.aliases]),
+      ...SJP_CLASSIFICATION_PENDING,
+    ].map(localityNormalize);
+    const query = localityNormalize(normalized.replace(/[?!.]+$/, ""));
+    const suffix = normalized.match(/\b(?:perto\s+d[oa]|em|no|na)\s+([^.!?;\n]+)[.!?]?$/);
+    const pending = serviceMention.test(query) && !!suffix && candidates.includes(localityNormalize(suffix[1]));
+    return { localityPending: pending };
+  }
   if (/\bnao\s+(?:moro|estou|resido|fico|sou)\s+(?:em|no|na|de|do|da)\b/.test(normalized)) return { localityPending: true };
   const foundCities = new Set<string>();
   const foundNeighborhoods = new Set<string>();

@@ -32,6 +32,19 @@ describe("R3 locality continuity", () => {
     await waitFor(() => expect(screen.getByLabelText("Bairro e cidade")).toHaveValue("Batel, Curitiba"));
     expect(geo).not.toHaveBeenCalledWith(expect.objectContaining({ city: "Outra cidade" }));
   });
+
+  it("does not promote a silent IP-prefilled city/UF to an explicit manual choice", () => {
+    render(<><label htmlFor="localidade">Bairro e cidade</label><LocalidadeInput id="localidade" value="Curitiba/PR" onChange={vi.fn()} /></>);
+    fireEvent.blur(screen.getByLabelText("Bairro e cidade"));
+    expect(geo).not.toHaveBeenCalled();
+  });
+  it("promotes a locality only after the visitor edits the field", () => {
+    render(<Fixture />);
+    const field = screen.getByLabelText("Bairro e cidade");
+    fireEvent.change(field, { target: { value: "Batel, Curitiba" } });
+    fireEvent.blur(field);
+    expect(geo).toHaveBeenCalledWith(expect.objectContaining({ city: "Curitiba" }));
+  });
   it("keeps manual input available after an unknown CEP", async () => {
     lookup.mockResolvedValueOnce(null);
     render(<Fixture />);

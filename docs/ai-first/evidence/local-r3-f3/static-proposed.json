@@ -1,0 +1,24 @@
+{
+  "totalCuratedRoutes": 205,
+  "unchanged": 202,
+  "results": [
+    {
+      "path": "/tecnico-informatica-curitiba",
+      "beforeDirectCTA": true,
+      "afterDirectCTA": false,
+      "afterNeutralCTA": true
+    },
+    {
+      "path": "/tecnico-informatica-sao-jose-pinhais",
+      "beforeDirectCTA": true,
+      "afterDirectCTA": false,
+      "afterNeutralCTA": true
+    },
+    {
+      "path": "/atendimento-domicilio",
+      "beforeDirectCTA": true,
+      "afterDirectCTA": false,
+      "afterNeutralCTA": true
+    }
+  ]
+}

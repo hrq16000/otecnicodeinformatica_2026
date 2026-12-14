@@ -3,9 +3,9 @@ import { OS_STATUS_OPTIONS, type OsStatusId } from "./osStatus";
 import { statusMilestone } from "./orderMetrics";
 import type { Json } from "@/integrations/supabase/types";
 
-export const ORDER_COLUMNS = "id,protocolo,status,modalidade,equipamento,cliente_nome,previsao_conclusao,observacoes_publicas,created_at,updated_at,sintomas,city,neighborhood_slug,marca_modelo,etapas" as const;
+export const ORDER_COLUMNS = "id,lead_id,protocolo,status,modalidade,equipamento,cliente_nome,previsao_conclusao,observacoes_publicas,created_at,updated_at,sintomas,city,neighborhood_slug,marca_modelo,etapas" as const;
 export const ORDER_RECEIPT_COLUMNS = "status,previsao_conclusao,observacoes_publicas,etapas,updated_at,equipamento,marca_modelo,sintomas" as const;
-export const ORDER_FINANCIAL_COLUMNS = "id,protocolo,status,modalidade,equipamento,cliente_nome,previsao_conclusao,observacoes_publicas,created_at,updated_at,sintomas,city,neighborhood_slug,marca_modelo,etapas,valor_cobrado,custo_real" as const;
+export const ORDER_FINANCIAL_COLUMNS = "id,lead_id,protocolo,status,modalidade,equipamento,cliente_nome,previsao_conclusao,observacoes_publicas,created_at,updated_at,sintomas,city,neighborhood_slug,marca_modelo,etapas,valor_cobrado,custo_real" as const;
 export const ORDER_FINANCIAL_RECEIPT_COLUMNS = "status,previsao_conclusao,observacoes_publicas,etapas,updated_at,equipamento,marca_modelo,sintomas,valor_cobrado,custo_real" as const;
 export const FINANCIAL_UNAVAILABLE = "Campos financeiros indisponíveis; alteração não gravada. Atualize a lista.";
 export function missingFinancialColumn(error: { code?: string; message: string }) {
