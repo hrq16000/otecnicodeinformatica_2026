@@ -833,16 +833,23 @@ export const WhatsAppFunnel = () => {
     invalidateReview();
     openerRef.current = (document.activeElement as HTMLElement) ?? null;
     const chat = consumeChatIntent(loc);
-    if (!entryOriginRef.current || entryPathRef.current !== safeFunnelOrigin() || (!chatSessionRef.current && chat)) {
-      entryOriginRef.current = loc;
+    const path = safeFunnelOrigin();
+    const newEntryContext =
+      !entryOriginRef.current ||
+      entryPathRef.current !== path ||
+      (!chatSessionRef.current && chat);
+    if (newEntryContext) {
       modalityAcknowledgedRef.current = null;
-      const path = safeFunnelOrigin();
       entryPathRef.current = path;
       entryUtmsRef.current = captureUtmsFromUrl();
       entryUrlRef.current = path ? `${window.location.origin}${path}` : undefined;
-      setPresetMessage(chat ? null : preset ?? null);
     }
-    setOriginLocation(entryOriginRef.current);
+    // CTA attribution belongs to this opening, not the first opening on this route.
+    // Keep confirmed visitor answers, but refresh the page context and preset
+    // supplied by the CTA that was actually selected.
+    entryOriginRef.current = loc;
+    setOriginLocation(loc);
+    setPresetMessage(chat ? null : preset ?? null);
     setFallback(null);
     const signature = chat ? JSON.stringify(chat) : undefined;
     if (chat && signature !== lastHandoff.current) {
