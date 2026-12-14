@@ -16,7 +16,9 @@ vi.mock("@/lib/cepLookup", async importOriginal => ({
 vi.mock("@/lib/geoContext", async importOriginal => ({
   ...(await importOriginal<typeof import("@/lib/geoContext")>()),
   setGeoFromUser: geo,
-  getGeoContext: () => context.source ? { source: context.source } : null,
+  getGeoContext: () => context.source
+    ? { city: "Curitiba", region: "Paraná", uf: "PR", source: context.source, at: 0 }
+    : null,
   geoSuggestion: () => context.suggestion || null,
 }));
 afterEach(() => {
