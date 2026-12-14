@@ -43,10 +43,10 @@ function normalizeIpUf(value: unknown): string | undefined {
 export function parseIpGeoResponse(value: unknown, now = Date.now()): GeoContext | null {
   if (!value || typeof value !== "object") return null;
   const data = value as Record<string, unknown>;
-  const city = typeof data.city === "string" ? data.city.trim().replace(/\\s+/g, " ") : "";
+  const city = typeof data.city === "string" ? data.city.trim().replace(/\s+/g, " ") : "";
   const uf = normalizeIpUf(data.region_code);
   if (data.success !== true || String(data.country_code ?? "").toUpperCase() !== "BR" ||
-      !uf || !/^[\\p{L}\\p{M}0-9 .'-]{2,80}$/u.test(city)) return null;
+      !uf || !/^[\p{L}\p{M}0-9 .'-]{2,80}$/u.test(city)) return null;
   return {
     city,
     region: typeof data.region === "string" ? data.region : undefined,
