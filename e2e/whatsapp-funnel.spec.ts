@@ -958,11 +958,20 @@ test.describe("Orçamento técnico — contratação pela triagem canônica", ()
         expect(axe.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
         await info.attach(`orcamento-${width}.png`, { body: await page.screenshot({ animations: "disabled" }), contentType: "image/png" });
         await submit.click();
+        // The reviewed handoff awaits the persistence attempt before emitting
+        // conversion telemetry. Wait for the async submit path instead of
+        // sampling the event buffer immediately after dispatching the click.
+        await expect.poll(
+          () => page.evaluate(() =>
+            (window as Window & { __waFunnelEvents?: Array<{ name: string }> }).__waFunnelEvents?.map(event => event.name) ?? []
+          ),
+          { timeout: 15000 },
+        ).toEqual(expect.arrayContaining(["wa_click", "whatsapp_open"]));
         const handoffEventNames = await page.evaluate(() =>
           (window as Window & { __waFunnelEvents?: Array<{ name: string }> }).__waFunnelEvents?.map(event => event.name) ?? []
         );
-        expect(handoffEventNames).toContain("wa_click");
-        expect(handoffEventNames).toContain("whatsapp_open");
+        expect(handoffEventNames.filter(name => name === "wa_click")).toHaveLength(1);
+        expect(handoffEventNames.filter(name => name === "whatsapp_open")).toHaveLength(1);
         await expect(dialog.getByText(/Não foi possível confirmar o registro/)).toBeVisible();
         const urls = await page.evaluate(() => (window as Window & { __qaCommercialWA?: string[] }).__qaCommercialWA!);
         expect(urls).toHaveLength(1);
