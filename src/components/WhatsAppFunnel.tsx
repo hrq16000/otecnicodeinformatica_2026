@@ -201,6 +201,34 @@ function primeiraEtapaIncompleta(a: TriageAnswers): number {
   return firstMissingStep(a);
 }
 
+/**
+ * Route presets are starting context, not answers supplied by the visitor.
+ * Unknown/restored values remain protected; only explicit route provenance is excluded.
+ */
+function hasVisitorProvidedAnswers(
+  answers: TriageAnswers,
+  provenance: SuggestionOrigins,
+): boolean {
+  const values: Array<[string, unknown]> = [
+    ["customerType", answers.customerType],
+    ["equipment", answers.equipment],
+    ["symptom", answers.symptom],
+    ["urgency", answers.urgency],
+    ...Object.entries(answers.fields).map(([key, value]): [string, string] => [`fields.${key}`, value]),
+    ...Object.entries(answers.business).map(([key, value]): [string, string] => [`business.${key}`, value]),
+  ];
+  const hasVisitorField = values.some(([key, value]) =>
+    typeof value === "string" &&
+    value.trim().length > 0 &&
+    provenance[key]?.source !== "route",
+  );
+  return (
+    hasVisitorField ||
+    Boolean(answers.finalNotes.trim()) ||
+    Object.values(answers.termsAccepted).some(Boolean)
+  );
+}
+
 export const WhatsAppFunnel = () => {
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
@@ -1131,7 +1159,13 @@ export const WhatsAppFunnel = () => {
     };
   }, [step, originLocation, rules.route, answers.equipment]);
 
-  const hasAnswers = !!answers.equipment || !!answers.customerType;
+  const hasAnswers =
+    hasVisitorProvidedAnswers(answers, provenanceRef.current) ||
+    Boolean(chatDescriptionRef.current.trim()) ||
+    Object.keys(confirmedBudgetFacts).length > 0 ||
+    criteriosOk ||
+    coleta.ok ||
+    coleta.prerequisitos.length > 0;
   const handleOpenChange = (v: boolean) => {
     if (!v) {
       if (hasAnswers && !fallback) {
