@@ -4,9 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { LocalidadeInput } from "./LocalidadeInput";
 
-const { lookup, geo, context } = vi.hoisted(() => ({
+const { lookup, geo, detect, context } = vi.hoisted(() => ({
   lookup: vi.fn(),
   geo: vi.fn(),
+  detect: vi.fn(),
   context: { source: null as "ip" | "manual" | null, suggestion: "" },
 }));
 vi.mock("@/lib/cepLookup", async importOriginal => ({
@@ -16,6 +17,7 @@ vi.mock("@/lib/cepLookup", async importOriginal => ({
 vi.mock("@/lib/geoContext", async importOriginal => ({
   ...(await importOriginal<typeof import("@/lib/geoContext")>()),
   setGeoFromUser: geo,
+  detectByIp: detect,
   getGeoContext: () => context.source
     ? { city: "Curitiba", region: "Paraná", uf: "PR", source: context.source, at: 0 }
     : null,
@@ -34,6 +36,12 @@ function Fixture({ initialValue = "" }: { initialValue?: string }) {
 }
 
 describe("R3 locality continuity", () => {
+  it("starts a silent IP lookup when the locality field opens without an existing context", () => {
+    render(<Fixture />);
+    expect(detect).toHaveBeenCalledTimes(1);
+  });
+
+
   it("does not overwrite a manual choice or geo context with a late CEP response", async () => {
     let resolve!: (value: { city: string; region: string; cep: string }) => void;
     lookup.mockReturnValueOnce(new Promise(r => { resolve = r; }));

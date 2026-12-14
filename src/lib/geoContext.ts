@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // GEO CONTEXTO (uso interno)
-// 1) Aproximação por IP (cidade/UF) logo no carregamento.
+// 1) Aproximação por IP (cidade/UF) em segundo plano ou sob demanda.
 // 2) Localização precisa somente após ação explicitamente autorizada.
 // Regra: se não houver confiança, NÃO exibir nada. Melhor ocultar
 // do que errar. O valor é usado apenas para pré-sugerir campos.
@@ -195,29 +195,44 @@ const withTimeout = (ms: number) => {
 };
 
 /** Aproximação por IP/operadora — silenciosa, sem bloquear render. */
+let ipDetectionPromise: Promise<GeoContext | null> | null = null;
+
+/** Aproximação por IP/operadora — deduplicada, silenciosa e sem bloquear render. */
 export async function detectByIp(): Promise<GeoContext | null> {
-  if (read()) return read();
-  const t = withTimeout(3500);
+  const existing = read();
+  if (existing) return existing;
+  if (ipDetectionPromise) return ipDetectionPromise;
+
+  const pending = (async (): Promise<GeoContext | null> => {
+    const t = withTimeout(3500);
+    try {
+      const res = await fetch("https://ipwho.is/?fields=success,country_code,city,region,region_code", { signal: t.signal });
+      if (!res.ok) return null;
+      const hint = parseIpGeoResponse(await res.json());
+      if (!hint || !hint.uf) return null;
+      const municipality = await resolveIpMunicipality(hint.city ?? "", hint.uf);
+      if (!municipality) return null;
+      const next: GeoContext = {
+        ...hint,
+        city: municipality.city,
+        uf: municipality.uf,
+        municipalityIbgeId: municipality.id,
+        at: Date.now(),
+      };
+      write(next);
+      return next;
+    } catch {
+      return null;
+    } finally {
+      t.done();
+    }
+  })();
+
+  ipDetectionPromise = pending;
   try {
-    const res = await fetch("https://ipwho.is/?fields=success,country_code,city,region,region_code", { signal: t.signal });
-    if (!res.ok) return null;
-    const hint = parseIpGeoResponse(await res.json());
-    if (!hint || !hint.uf) return null;
-    const municipality = await resolveIpMunicipality(hint.city ?? "", hint.uf);
-    if (!municipality) return null;
-    const next: GeoContext = {
-      ...hint,
-      city: municipality.city,
-      uf: municipality.uf,
-      municipalityIbgeId: municipality.id,
-      at: Date.now(),
-    };
-    write(next);
-    return next;
-  } catch {
-    return null;
+    return await pending;
   } finally {
-    t.done();
+    if (ipDetectionPromise === pending) ipDetectionPromise = null;
   }
 }
 

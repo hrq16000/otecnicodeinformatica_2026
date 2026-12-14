@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { LOCALIDADES } from "@/lib/bairrosSelect";
 import { catalogLocalidadeContext, rankLocalidades } from "@/lib/localidade-filter";
 import { cepToLocalidade, formatCep, isValidCep, lookupCep } from "@/lib/cepLookup";
-import { getGeoContext, geoSuggestion, parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
+import { detectByIp, getGeoContext, geoSuggestion, parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
 
 interface Props {
   id: string;
@@ -42,6 +42,12 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
     useEffect(() => {
       if (manual) searchRef.current?.focus();
     }, [manual]);
+
+    // If the visitor opens the locality field before the deferred global lookup,
+    // resolve GeoIP now; this runs after an explicit funnel interaction.
+    useEffect(() => {
+      if (!getGeoContext()) void detectByIp();
+    }, []);
 
     useEffect(() => () => { cepRequest.current++; }, []);
 
