@@ -13,6 +13,8 @@ interface Props {
   /** Mensagem de erro exibida abaixo do campo (role="alert"). */
   error?: string;
   onChange: (value: string) => void;
+  /** Sugestão automática sem confirmar nem descartar a procedência. */
+  onSuggestion?: (value: string) => void;
   /** Disparado quando um valor é escolhido (para foco/auto-advance). */
   onSelect?: (value: string) => void;
 }
@@ -23,17 +25,19 @@ interface Props {
  * O container recebe a ref para foco/scroll ao validar.
  */
 export const TriageField = forwardRef<HTMLDivElement, Props>(
-  ({ field, value, invalid, error, onChange, onSelect }, ref) => {
+  ({ field, value, invalid, error, onChange, onSuggestion, onSelect }, ref) => {
     const onChangeRef = useRef(onChange);
+    const onSuggestionRef = useRef(onSuggestion);
     const locationEdited = useRef(false);
     onChangeRef.current = onChange;
+    onSuggestionRef.current = onSuggestion;
 
     useEffect(() => {
       if (field.type !== "text" || field.id !== "bairro") return;
       const applySuggestion = () => {
         if (locationEdited.current || value.trim()) return;
         const suggestion = geoSuggestion();
-        if (suggestion) onChangeRef.current(suggestion);
+        if (suggestion) (onSuggestionRef.current ?? onChangeRef.current)(suggestion);
       };
       applySuggestion();
       return subscribeGeo(applySuggestion);
@@ -181,6 +185,9 @@ export const TriageField = forwardRef<HTMLDivElement, Props>(
             placeholder={field.placeholder}
             ariaDescribedBy={field.helper ? describedById : undefined}
           />
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Se preenchida automaticamente, a cidade/UF é uma sugestão aproximada da rede; confira ou corrija antes de continuar.
+          </p>
         )}
 
         {field.type === "text" && field.id !== "bairro" && (
