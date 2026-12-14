@@ -1,8 +1,15 @@
+import { useEffect } from "react";
+import { detectByIp } from "@/lib/geoContext";
+
 /**
- * Compatibilidade com o shell anterior. Não coleta localização no carregamento.
- * Localidade manual/CEP continua no funil canônico; uma ação explícita do
- * visitante pode solicitar localização pelo adaptador do motor, nunca por timer.
+ * Silent, coarse city/UF suggestion only.
+ * No GPS permission, coordinates, popup, timer or UI is triggered here.
  */
-export const GeoAutoDetect = () => null;
+export const GeoAutoDetect = () => {
+  useEffect(() => {
+    void detectByIp();
+  }, []);
+  return null;
+};
 
 export default GeoAutoDetect;
