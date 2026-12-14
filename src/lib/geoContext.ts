@@ -58,8 +58,8 @@ export function parseIpGeoResponse(value: unknown, now = Date.now()): GeoContext
 }
 
 function normalizeMunicipalityName(value: string): string {
-  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-    .toLowerCase().replace(/\\s+/g, " ").trim();
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 /** Match an IP city against the official IBGE list for the same UF. */
