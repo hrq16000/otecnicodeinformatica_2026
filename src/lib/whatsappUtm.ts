@@ -11,7 +11,6 @@ import {
   normalizeUtmMedium,
   routeTypeFromPath,
 } from '@/lib/trackingTaxonomy';
-import { geoSuggestion } from '@/lib/geoContext';
 import {
   MODALIDADES,
   REGRA_CANCELAMENTO,
@@ -25,14 +24,12 @@ const CONDICOES_MARK = 'Modalidades e valores:';
 
 function buildCondicoesBlock(): string {
   const linhas = MODALIDADES.map((m) => `• ${m.titulo}: ${m.valorLabel} (${m.unidade})`);
-  const local = geoSuggestion();
   return [
     CONDICOES_MARK,
     ...linhas,
     'Peças, componentes e licenças não inclusos.',
     `Cancelamento: ${REGRA_CANCELAMENTO}`,
     `Condições completas: ${siteConfig.baseUrl}${TERMOS_URL}`,
-    local ? `Local: ${local}` : '',
   ]
     .filter(Boolean)
     .join('\n');
@@ -96,7 +93,7 @@ function withUtm(href: string, medium: string, campaign: string, location: strin
     u.searchParams.set("click_location", normalizeTrackingLabel(containsTrackingPII(location) ? undefined : location));
     u.searchParams.set("route_type", routeTypeFromPath(window.location.pathname));
 
-    // 4) Pré-preenche a mensagem com modalidade, valor, condições e local.
+    // 4) Pré-preenche a mensagem com modalidade, valor e condições; sem inferir localidade do IP.
     //    Só anexa uma vez (marcador CONDICOES_MARK) e nunca remove o texto do CTA.
     if (text !== null) {
       const enriched = text.includes(CONDICOES_MARK)
