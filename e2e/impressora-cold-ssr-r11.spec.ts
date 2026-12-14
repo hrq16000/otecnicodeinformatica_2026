@@ -62,10 +62,39 @@ test.describe("Impressora Curitiba — SSR frio sem JavaScript", () => {
       expect(new Set(questions.map((question) => question.name)).size).toBe(questions.length);
       for (const question of questions) {
         const item = main.locator("details").filter({ hasText: question.name });
+        const summary = item.locator("summary");
         await expect(item).toHaveCount(1);
-        await expect(item.locator("summary")).toBeVisible();
-        await item.locator("summary").click();
+        await expect(summary).toBeVisible();
+
+        // The global consent notice is a non-modal fixed panel. Center the
+        // native summary before hit-testing so its box is not underneath it.
+        await summary.evaluate((element) =>
+          element.scrollIntoView({ block: "center", inline: "nearest" }),
+        );
+        const hitTest = await summary.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          const top = document.elementFromPoint(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+          );
+          return {
+            receivesPointer: top === element || Boolean(top && element.contains(top)),
+            consentIntercepts: Boolean(top?.closest("[data-consent-banner-shell]")),
+          };
+        });
+        expect(hitTest.consentIntercepts).toBe(false);
+        expect(hitTest.receivesPointer).toBe(true);
+
+        await summary.click();
+        await expect(item).toHaveAttribute("open", "");
         await expect(item).toContainText(question.acceptedAnswer.text);
+
+        // Native details/summary keyboard behavior remains available in cold SSR.
+        await expect(summary).toBeFocused();
+        await summary.press("Enter");
+        await expect(item).not.toHaveAttribute("open");
+        await summary.press("Enter");
+        await expect(item).toHaveAttribute("open", "");
       }
 
       const fallbackCtas = main.locator('a[data-wa-funnel="required"]');
@@ -133,4 +162,64 @@ test.describe("Impressora Curitiba — CTAs contextuais no funil canônico", () 
       expect(externalRequests).toBe(0);
     });
   }
+
+  test("Escape distingue preset de rota, respostas do visitante e sugestões de localidade", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(PATH);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    if (await reject.isVisible().catch(() => false)) await reject.click();
+
+    const cta = page.locator('main a[data-cta-location="impressora_curitiba_hero_whatsapp"]');
+    const dialog = page.locator(DIALOG);
+    const confirmations: string[] = [];
+    let decision: "dismiss" | "accept" = "dismiss";
+    page.on("dialog", async (nativeDialog) => {
+      confirmations.push(nativeDialog.message());
+      if (decision === "accept") await nativeDialog.accept();
+      else await nativeDialog.dismiss();
+    });
+
+    // Route-derived equipment/device name must not be treated as visitor input.
+    await cta.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    expect(confirmations).toEqual([]);
+    await expect(dialog).toBeHidden();
+
+    // A confirmed visitor answer must still require explicit discard confirmation.
+    await cta.click();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Para mim ou minha residência", exact: true }).click();
+    await expect(dialog.getByLabel("Bairro e cidade")).toBeVisible();
+
+    // Escape closes the manual locality suggestions first and restores focus.
+    const localityTrigger = dialog.locator('button[aria-controls][aria-expanded]');
+    await expect(localityTrigger).toHaveCount(1);
+    await localityTrigger.click();
+    await expect(localityTrigger).toHaveAttribute("aria-expanded", "true");
+    await expect(dialog.locator("[data-localidade-search]")).toBeVisible();
+    await expect(dialog.getByPlaceholder("Digite parte do nome")).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(localityTrigger).toHaveAttribute("aria-expanded", "false");
+    await expect(dialog.locator("[data-localidade-search]")).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    expect(confirmations).toEqual([]);
+
+    // The next Escape asks before discarding the visitor's confirmed answer.
+    await page.keyboard.press("Escape");
+    expect(confirmations).toEqual([
+      "Fechar a triagem? Suas respostas ficam disponíveis nesta página.",
+    ]);
+    await expect(dialog).toBeVisible();
+
+    decision = "accept";
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    expect(confirmations).toEqual([
+      "Fechar a triagem? Suas respostas ficam disponíveis nesta página.",
+      "Fechar a triagem? Suas respostas ficam disponíveis nesta página.",
+    ]);
+  });
 });
