@@ -121,6 +121,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: seo-weekly-reports
+          retention-days: 2
           path: |
             docs/relatorios/semanal-*.md
             docs/relatorios/semanal-*.csv
