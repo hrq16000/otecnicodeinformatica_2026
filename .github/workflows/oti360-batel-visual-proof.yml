@@ -1,0 +1,62 @@
+name: OTI360 Commercial R2 — visual evidence
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/oti360-batel-visual-proof.yml"
+      - "scripts/oti360-commercial-capture.mjs"
+      - "src/components/bairro/BairroLocalLayout.tsx"
+      - "src/lib/curadoriaFotograficaBairros.ts"
+      - "public/fotos/comercial-2026/**"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.head_ref == 'feat/oti-evolucao360-r1-f3-batel-fotografia'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BASELINE: a27b97862517be4ede7a6848911296897637843a
+      CI: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependencies and Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Capture exact R1 candidate before
+        run: |
+          git fetch --depth=1 origin "$BASELINE"
+          git worktree add --detach "$RUNNER_TEMP/oti360-before" "$BASELINE"
+          cd "$RUNNER_TEMP/oti360-before"
+          npm ci --no-audit --no-fund
+          npm run build
+          SSR_PORT=8081 node scripts/with-ssr-server.mjs --preview node "$GITHUB_WORKSPACE/scripts/oti360-commercial-capture.mjs" before "$RUNNER_TEMP/oti360-evidence" "$BASELINE"
+      - name: Capture candidate and test delayed SSR photo
+        run: |
+          npm run build
+          node scripts/with-ssr-server.mjs --preview node scripts/oti360-commercial-capture.mjs after "$RUNNER_TEMP/oti360-evidence" "$(git rev-parse HEAD)"
+      - name: Upload actual screenshots and measured geometry
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: oti360-commercial-r2-before-after-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/oti360-evidence
+            test-results
+            playwright-report
+          if-no-files-found: error
+          retention-days: 30

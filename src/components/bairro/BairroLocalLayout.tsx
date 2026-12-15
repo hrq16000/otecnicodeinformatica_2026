@@ -25,7 +25,8 @@ import { MODALIDADES_ATENDIMENTO } from "@/lib/cidadesData";
 import { servicoByPath, type BairroLocalData } from "@/lib/bairrosData";
 import { SCHEMA_SLOTS, SLOT_PRIORITY, useJsonLdSlot } from "@/lib/jsonLdSlots";
 import { BairroFotos } from "@/components/bairro/BairroFotos";
-import { fotoTecnicaDoBairro, galeriaDoBairro } from "@/lib/galeriaBairro";
+import { fotoTecnicaDoBairro, galeriaDoBairro, type FotoCuradaDeBairro } from "@/lib/galeriaBairro";
+import { fotoCuradaDoBairro } from "@/lib/curadoriaFotograficaBairros";
 import { SintomasFrequentesBairro } from "@/components/bairro/SintomasFrequentesBairro";
 
 const CTA_CLASS =
@@ -33,7 +34,13 @@ const CTA_CLASS =
 
 const CIDADE_PADRAO = { cidade: "Curitiba", parent: "/tecnico-informatica-curitiba" };
 
-export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
+export const BairroLocalLayout = ({
+  data,
+  illustrativePhoto,
+}: {
+  data: BairroLocalData;
+  illustrativePhoto?: FotoCuradaDeBairro;
+}) => {
   const path = `/bairros/${data.slug}`;
   // Cidade-pai vem da política local (fonte única) — nunca de fallback fixo.
   const ancora = bairroAncora(data.slug);
@@ -59,7 +66,9 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
   // Imagem principal da página: atendimento real quando existir; caso
   // contrário, foto técnica licenciada. Nunca imagem de IA, nunca placeholder.
   const galeria = galeriaDoBairro(data.slug);
-  const fotoTecnica = fotoTecnicaDoBairro(data.servicosPrioritarios);
+  const fallbackFoto = fotoTecnicaDoBairro(data.servicosPrioritarios);
+  const fotoCurada = illustrativePhoto ?? fotoCuradaDoBairro(data.slug, fallbackFoto?.slug);
+  const fotoTecnica = fotoCurada ?? fallbackFoto;
   const imagemPrincipal = galeria[0]
     ? {
         url: absoluteUrl(galeria[0].src),
@@ -95,7 +104,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
           ? {
               creditText: imagemPrincipal.credito.autor,
               license: imagemPrincipal.credito.licencaUrl,
-              acquireLicensePage: absoluteUrl("/creditos-de-imagens"),
+              acquireLicensePage: fotoCurada?.origem ?? absoluteUrl("/creditos-de-imagens"),
             }
           : {}),
       }
@@ -200,6 +209,7 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
           slug={data.slug}
           nome={data.nome}
           servicosPrioritarios={data.servicosPrioritarios}
+          illustrativePhoto={fotoCurada}
         />
 
         {/* Introdução local + operação */}

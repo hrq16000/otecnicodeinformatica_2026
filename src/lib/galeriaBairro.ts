@@ -58,6 +58,12 @@ export interface FotoDeBairro extends FotoLicenciada {
   height: number;
 }
 
+/** Curadoria local opt-in; jamais substitui os atendimentos reais autorizados. */
+export interface FotoCuradaDeBairro extends FotoDeBairro {
+  avifSrcSet: string;
+  webpSrcSet: string;
+}
+
 /**
  * Escolha determinística (mesmo bairro → mesma foto em todo build/SSR) a partir
  * dos serviços prioritários já declarados para aquele bairro.
