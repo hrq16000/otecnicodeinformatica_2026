@@ -11,8 +11,13 @@ export const getCablingCatalogEntry = createServerFn({ method: "GET" }).handler(
     const result = await readSharedServiceCatalog({
       enabled: "true",
       expectedMode: "catalog-live",
-      origin: process.env["OTI_SHARED_CATALOG_ORIGIN"],
-      credential: process.env["OTI_SHARED_CATALOG_CREDENTIAL"],
+      origin:
+        process.env["CORE_API_ORIGIN"] ??
+        process.env["OTI_SHARED_CATALOG_ORIGIN"],
+      credential:
+        process.env["CORE_PORTAL_TOKEN"] ??
+        process.env["OTI_SHARED_CATALOG_CREDENTIAL"],
+      protectionBypass: process.env["CORE_API_BYPASS"],
     });
     if (result.status !== "shared") return null;
     const entry = result.services.find((service) => service.slug === CABLING);
