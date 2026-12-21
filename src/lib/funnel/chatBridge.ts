@@ -285,7 +285,8 @@ export function applyChatExtraction(
     mark("customerType", source("customerType"));
   }
   const chatEq = validEquipment(input.equipment);
-  const routeEq = validEquipment(options.routePreset?.equipment);
+  // A validated v1 dossier has already considered route context; absence can be deliberate.
+  const routeEq = extraction.entrada?.version === 1 ? undefined : validEquipment(options.routePreset?.equipment);
   if (next.customerType !== "business") {
     const incomingEq = chatEq ?? routeEq;
     const eqOrigin = chatEq ? source("equipment") : { source: "route", confirmed: false } as const;
@@ -417,9 +418,9 @@ export function applyEntryLocation(answers: TriageAnswers, extraction: ChatExtra
 }
 
 /** Index understood by the canonical dialog, not a second step machine. */
-export function firstMissingStep(answers: TriageAnswers): number {
+export function firstMissingStep(answers: TriageAnswers, modalityAcknowledged = false): number {
   const steps = getSteps(answers);
-  const missing = steps.findIndex((_, index) => !validateStep(index, answers).ok);
+  const missing = steps.findIndex((name, index) => ((name === "modality" || name === "business-modality") && !modalityAcknowledged) || !validateStep(index, answers).ok);
   return missing < 0 ? steps.length - 1 : missing;
 }
 
@@ -431,7 +432,7 @@ const SERVICE_SYMPTOM: Partial<Record<DiagnosticoIa["servico"], string>> = {
   "upgrade-ssd-ram": "trocar-componente",
   "remocao-de-virus": "virus-lentidao",
   "recuperacao-de-dados": "recuperar-arquivos",
-  "montagem-de-pc": "trocar-componente",
+  "montagem-de-pc": "montagem-de-pc",
   "conserto-monitor": "tela-teclado-bateria",
 };
 

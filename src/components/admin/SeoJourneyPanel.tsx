@@ -9,11 +9,11 @@ import { VisitPathsPanel } from "@/components/admin/VisitPathsPanel";
 import { CompletionConversionPanel } from "@/components/admin/CompletionConversionPanel";
 import { CLUSTER_PROBLEMAS } from "@/lib/clusterProblemas";
 import {OrderWeeklyPanel} from "@/components/admin/OrderWeeklyPanel";
-import {CreateOrderFromLead} from "@/components/admin/CreateOrderFromLead";
+import { CommercialOrderReviewPanel } from "@/components/admin/CommercialOrderReviewPanel";
 
 const origins = JOURNEY_ORIGIN_LABELS;
 const date = (iso: string | null) => iso ? new Date(iso).toLocaleString("pt-BR", {timeZone:"America/Sao_Paulo",dateStyle:"short",timeStyle:"short"}) : "—";
-type Payload = Awaited<ReturnType<typeof readSeoJourney>>;
+type Payload = Extract<Awaited<ReturnType<typeof readSeoJourney>>, {kind:"journey"}>;
 export function SeoJourneyPanel() {
   const read = useServerFn(readSeoJourney);
   const link = useServerFn(linkSeoOrder);
@@ -24,6 +24,7 @@ export function SeoJourneyPanel() {
   const [busy,setBusy] = useState(false);
   const [selections,setSelections] = useState<Record<string,{orderId:string;expectedUpdatedAt:string}>>({});
   const [segment,setSegment] = useState("origin");
+  const [commercialLead,setCommercialLead] = useState<string|null>(null);
   const readRef=useRef(read); readRef.current=read;
   const generation=useRef(0);
   const reading=useRef<number|null>(null);
@@ -36,11 +37,11 @@ export function SeoJourneyPanel() {
     if (binding.current || (!force && reading.current!==null)) return;
     const id=++generation.current; reading.current=id;
     setBusy(true); setError(null);
-    try { const response=await readRef.current({data:{days}}); if(id===generation.current)setData(response); }
-    catch(e) { if(id===generation.current){const message=e instanceof Error?e.message:"Falha ao carregar";if(/unauthorized|acesso restrito|sessão/i.test(message)){setData(null);setSelections({});setUncertainLead(null);} setError(message);} }
+    try { const response=await readRef.current({data:{days}}); if(response.kind!=="journey")throw new Error("Resposta da jornada incompatível."); if(id===generation.current)setData(response); }
+    catch(e) { if(id===generation.current){const message=e instanceof Error?e.message:"Falha ao carregar";if(/unauthorized|acesso restrito|sessão/i.test(message)){setData(null);setSelections({});setUncertainLead(null);setCommercialLead(null);} setError(message);} }
     finally { if(id===generation.current){reading.current=null;setBusy(false);} }
   },[days]);
-  useEffect(()=>{setData(null);setSelections({});setUncertainLead(null);void load(true);const timer=window.setInterval(()=>{if(document.visibilityState==="visible")void load();},30000);return()=>{++generation.current;reading.current=null;window.clearInterval(timer);};},[load]);
+  useEffect(()=>{setData(null);setSelections({});setUncertainLead(null);setCommercialLead(null);void load(true);const timer=window.setInterval(()=>{if(document.visibilityState==="visible")void load();},30000);return()=>{++generation.current;reading.current=null;window.clearInterval(timer);};},[load]);
   useEffect(()=>{
     if(uncertainLead && data?.orders.some(o=>o.lead_id===uncertainLead)){
       setUncertainLead(null);setSelections(prev=>{const next={...prev};delete next[uncertainLead];return next});
@@ -60,9 +61,9 @@ export function SeoJourneyPanel() {
   async function bind(leadId:string) {
     const selection = selections[leadId];
     if(binding.current || (uncertainLead!==null&&uncertainLead!==leadId) || !selection || !window.confirm("Confirmar que esta OS pertence à solicitação selecionada?")) return;
-    binding.current=true;setBindingUI(true);++generation.current;reading.current=null;setBusy(true);setError(null);
+    setCommercialLead(null);binding.current=true;setBindingUI(true);++generation.current;reading.current=null;setBusy(true);setError(null);
     try { await link({data:{leadId,...selection}});setUncertainLead(null);setSelections(prev=>{const next={...prev};delete next[leadId];return next;}); }
-    catch(e) { const message=e instanceof Error?e.message:"";if(/unauthorized|acesso restrito|sessão/i.test(message)){setData(null);setSelections({});setUncertainLead(null);setError("Acesso administrativo necessário.");}else if(message.startsWith("Consulta indisponível antes de gravar")){setError(uncertainLead===leadId?"Resultado desconhecido da tentativa anterior. Concilie o mesmo vínculo ou atualize a jornada.":message);}else if(/^(OS indisponível|OS alterada|Já existe vínculo|Chamado de teste|Solicitação não encontrada|Histórico incompatível|Não foi possível identificar um vínculo único)/.test(message)){setUncertainLead(null);setSelections(prev=>{const next={...prev};delete next[leadId];return next});setError(message);}else{setUncertainLead(leadId);setError("Resultado desconhecido. Concilie o vínculo selecionado, sem trocar a OS, ou atualize a jornada.");}return; }
+    catch(e) { const message=e instanceof Error?e.message:"";if(/unauthorized|acesso restrito|sessão/i.test(message)){setData(null);setSelections({});setUncertainLead(null);setCommercialLead(null);setError("Acesso administrativo necessário.");}else if(message.startsWith("Consulta indisponível antes de gravar")){setError(uncertainLead===leadId?"Resultado desconhecido da tentativa anterior. Concilie o mesmo vínculo ou atualize a jornada.":message);}else if(/^(OS indisponível|OS alterada|Já existe vínculo|Chamado de teste|Solicitação não encontrada|Histórico incompatível|Não foi possível identificar um vínculo único)/.test(message)){setUncertainLead(null);setSelections(prev=>{const next={...prev};delete next[leadId];return next});setError(message);}else{setUncertainLead(leadId);setError("Resultado desconhecido. Concilie o vínculo selecionado, sem trocar a OS, ou atualize a jornada.");}return; }
     finally {binding.current=false;setBindingUI(false);setBusy(false);}
     await load(true);
   }
@@ -97,8 +98,11 @@ export function SeoJourneyPanel() {
         return <tr key={l.id} className="border-t border-border"><td className="py-3">{l.sintoma || "Não informado"}</td><td>{l.city || "Não informada"} / {l.neighborhood_slug || "Não informado"}</td><td>{l.origin_route || "Não registrada"}</td><td>{matching ? <a className="text-primary underline" href={matching.path}>{matching.titulo}</a> : "Sem correspondência comprovada"}</td></tr>;
       })}</tbody></table></div>
       <p className="mt-1 text-xs text-muted-foreground">Datas em São Paulo. Só vínculo confirmado conta como conversão; nenhuma associação por telefone ou texto é presumida.</p>
-      <div className="my-3 flex flex-wrap gap-3">{result.rows.filter(l=>!l.orders.length).map(l=><div key={l.id} className="space-y-2"><p className="text-sm">{date(l.created_at)} · {l.sintoma || "Sem sintoma"}</p><CreateOrderFromLead leadId={l.id} onCreated={()=>void load(true)}/></div>)}</div>
-      <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[850px] text-sm"><thead><tr className="text-left"><th className="py-2">Descrição enviada</th><th>Sintoma / cidade</th><th>Status do chamado</th><th>WhatsApp posterior</th><th>Página de status posterior</th><th>OS · data · status</th></tr></thead><tbody>{result.rows.map(l=><tr key={l.id} className="border-t border-border align-top"><td className="py-3">{date(l.created_at)}</td><td className="py-3">{l.sintoma || "Não identificado"}<br />{l.city || "Não identificada"}<br />{l.neighborhood_slug || "Bairro não identificado"}</td><td className="py-3">{l.status_atendimento}</td><td className="py-3">{date(l.whatsappAt)}</td><td className="py-3">{date(l.statusPageAt)}</td><td className="py-3">{l.orders.map(o=><p key={o.id}>{o.protocolo}<br />{date(o.created_at)} · {o.status}</p>)}{!l.orders.length && <div className="space-y-2"><Select disabled={bindingUI||uncertainLead!==null} value={selections[l.id]?.orderId} onValueChange={v=>{const chosen=data.orders.find(o=>o.id===v);if(chosen)setSelections(p=>({...p,[l.id]:{orderId:chosen.id,expectedUpdatedAt:chosen.updated_at}}));}}><SelectTrigger aria-label={`Vincular OS ao chamado de ${date(l.created_at)}`} className="w-52"><SelectValue placeholder="Selecionar OS real" /></SelectTrigger><SelectContent>{data.orders.filter(o=>!o.lead_id && o.created_at>=l.created_at).map(o=><SelectItem key={o.id} value={o.id}>{o.protocolo}</SelectItem>)}</SelectContent></Select><Button size="sm" variant="outline" disabled={busy || !selections[l.id] || (uncertainLead!==null && uncertainLead!==l.id) || (!!error && !error.startsWith("Resultado desconhecido"))} onClick={()=>void bind(l.id)}>{uncertainLead===l.id?"Conciliar vínculo selecionado":"Confirmar vínculo"}</Button></div>}</td></tr>)}</tbody></table>{!result.rows.length && <p className="py-4 text-muted-foreground">Nenhuma descrição enviada no período.</p>}</div>
+      {commercialLead && !bindingUI && uncertainLead===null && <div className="my-3">
+        <Button type="button" size="sm" variant="outline" onClick={()=>setCommercialLead(null)}>Fechar revisão comercial</Button>
+        <CommercialOrderReviewPanel key={commercialLead} leadId={commercialLead} onOrderChanged={()=>void load(true)} />
+      </div>}
+      <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[850px] text-sm"><thead><tr className="text-left"><th className="py-2">Descrição enviada</th><th>Sintoma / cidade</th><th>Status do chamado</th><th>WhatsApp posterior</th><th>Página de status posterior</th><th>OS · data · status</th></tr></thead><tbody>{result.rows.map(l=><tr key={l.id} className="border-t border-border align-top"><td className="py-3">{date(l.created_at)}</td><td className="py-3">{l.sintoma || "Não identificado"}<br />{l.city || "Não identificada"}<br />{l.neighborhood_slug || "Bairro não identificado"}</td><td className="py-3">{l.status_atendimento}</td><td className="py-3">{date(l.whatsappAt)}</td><td className="py-3">{date(l.statusPageAt)}</td><td className="py-3">{l.orders.map(o=><p key={o.id}>{o.protocolo}<br />{date(o.created_at)} · {o.status}</p>)}<Button type="button" size="sm" variant="outline" disabled={busy||bindingUI||uncertainLead!==null||!!error} onClick={()=>setCommercialLead(l.id)}>Revisar atendimento e orçamento</Button>{!l.orders.length && <div className="space-y-2"><Select disabled={bindingUI||uncertainLead!==null} value={selections[l.id]?.orderId} onValueChange={v=>{const chosen=data.orders.find(o=>o.id===v);if(chosen)setSelections(p=>({...p,[l.id]:{orderId:chosen.id,expectedUpdatedAt:chosen.updated_at}}));}}><SelectTrigger aria-label={`Vincular OS ao chamado de ${date(l.created_at)}`} className="w-52"><SelectValue placeholder="Selecionar OS real" /></SelectTrigger><SelectContent>{data.orders.filter(o=>!o.lead_id && o.created_at>=l.created_at).map(o=><SelectItem key={o.id} value={o.id}>{o.protocolo}</SelectItem>)}</SelectContent></Select><Button size="sm" variant="outline" disabled={busy || !selections[l.id] || (uncertainLead!==null && uncertainLead!==l.id) || (!!error && !error.startsWith("Resultado desconhecido"))} onClick={()=>void bind(l.id)}>{uncertainLead===l.id?"Conciliar vínculo selecionado":"Confirmar vínculo"}</Button></div>}</td></tr>)}</tbody></table>{!result.rows.length && <p className="py-4 text-muted-foreground">Nenhuma descrição enviada no período.</p>}</div>
       <p className="mt-4 text-xs text-muted-foreground">Atualizado em {date(data.fetchedAt)}. A conversa no WhatsApp e retornos em outro dispositivo não são rastreados.</p>
     </>}
     <OrderWeeklyPanel />

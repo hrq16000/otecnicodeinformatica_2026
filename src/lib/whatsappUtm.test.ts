@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+const { geoSuggestion } = vi.hoisted(() => ({ geoSuggestion: vi.fn(() => "Curitiba/PR") }));
+vi.mock("@/lib/geoContext", async importOriginal => ({
+  ...(await importOriginal<typeof import("@/lib/geoContext")>()),
+  geoSuggestion,
+}));
+
 import { auditWhatsAppUrl, initWhatsAppUtm } from "./whatsappUtm";
 
 describe("auditWhatsAppUrl", () => {
@@ -29,6 +35,20 @@ describe("initWhatsAppUtm — injeta UTMs e audita no clique", () => {
   });
   afterEach(() => {
     document.body.innerHTML = "";
+  });
+
+
+  it("does not append an approximate GeoIP locality to a generic WhatsApp CTA", () => {
+    initWhatsAppUtm();
+    const a = document.createElement("a");
+    a.href = "https://wa.me/5541997452053?text=oi";
+    document.body.appendChild(a);
+    a.addEventListener("click", (e) => e.preventDefault());
+    a.click();
+
+    const enriched = new URL(a.href);
+    expect(enriched.searchParams.get("text")).toContain("Modalidades e valores:");
+    expect(enriched.searchParams.get("text")).not.toContain("Local: Curitiba/PR");
   });
 
   it("aplica utm_source/medium/campaign/click_location e dispara wa-utm:audit OK", () => {

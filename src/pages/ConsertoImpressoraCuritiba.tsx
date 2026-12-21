@@ -7,16 +7,37 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Printer, MessageCircle, CalendarCheck, CheckCircle, Clock, Shield, ArrowRight } from "lucide-react";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
+import { trackPageView } from "@/lib/analytics";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 import { MODALIDADES, VALOR_VISITA_LABEL } from "@/lib/precosConfig";
 
-const WHATSAPP = WA_NUMBER;
 const PATH = "/conserto-impressora-curitiba";
 
 const TITLE = "Assistência Técnica e Conserto de Impressora em Curitiba";
 const DESC =
   "Assistência técnica e conserto de impressora em Curitiba: HP, Epson, Brother, Canon e outras marcas, com diagnóstico de impressão, papel, Wi-Fi e driver." ;
+
+const printerEntry = (ctaLocation: string, intentLabel?: string) =>
+  createPortalEntry({
+    surface: "service",
+    route: PATH,
+    ctaLocation,
+    title: "Conserto de impressora em Curitiba",
+    intent: "triage",
+    suggestedArea: { city: "Curitiba", uf: "PR" },
+    intentLabel,
+  });
+
+const HERO_WHATSAPP_ENTRY = printerEntry("impressora_curitiba_hero_whatsapp");
+const HERO_SCHEDULE_ENTRY = printerEntry(
+  "impressora_curitiba_hero_agendar",
+  "consultar disponibilidade de agenda e a modalidade adequada para a impressora",
+);
+const FINAL_WHATSAPP_ENTRY = printerEntry("impressora_curitiba_final_whatsapp");
+const FINAL_SCHEDULE_ENTRY = printerEntry(
+  "impressora_curitiba_final_agendar",
+  "consultar disponibilidade de atendimento antes do deslocamento",
+);
 
 const FAQS = [
   { question: "Vocês têm credenciamento de HP, Epson, Brother ou Canon?", answer: "Não declaramos credenciamento nem vínculo com fabricantes. O atendimento é assistência técnica independente e depende do modelo, do defeito e da disponibilidade de peças ou suprimentos compatíveis." },
@@ -33,17 +54,6 @@ const ConsertoImpressoraCuritiba = () => {
     document.title = TITLE;
     trackPageView(PATH, "Conserto de Impressora Curitiba");
   }, []);
-
-  const waClick = () => {
-    trackCTAClick("whatsapp", "conserto-impressora");
-    const msg = encodeURIComponent("Olá! Minha impressora está com problema, gostaria de agendar atendimento.");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
-  };
-  const callClick = () => {
-    trackCTAClick("whatsapp", "conserto-impressora-agendar");
-    const msg = encodeURIComponent("Olá! Quero agendar conserto de impressora em Curitiba.");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -81,11 +91,15 @@ const ConsertoImpressoraCuritiba = () => {
             configuração de defeito físico antes de indicar peça ou reparo.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={waClick} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <MessageCircle className="mr-2 w-5 h-5" /> WhatsApp agora
+            <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <a {...portalCta(HERO_WHATSAPP_ENTRY)} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 w-5 h-5" /> WhatsApp agora
+              </a>
             </Button>
-            <Button size="lg" variant="outline" onClick={callClick} className="bg-white text-primary hover:bg-white/90">
-              <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+            <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <a {...portalCta(HERO_SCHEDULE_ENTRY)} target="_blank" rel="noopener noreferrer">
+                <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+              </a>
             </Button>
           </div>
         </div>
@@ -231,11 +245,15 @@ const ConsertoImpressoraCuritiba = () => {
             Faça a triagem pelo sintoma e confirme a disponibilidade de atendimento antes do deslocamento.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={waClick} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <MessageCircle className="mr-2 w-5 h-5" /> Falar no WhatsApp
+            <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <a {...portalCta(FINAL_WHATSAPP_ENTRY)} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 w-5 h-5" /> Falar no WhatsApp
+              </a>
             </Button>
-            <Button size="lg" variant="outline" onClick={callClick} className="bg-white text-primary hover:bg-white/90">
-              <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+            <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <a {...portalCta(FINAL_SCHEDULE_ENTRY)} target="_blank" rel="noopener noreferrer">
+                <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+              </a>
             </Button>
           </div>
         </div>

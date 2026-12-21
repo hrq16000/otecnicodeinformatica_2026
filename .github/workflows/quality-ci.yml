@@ -103,7 +103,11 @@ jobs:
                   }
                 }
                 const config = await prettier.resolveConfig(path, { editorconfig: true });
-                if (!(await prettier.check(source, { ...config, filepath: path }))) throw new Error('Prettier formatting differs');
+                if (!(await prettier.check(source, { ...config, filepath: path }))) {
+                  console.error(`Prettier expected output for ${path}:`);
+                  console.error(await prettier.format(source, { ...config, filepath: path }));
+                  throw new Error('Prettier formatting differs');
+                }
               }
               console.log(`OK ${JSON.stringify(path)}`);
             } catch (error) {

@@ -1,9 +1,9 @@
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
-import { LOCALIDADES } from "@/lib/bairrosSelect";
+import { LOCALIDADES_FUNCIONAIS } from "@/lib/bairrosSelect";
 import { catalogLocalidadeContext, rankLocalidades } from "@/lib/localidade-filter";
 import { cepToLocalidade, formatCep, isValidCep, lookupCep } from "@/lib/cepLookup";
-import { parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
+import { detectByIp, getGeoContext, geoSuggestion, parseExplicitLocality, setGeoFromUser } from "@/lib/geoContext";
 
 interface Props {
   id: string;
@@ -34,14 +34,21 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
     const triggerRef = useRef<HTMLButtonElement>(null);
     const searchRef = useRef<HTMLInputElement>(null);
     const resultsRef = useRef<HTMLUListElement>(null);
-    const suggestions = manual ? rankLocalidades(LOCALIDADES, manualQuery) : [];
+    const suggestions = manual ? rankLocalidades(LOCALIDADES_FUNCIONAIS, manualQuery) : [];
     const cepRequest = useRef(0);
+    const localityEdited = useRef(false);
     const [cep, setCep] = useState("");
     const [cepStatus, setCepStatus] = useState<"idle" | "loading" | "ok" | "erro">("idle");
 
     useEffect(() => {
       if (manual) searchRef.current?.focus();
     }, [manual]);
+
+    // If the visitor opens the locality field before the deferred global lookup,
+    // resolve GeoIP now; this runs after an explicit funnel interaction.
+    useEffect(() => {
+      if (!getGeoContext()) void detectByIp();
+    }, []);
 
     useEffect(() => () => { cepRequest.current++; }, []);
 
@@ -54,7 +61,7 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
       cepRequest.current++;
       setCepStatus("idle");
       onChange(option);
-      const context = catalogLocalidadeContext(LOCALIDADES, option);
+      const context = catalogLocalidadeContext(LOCALIDADES_FUNCIONAIS, option);
       if (context) setGeoFromUser(context);
       closeManual();
     };
@@ -92,11 +99,20 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
           inputMode="text"
           autoComplete="address-level3"
           enterKeyHint="next"
-          onChange={(e) => { cepRequest.current++; setCepStatus("idle"); onChange(e.target.value); }}
+          onChange={(e) => {
+            localityEdited.current = true;
+            cepRequest.current++;
+            setCepStatus("idle");
+            onChange(e.target.value);
+          }}
           onBlur={(e) => {
+            if (!localityEdited.current) return;
+            localityEdited.current = false;
             const v = e.target.value.trim();
             if (!v) return;
-            const context = catalogLocalidadeContext(LOCALIDADES, v);
+            const currentGeo = getGeoContext();
+            if (currentGeo?.source === "ip" && geoSuggestion() === v) return;
+            const context = catalogLocalidadeContext(LOCALIDADES_FUNCIONAIS, v);
             if (context) {
               setGeoFromUser(context);
               return;
@@ -111,10 +127,15 @@ export const LocalidadeInput = forwardRef<HTMLInputElement, Props>(
           className="min-h-11 text-base"
         />
         <datalist id={listId}>
-          {LOCALIDADES.map((l) => (
+          {LOCALIDADES_FUNCIONAIS.map((l) => (
             <option key={l} value={l} />
           ))}
         </datalist>
+        {getGeoContext()?.source === "ip" && geoSuggestion() === value.trim() && (
+          <p className="mt-1 text-xs text-muted-foreground" role="status">
+            Região aproximada detectada automaticamente. Corrija se o atendimento for em outro local.
+          </p>
+        )}
 
         <div className="mt-2">
           <label htmlFor={cepId} className="text-xs font-medium text-muted-foreground">

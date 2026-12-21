@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { getGeoContext, subscribeGeo } from "@/lib/geoContext";
 
 interface GeoData {
   city: string;
@@ -7,7 +8,7 @@ interface GeoData {
   error: string | null;
 }
 
-const CURITIBA_REGION_CITIES = [
+export const CURITIBA_REGION_CITIES = [
   "Curitiba",
   "São José dos Pinhais",
   "Araucária",
@@ -19,25 +20,27 @@ const CURITIBA_REGION_CITIES = [
   "Piraquara",
 ];
 
-// Fallback city when geolocation fails
-const getRandomLocalCity = () => {
-  const cities = CURITIBA_REGION_CITIES;
-  return cities[Math.floor(Math.random() * cities.length)];
-};
-
 export const useGeolocation = (): GeoData => {
   const [geoData, setGeoData] = useState<GeoData>({
-    city: getRandomLocalCity(),
-    region: "Paraná",
-    isLoading: false,
+    city: "",
+    region: "",
+    isLoading: true,
     error: null,
   });
 
   useEffect(() => {
-    setGeoData((current) => ({ ...current, isLoading: false }));
+    const sync = () => {
+      const context = getGeoContext();
+      setGeoData({
+        city: context?.city ?? "",
+        region: context?.uf ?? context?.region ?? "",
+        isLoading: false,
+        error: null,
+      });
+    };
+    sync();
+    return subscribeGeo(sync);
   }, []);
 
   return geoData;
 };
-
-export { CURITIBA_REGION_CITIES };

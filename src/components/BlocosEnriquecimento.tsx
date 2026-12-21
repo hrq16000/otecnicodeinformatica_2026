@@ -1,4 +1,5 @@
 import { Link } from "@/lib/router-compat";
+import { RealImageInstrutiva } from "@/components/RealImageSection";
 import type {
   BlocoTecnico,
   FechoContextual,
@@ -106,6 +107,7 @@ export const BlocoTecnicoSecao = ({ bloco }: { bloco: BlocoTecnico }) => (
         </article>
       ))}
     </div>
+    {bloco.fotoInstrutiva ? <RealImageInstrutiva foto={bloco.fotoInstrutiva} /> : null}
     {bloco.fecho ? <FechoLink fecho={bloco.fecho} /> : null}
   </section>
 );

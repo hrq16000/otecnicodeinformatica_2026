@@ -1,0 +1,150 @@
+[
+  {
+    "id": "lento",
+    "steps": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "noEarlyWA": true,
+    "modals": 1,
+    "locality": "Batel, Curitiba",
+    "acceptance": true,
+    "review": true,
+    "preview": "Olá! Preciso de atendimento técnico.\nConcluí a triagem pelo site O Técnico de Informática.\n\n*Nome:* Cliente QA\n*Bairro/cidade:* Batel, Curitiba\n*Equipamento:* PC / Notebook\n*Problema:* Remover vírus ou lentidão\n*Detalhes:* Quando começou? Há poucos dias\n*Urgência:* Esta semana\n*Modalidade indicada:* Visita técnica\n*Valor mínimo informado:* A partir de R$ 99,99 por até 20 minutos (10h–17h)\n*Prazo informado:* Agendamento conforme disponibilidade\n*Página de origem:* http://oti-r2.test/tecnico-informatica-curitiba\n\nConfirmo que li e aceitei as condições apresentadas no funil.\n\n*Observação adicional:* 🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu computador desktop liga e inicia normalmente, mas está lento e travando. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Computador lento\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento.\n\n_[cat=pc · sym=remover-virus-ou-lentidao · cidade=curitiba · bairro=batel · servico=visita-tecnica]_\n_Triagem — · 08/12/2026, 14:01:39 · v6.1_",
+    "beforeFinal": 0,
+    "handoff": {
+      "origin": "https://wa.me",
+      "utm_source": "qa-f3",
+      "utm_medium": "e2e",
+      "utm_campaign": "local-r2",
+      "routePresent": true,
+      "count": 1
+    },
+    "receipt": "Triagem antes do atendimento\n\nO WhatsApp humano abre somente após a triagem. Etapa 7 de 7.\n\nNão conseguimos abrir o WhatsApp automaticamente\n\nSeu navegador pode ter bloqueado a janela. Copie a mensagem da triagem e cole no WhatsApp, ou abra pelo botão abaixo. Suas respostas continuam disponíveis nesta triagem.\n\nNão foi possível confirmar o registro da solicitação. Você pode continuar com o resumo pelo WhatsApp.\n\nCopiar mensagem\nAbrir WhatsApp\nClose"
+  },
+  {
+    "id": "notebook",
+    "steps": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "noEarlyWA": true,
+    "modals": 1,
+    "locality": "São José dos Pinhais, PR",
+    "acceptance": true,
+    "review": true,
+    "preview": "Olá! Preciso de atendimento técnico.\nConcluí a triagem pelo site O Técnico de Informática.\n\n*Nome:* Cliente QA\n*Bairro/cidade:* São José dos Pinhais, PR\n*Equipamento:* PC / Notebook\n*Problema:* Não liga ou possível defeito de placa\n*Detalhes:* Quando aconteceu? Hoje\n*Urgência:* Esta semana\n*Modalidade indicada:* Coleta e entrega\n*Valor mínimo informado:* R$ 299,99\n*Prazo informado:* 3 a 60 dias úteis (pode ser maior se houver encomenda/importação de peças)\n*Página de origem:* http://oti-r2.test/tecnico-informatica-sao-jose-pinhais\n\nConfirmo que li e aceitei as condições apresentadas no funil.\n\n*Observação adicional:* 🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu notebook não liga, nenhum sinal de energia. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Computador não liga\n• Nível de urgência estimado (IA): alta\nGostaria de confirmar a avaliação e agendar o atendimento.\n\n_[cat=pc · sym=nao-liga-ou-possivel-defeito-de-placa · cidade=sao-jose-dos-pinhais · bairro=nao-informado · servico=coleta-e-entrega]_\n_Triagem — · 08/12/2026, 14:01:46 · v6.1_\n*Coleta:* Faixa 3 — 15 a 30 km · Taxa por distância (informada no aceite)\n*Janelas:* Quartas (janela única consolidada) · retirada em até 3 dia(s) útil(eis)\n*Status inicial:* Aceite registrado\n*Pré-requisitos confirmados:* 5 itens aceitos na triagem",
+    "beforeFinal": 0,
+    "handoff": {
+      "origin": "https://wa.me",
+      "utm_source": "qa-f3",
+      "utm_medium": "e2e",
+      "utm_campaign": "local-r2",
+      "routePresent": true,
+      "count": 1
+    },
+    "receipt": "Triagem antes do atendimento\n\nO WhatsApp humano abre somente após a triagem. Etapa 7 de 7.\n\nNão conseguimos abrir o WhatsApp automaticamente\n\nSeu navegador pode ter bloqueado a janela. Copie a mensagem da triagem e cole no WhatsApp, ou abra pelo botão abaixo. Suas respostas continuam disponíveis nesta triagem.\n\nNão foi possível confirmar o registro da solicitação. Você pode continuar com o resumo pelo WhatsApp.\n\nCopiar mensagem\nAbrir WhatsApp\nClose"
+  },
+  {
+    "id": "impressora",
+    "steps": [
+      3,
+      6,
+      7
+    ],
+    "noEarlyWA": true,
+    "modals": 1,
+    "locality": "Batel, Curitiba",
+    "acceptance": true,
+    "review": true,
+    "preview": "Olá! Preciso de atendimento técnico.\nConcluí a triagem pelo site O Técnico de Informática.\n\n*Nome:* Cliente QA\n*Bairro/cidade:* Batel, Curitiba\n*Equipamento:* PC / Notebook\n*Problema:* Configurar impressora ou periférico\n*Urgência:* Esta semana\n*Modalidade indicada:* Visita técnica\n*Valor mínimo informado:* A partir de R$ 99,99 por até 20 minutos (10h–17h)\n*Prazo informado:* Agendamento conforme disponibilidade\n*Página de origem:* http://oti-r2.test/atendimento-domicilio\n\nConfirmo que li e aceitei as condições apresentadas no funil.\n\n*Observação adicional:* 🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Meu computador desktop liga e inicia normalmente, mas a impressora está offline e não imprime. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento.\n\n_[cat=pc · sym=configurar-impressora-ou-periferico · cidade=curitiba · bairro=batel · servico=visita-tecnica]_\n_Triagem — · 08/12/2026, 14:01:53 · v6.1_",
+    "beforeFinal": 0,
+    "handoff": {
+      "origin": "https://wa.me",
+      "utm_source": "qa-f3",
+      "utm_medium": "e2e",
+      "utm_campaign": "local-r2",
+      "routePresent": true,
+      "count": 1
+    },
+    "receipt": "Triagem antes do atendimento\n\nO WhatsApp humano abre somente após a triagem. Etapa 7 de 7.\n\nNão conseguimos abrir o WhatsApp automaticamente\n\nSeu navegador pode ter bloqueado a janela. Copie a mensagem da triagem e cole no WhatsApp, ou abra pelo botão abaixo. Suas respostas continuam disponíveis nesta triagem.\n\nNão foi possível confirmar o registro da solicitação. Você pode continuar com o resumo pelo WhatsApp.\n\nCopiar mensagem\nAbrir WhatsApp\nClose"
+  },
+  {
+    "id": "wifi",
+    "steps": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "noEarlyWA": true,
+    "modals": 1,
+    "locality": "Batel, Curitiba",
+    "acceptance": true,
+    "review": true,
+    "preview": "Olá! Preciso de atendimento técnico.\nConcluí a triagem pelo site O Técnico de Informática.\n\n*Nome:* Cliente QA\n*Bairro/cidade:* Batel, Curitiba\n*Equipamento:* PC / Notebook\n*Problema:* Outro\n*Detalhes:* Quando começou? Há poucos dias\n*Urgência:* Esta semana\n*Modalidade indicada:* Visita técnica\n*Valor mínimo informado:* A partir de R$ 99,99 por até 20 minutos (10h–17h)\n*Prazo informado:* Agendamento conforme disponibilidade\n*Página de origem:* http://oti-r2.test/tecnico-informatica-curitiba\n\nConfirmo que li e aceitei as condições apresentadas no funil.\n\n*Observação adicional:* 🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Minha conexão Wi-Fi cai e fica instável em todos os aparelhos. É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento.\n\n_[cat=pc · sym=outro · cidade=curitiba · bairro=batel · servico=visita-tecnica]_\n_Triagem — · 08/12/2026, 14:01:59 · v6.1_",
+    "beforeFinal": 0,
+    "handoff": {
+      "origin": "https://wa.me",
+      "utm_source": "qa-f3",
+      "utm_medium": "e2e",
+      "utm_campaign": "local-r2",
+      "routePresent": true,
+      "count": 1
+    },
+    "receipt": "Triagem antes do atendimento\n\nO WhatsApp humano abre somente após a triagem. Etapa 7 de 7.\n\nNão conseguimos abrir o WhatsApp automaticamente\n\nSeu navegador pode ter bloqueado a janela. Copie a mensagem da triagem e cole no WhatsApp, ou abra pelo botão abaixo. Suas respostas continuam disponíveis nesta triagem.\n\nNão foi possível confirmar o registro da solicitação. Você pode continuar com o resumo pelo WhatsApp.\n\nCopiar mensagem\nAbrir WhatsApp\nClose"
+  },
+  {
+    "id": "visita",
+    "steps": [
+      2,
+      3,
+      6,
+      7
+    ],
+    "noEarlyWA": true,
+    "modals": 1,
+    "locality": "Batel, Curitiba",
+    "acceptance": true,
+    "review": true,
+    "preview": "Olá! Preciso de atendimento técnico.\nConcluí a triagem pelo site O Técnico de Informática.\n\n*Nome:* Cliente QA\n*Bairro/cidade:* Batel, Curitiba\n*Equipamento:* PC / Notebook\n*Problema:* Configurar impressora ou periférico\n*Urgência:* Esta semana\n*Modalidade indicada:* Visita técnica\n*Valor mínimo informado:* A partir de R$ 99,99 por até 20 minutos (10h–17h)\n*Prazo informado:* Agendamento conforme disponibilidade\n*Página de origem:* http://oti-r2.test/atendimento-domicilio\n\nConfirmo que li e aceitei as condições apresentadas no funil.\n\n*Observação adicional:* 🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Preciso de uma visita técnica no meu . É para mim em casa. Estou em Batel, Curitiba, PR. Preciso esta semana.\nGostaria de confirmar a avaliação e agendar o atendimento.\n\n_[cat=pc · sym=configurar-impressora-ou-periferico · cidade=curitiba · bairro=batel · servico=visita-tecnica]_\n_Triagem — · 08/12/2026, 14:02:06 · v6.1_",
+    "beforeFinal": 0,
+    "handoff": {
+      "origin": "https://wa.me",
+      "utm_source": "qa-f3",
+      "utm_medium": "e2e",
+      "utm_campaign": "local-r2",
+      "routePresent": true,
+      "count": 1
+    },
+    "receipt": "Triagem antes do atendimento\n\nO WhatsApp humano abre somente após a triagem. Etapa 7 de 7.\n\nNão conseguimos abrir o WhatsApp automaticamente\n\nSeu navegador pode ter bloqueado a janela. Copie a mensagem da triagem e cole no WhatsApp, ou abra pelo botão abaixo. Suas respostas continuam disponíveis nesta triagem.\n\nNão foi possível confirmar o registro da solicitação. Você pode continuar com o resumo pelo WhatsApp.\n\nCopiar mensagem\nAbrir WhatsApp\nClose"
+  },
+  {
+    "id": "montagem",
+    "steps": [
+      3,
+      6,
+      7
+    ],
+    "noEarlyWA": true,
+    "modals": 1,
+    "locality": "São José dos Pinhais, PR",
+    "acceptance": true,
+    "review": true,
+    "preview": "Olá! Preciso de atendimento técnico.\nConcluí a triagem pelo site O Técnico de Informática.\n\n*Nome:* Cliente QA\n*Bairro/cidade:* São José dos Pinhais, PR\n*Equipamento:* PC / Notebook\n*Problema:* Trocar ou instalar componente\n*Urgência:* Esta semana\n*Modalidade indicada:* Coleta e entrega\n*Valor mínimo informado:* R$ 299,99\n*Prazo informado:* 3 a 60 dias úteis (pode ser maior se houver encomenda/importação de peças)\n*Página de origem:* http://oti-r2.test/tecnico-informatica-sao-jose-pinhais\n\nConfirmo que li e aceitei as condições apresentadas no funil.\n\n*Observação adicional:* 🛠️ *Solicitação via Triagem IA - Site*\n• *Sintoma relatado:* Quero montar um computador desktop com as peças que já tenho. É para mim em casa. Estou em São José dos Pinhais, PR. Preciso esta semana.\n• Serviço sugerido (preliminar): Montagem de PC\n• Nível de urgência estimado (IA): média\nGostaria de confirmar a avaliação e agendar o atendimento.\n\n_[cat=pc · sym=trocar-ou-instalar-componente · cidade=sao-jose-dos-pinhais · bairro=nao-informado · servico=coleta-e-entrega]_\n_Triagem — · 08/12/2026, 14:02:13 · v6.1_\n*Coleta:* Faixa 3 — 15 a 30 km · Taxa por distância (informada no aceite)\n*Janelas:* Quartas (janela única consolidada) · retirada em até 3 dia(s) útil(eis)\n*Status inicial:* Aceite registrado\n*Pré-requisitos confirmados:* 5 itens aceitos na triagem",
+    "beforeFinal": 0,
+    "handoff": {
+      "origin": "https://wa.me",
+      "utm_source": "qa-f3",
+      "utm_medium": "e2e",
+      "utm_campaign": "local-r2",
+      "routePresent": true,
+      "count": 1
+    },
+    "receipt": "Triagem antes do atendimento\n\nO WhatsApp humano abre somente após a triagem. Etapa 7 de 7.\n\nNão conseguimos abrir o WhatsApp automaticamente\n\nSeu navegador pode ter bloqueado a janela. Copie a mensagem da triagem e cole no WhatsApp, ou abra pelo botão abaixo. Suas respostas continuam disponíveis nesta triagem.\n\nNão foi possível confirmar o registro da solicitação. Você pode continuar com o resumo pelo WhatsApp.\n\nCopiar mensagem\nAbrir WhatsApp\nClose"
+  }
+]

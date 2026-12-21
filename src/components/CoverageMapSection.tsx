@@ -29,24 +29,15 @@ const regions: RegionData[] = [
 // Map detected city names to region indices
 const cityToRegionMap: Record<string, number[]> = {
   "curitiba": [0, 1, 2, 3],
-  "são josé dos pinhais": [4],
-  "araucária": [5],
+  "sao jose dos pinhais": [4],
+  "araucaria": [5],
   "campo largo": [6],
   "pinhais": [7],
   "colombo": [1], // closest to north
-  "almirante tamandaré": [1],
+  "almirante tamandare": [1],
   "fazenda rio grande": [2],
   "piraquara": [4],
 };
-
-function shuffleArray<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 interface RouteResult {
   id: string;
@@ -106,23 +97,14 @@ export const CoverageMapSection = () => {
   const [isLoadingRoutes, setIsLoadingRoutes] = useState(true);
   const { city } = useGeolocation();
 
-  // Pick which regions to show based on detected city
+  // Use the visitor's real coarse city when it matches our coverage map.
+  // Unknown/foreign regions show a stable Curitiba coverage view, never a random city.
   const visibleIndices = useMemo(() => {
-    const cityKey = city.toLowerCase();
+    const cityKey = city.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
     const matched = cityToRegionMap[cityKey] || [];
-
-    if (matched.length > 0) {
-      const remaining = Array.from({ length: regions.length }, (_, i) => i)
-        .filter(i => !matched.includes(i));
-      const shuffled = shuffleArray(remaining);
-      const needed = MAX_VISIBLE - matched.length;
-      return [...matched, ...shuffled.slice(0, Math.max(0, needed))];
-    }
-
-    // No match — pick 4 random, always include one Curitiba
-    const curitibaIdx = Math.floor(Math.random() * 4); // 0-3
-    const others = shuffleArray([4, 5, 6, 7]).slice(0, MAX_VISIBLE - 1);
-    return shuffleArray([curitibaIdx, ...others]);
+    const remaining = Array.from({ length: regions.length }, (_, i) => i)
+      .filter(i => !matched.includes(i));
+    return [...matched, ...remaining].slice(0, MAX_VISIBLE);
   }, [city]);
 
   const fetchRoutes = useCallback(async () => {

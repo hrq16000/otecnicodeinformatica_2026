@@ -4,17 +4,47 @@ import { buildSubmissionRow, createSubmissionRecorder, receiptFromInsert, type S
 export { makeSubmissionId } from "./funnelSubmissionCore";
 export type { SubmissionPayload, SubmissionReceipt } from "./funnelSubmissionCore";
 
+// An opaque, alphabetic encoding of 128 random bits cannot collide with the
+// numeric PII heuristic. Do not exempt session IDs from the privacy filter.
+const SESSION_KEY = "funnel_session_id";
+const SESSION_ALPHABET = "abcdefghijklmnop";
+let volatileSessionId: string | undefined;
+
+function newSessionId(): string {
+  const bytes = new Uint8Array(16);
+  try {
+    globalThis.crypto.getRandomValues(bytes);
+  } catch {
+    // Same non-authentication purpose as the legacy random ID.
+    for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  let id = "s_";
+  for (const byte of bytes) {
+    id += SESSION_ALPHABET[byte >>> 4] + SESSION_ALPHABET[byte & 15];
+  }
+  return id;
+}
+
 /** Gera um ID de sessão estável por aba do navegador. */
 export function getSessionId(): string {
+  // Never share an in-memory browser session with SSR requests.
+  if (typeof window === "undefined") return newSessionId();
   try {
-    let id = sessionStorage.getItem("funnel_session_id");
-    if (!id) {
-      id = `s_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-      sessionStorage.setItem("funnel_session_id", id);
+    const stored = sessionStorage.getItem(SESSION_KEY);
+    // Preserve already valid legacy/opaque IDs. Rotate malformed or
+    // privacy-filtered values rather than forwarding or transforming them.
+    if (stored && safeTrackingLabel(stored, 80)) {
+      volatileSessionId = undefined;
+      return stored;
     }
+    const id = volatileSessionId ?? newSessionId();
+    volatileSessionId = id;
+    sessionStorage.setItem(SESSION_KEY, id);
+    volatileSessionId = undefined;
     return id;
   } catch {
-    return `s_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    // Storage restrictions must not split a pair of events or block triage.
+    return (volatileSessionId ??= newSessionId());
   }
 }
 
