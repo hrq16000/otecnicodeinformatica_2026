@@ -753,10 +753,12 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - Não fazer merge nem publicar nesta rodada. Sem banco, migrations, credenciais, Supabase dedicado ou Lovable.
 
 
-## 21/12/2026 — funil contextual da página Smart Home (em andamento)
+## 21/12/2026 — auditoria GitHub e funil contextual da página Smart Home
 
 - Base de trabalho: `main` publicado em `0e60b4e4e489d03c1ec1c5232db2226c9f1be849`; branch `fix/oti-smart-home-contextual-funnel-cta`.
 - Os quatro CTAs da página `/assistencia-eletrodomesticos-inteligentes-curitiba` passaram a abrir o funil canônico com contexto de serviço. Curitiba consta no contexto descritivo da página, sem preencher a cidade do visitante. O `href` SSR segue o fallback padrão do `portalCta`.
 - E2E focal verifica HTML SSR, contexto, modal único e rota preservada em 390/768/1440px, sem completar envio.
 - `npm run check:cta-funnel` passou; `git diff --check` passou. E2E inconclusivo por ausência do Chromium headless esperado pelo Playwright. `tsc --noEmit` tentou preparar relatórios globais, excedeu o tempo local e foi interrompido; seus artefatos rastreados foram restaurados ao HEAD base.
-- Próximo: enviar micro-PR draft para executar gates oficiais no GitHub. Nenhum merge, deploy ou publicação nesta rodada.
+- PR #759 aberta em draft na branch publicada. No HEAD documental `36fffc52434d4d3f33240bf75017352319810587`, CI, Quality CI, Security, Security recorrente, Lighthouse e SSR diário passaram. Reconfirmar no HEAD após este delta documental.
+- Auditoria ao vivo encontrou 11 PRs abertas e 8 issues abertas. Plano de prioridade, dependências e evidência externa em [PLANO-AUDITORIA-GITHUB-2026-12.md](PLANO-AUDITORIA-GITHUB-2026-12.md).
+- Próximo: revalidar o SHA atual do PR; se todos os gates mantiverem sucesso, integrar #759 e acompanhar o workflow da `main` e a confirmação do SHA servido. Merge não equivale a publicação.
