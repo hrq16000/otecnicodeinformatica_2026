@@ -7,11 +7,25 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Refrigerator, MessageCircle, CalendarCheck, CheckCircle, Wifi, Shield, ArrowRight } from "lucide-react";
-import { trackPageView, trackCTAClick } from "@/lib/analytics";
-import { WHATSAPP_NUMBER as WA_NUMBER } from "@/lib/siteConfig";
+import { trackPageView } from "@/lib/analytics";
+import { createPortalEntry, portalCta } from "@/components/commercial/portalEntryContext";
 
-const WHATSAPP = WA_NUMBER;
 const PATH = "/assistencia-eletrodomesticos-inteligentes-curitiba";
+const smartHomeEntry = (ctaLocation: string, intentLabel?: string) => createPortalEntry({
+  surface: "service",
+  route: PATH,
+  ctaLocation,
+  title: "Assistência para eletrodomésticos inteligentes em Curitiba",
+  intent: "triage",
+  serviceSlug: "eletrodomesticos-inteligentes",
+  intentLabel,
+  examples: ["Eletrodoméstico perdeu a conexão Wi-Fi", "Quero configurar um aparelho inteligente", "Preciso avaliar um defeito eletrônico"],
+});
+
+const HERO_ENTRY = smartHomeEntry("eletrodomesticos_inteligentes_hero");
+const HERO_SCHEDULE_ENTRY = smartHomeEntry("eletrodomesticos_inteligentes_hero_agendar", "consultar disponibilidade e avaliar o atendimento adequado para o aparelho");
+const FINAL_ENTRY = smartHomeEntry("eletrodomesticos_inteligentes_final");
+const FINAL_SCHEDULE_ENTRY = smartHomeEntry("eletrodomesticos_inteligentes_final_agendar", "consultar disponibilidade antes de combinar o atendimento");
 
 const TITLE = "Assistência Eletrodomésticos Inteligentes em Curitiba | Smart Home";
 const DESC =
@@ -31,17 +45,6 @@ const AssistenciaEletrodomesticosInteligentesCuritiba = () => {
     document.title = TITLE;
     trackPageView(PATH, "Eletrodomésticos Inteligentes Curitiba");
   }, []);
-
-  const waClick = () => {
-    trackCTAClick("whatsapp", "eletrodomesticos-inteligentes");
-    const msg = encodeURIComponent("Olá! Preciso de ajuda com meu eletrodoméstico inteligente em Curitiba.");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
-  };
-  const callClick = () => {
-    trackCTAClick("whatsapp", "eletrodomesticos-inteligentes-agendar");
-    const msg = encodeURIComponent("Olá! Quero agendar atendimento para eletrodoméstico inteligente em Curitiba.");
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, "_blank");
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -80,11 +83,15 @@ const AssistenciaEletrodomesticosInteligentesCuritiba = () => {
             Home e SmartThings, atendimento domiciliar conforme a disponibilidade da agenda.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={waClick} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <MessageCircle className="mr-2 w-5 h-5" /> WhatsApp agora
+            <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <a {...portalCta(HERO_ENTRY)} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 w-5 h-5" /> WhatsApp agora
+              </a>
             </Button>
-            <Button size="lg" variant="outline" onClick={callClick} className="bg-white text-primary hover:bg-white/90">
-              <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+            <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <a {...portalCta(HERO_SCHEDULE_ENTRY)} target="_blank" rel="noopener noreferrer">
+                <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+              </a>
             </Button>
           </div>
         </div>
@@ -190,11 +197,15 @@ const AssistenciaEletrodomesticosInteligentesCuritiba = () => {
             Atendemos conforme a disponibilidade da agenda em toda Curitiba e região. Diagnóstico real, conserto com garantia.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={waClick} className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-              <MessageCircle className="mr-2 w-5 h-5" /> Falar no WhatsApp
+            <Button asChild size="lg" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+              <a {...portalCta(FINAL_ENTRY)} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-2 w-5 h-5" /> Falar no WhatsApp
+              </a>
             </Button>
-            <Button size="lg" variant="outline" onClick={callClick} className="bg-white text-primary hover:bg-white/90">
-              <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+            <Button asChild size="lg" variant="outline" className="bg-white text-primary hover:bg-white/90">
+              <a {...portalCta(FINAL_SCHEDULE_ENTRY)} target="_blank" rel="noopener noreferrer">
+                <CalendarCheck className="mr-2 w-5 h-5" /> Agendar no WhatsApp
+              </a>
             </Button>
           </div>
         </div>
