@@ -67,5 +67,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lhci-servicos
+          retention-days: 2
           path: reports/lhci-servicos
           if-no-files-found: ignore

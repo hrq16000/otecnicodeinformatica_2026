@@ -100,7 +100,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-chromium-visual
           restore-keys: |
             playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
 
@@ -113,6 +113,7 @@ jobs:
         if: always()
         with:
           name: gates-locais-diarios
+          retention-days: 2
           path: |
             reports/
             public/gsc-local-status.json
