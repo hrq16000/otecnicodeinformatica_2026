@@ -41,3 +41,15 @@ Manter essas issues abertas enquanto faltar o pré-requisito. Não substituir ev
 - `npm run check:cta-funnel` e `git diff --check` passaram localmente.
 - O E2E não iniciou localmente porque o Chromium exigido pelo Playwright não está instalado. O CI do GitHub é a evidência de validação de navegador desta candidata.
 - Nenhum merge, deploy ou publicação é declarado neste documento; registrar os SHAs e resultados quando cada etapa for concluída.
+
+## Atualização — auditoria de indexação
+
+O gate de governança executado nesta rodada confirmou **170 slugs únicos
+aprovados e renderizáveis**, em paridade com a onda editorial e com o sitemap
+curado. O número antigo de 129 `noindex` pertence ao inventário amplo de
+rascunhos; não representa 129 páginas prontas para publicação.
+
+Duplicatas, conteúdos fora do foco e rascunhos permanecem bloqueados até
+receberem intenção única, fonte primária, imagem licenciada, interlinks e
+aprovação editorial. A próxima promoção deve ser feita por lote e validada
+pelos mesmos gates.
