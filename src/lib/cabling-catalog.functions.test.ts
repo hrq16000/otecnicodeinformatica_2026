@@ -22,8 +22,11 @@ describe("entrada operacional de cabeamento", () => {
     expect(read).not.toHaveBeenCalled();
   });
 
-  it("só devolve o título de cabeamento, sem versão nem valores de configuração", async () => {
+  it("usa a identidade server-side do portal e o bypass separado do núcleo", async () => {
     vi.stubEnv("OTI_SHARED_CABLING_ENABLED", "true");
+    vi.stubEnv("CORE_API_ORIGIN", "https://ecosistema-servicos-core.vercel.app");
+    vi.stubEnv("CORE_PORTAL_TOKEN", "a".repeat(48));
+    vi.stubEnv("CORE_API_BYPASS", "b".repeat(32));
     read.mockResolvedValue({
       status: "shared",
       services: [
@@ -33,7 +36,12 @@ describe("entrada operacional de cabeamento", () => {
     });
     expect(await getCablingCatalogEntry()).toEqual({ title: "Cabeamento" });
     expect(read).toHaveBeenCalledWith(
-      expect.objectContaining({ expectedMode: "catalog-live" }),
+      expect.objectContaining({
+        expectedMode: "catalog-live",
+        origin: "https://ecosistema-servicos-core.vercel.app",
+        credential: "a".repeat(48),
+        protectionBypass: "b".repeat(32),
+      }),
     );
   });
 
