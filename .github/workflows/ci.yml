@@ -65,6 +65,7 @@ jobs:
         with:
           name: test-inventory
           path: reports/test-inventory.json
+          retention-days: 7
           if-no-files-found: warn
 
   # Independente dos unitários para não cancelar a bateria SSR/E2E quando
@@ -142,6 +143,7 @@ jobs:
         with:
           name: trust-claims-inventory
           path: src/data/trustClaimsAudit.json
+          retention-days: 7
           if-no-files-found: error
       # Gates de SEO com resumo anexado ao build (bloqueantes).
       - name: Gates de SEO (auditoria, descoberta, sitemap, robots)
@@ -180,6 +182,7 @@ jobs:
         with:
           name: pipeline-reports
           path: reports/pipeline-*.json
+          retention-days: 7
           if-no-files-found: warn
 
 
@@ -278,6 +281,7 @@ jobs:
           path: |
             playwright-report/*-r15-home/results.json
             test-results/*-r15-home/
+          retention-days: 7
           if-no-files-found: error
       - name: Run targeted E2E (whatsapp + termos + sitemap + como-funciona + PROJECTT)
         run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts e2e/catalogo-cabeamento.spec.ts e2e/projectt-campaign.spec.ts e2e/projectt-discovery.spec.ts e2e/impressora-cold-ssr-r11.spec.ts
@@ -369,6 +373,7 @@ jobs:
         with:
           name: visual-reduced-motion
           path: test-results
+          retention-days: 7
           if-no-files-found: ignore
 
 
@@ -487,6 +492,8 @@ jobs:
     timeout-minutes: 15
     needs: e2e-full-matrix
     if: always() && github.event_name == 'schedule'
+    outputs:
+      consolidated_id: ${{ steps.upload_consolidated.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -533,6 +540,7 @@ jobs:
         if: always() && hashFiles('merged-report/inventario-falhas.md') != ''
         run: cat merged-report/inventario-falhas.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload relatório consolidado
+        id: upload_consolidated
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -540,6 +548,47 @@ jobs:
           path: merged-report/
           retention-days: 2
 
+
+  e2e-matrix-prune:
+    # Somente execução agendada na main, após consolidação completa.
+    # Token de escrita isolado neste job, sem checkout nem execução de código do PR.
+    name: e2e matriz — limpeza de blobs consolidados (observacional)
+    needs: e2e-matrix-report
+    if: >-
+      !cancelled() && github.event_name == 'schedule' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      needs.e2e-matrix-report.result == 'success' &&
+      needs.e2e-matrix-report.outputs.consolidated_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      actions: write
+    steps:
+      - name: Excluir somente os 12 blobs já consolidados desta execução
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONSOLIDATED_ID: ${{ needs.e2e-matrix-report.outputs.consolidated_id }}
+        run: |
+          set -euo pipefail
+          [[ "$CONSOLIDATED_ID" =~ ^[0-9]+$ ]] || exit 0
+          inventory="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | {id,name,expired,size_in_bytes}')"
+          # Sem prova do upload consolidado ou com matriz incompleta, preservar todos os blobs.
+          if ! jq -es --arg id "$CONSOLIDATED_ID" 'any(.[]; (.id | tostring) == $id and .name == "playwright-report-consolidado" and .expired == false and .size_in_bytes > 0)' <<< "$inventory" >/dev/null; then
+            echo '::notice::Relatório consolidado indisponível; nenhum blob removido.'
+            exit 0
+          fi
+          blobs="$(jq -cs '[.[] | select(.expired == false and .size_in_bytes > 0 and (.name | test("^playwright-blob-(chromium|firefox|webkit)-[1-4]$")))]' <<< "$inventory")"
+          if ! jq -e 'length == 12 and ([.[].name] | unique | length == 12) and ([.[].id] | unique | length == 12)' <<< "$blobs" >/dev/null; then
+            echo '::notice::Matriz incompleta ou inconsistente; nenhum blob removido.'
+            exit 0
+          fi
+          jq -r '.[].id' <<< "$blobs" | while IFS= read -r id; do
+            [[ "$id" =~ ^[0-9]+$ ]] || exit 1
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+            echo "Blob intermediário removido: $id"
+          done
 
   indexnow:
     runs-on: ubuntu-latest
