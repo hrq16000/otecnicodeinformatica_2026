@@ -16,19 +16,41 @@ test("gera fingerprint estável quando o builder não fornece Git", async () => 
     await mkdir(join(cwd, "scripts"), { recursive: true });
     await mkdir(join(cwd, "src"), { recursive: true });
     await mkdir(join(cwd, "config"), { recursive: true });
-    await cp(join(root, "scripts/generate-build-version.mjs"), join(cwd, "scripts/generate-build-version.mjs"));
+    await cp(
+      join(root, "scripts/generate-build-version.mjs"),
+      join(cwd, "scripts/generate-build-version.mjs"),
+    );
     await writeFile(join(cwd, "src/index.ts"), "export const value = 1;\n");
     await writeFile(join(cwd, "config/example.json"), "{}\n");
     await writeFile(join(cwd, "package.json"), "{}\n");
     await writeFile(join(cwd, "package-lock.json"), "{}\n");
     await writeFile(join(cwd, "vite.config.ts"), "export default {};\n");
     const env = { ...process.env, PATH: "" };
-    for (const key of ["VITE_APP_VERSION", "CF_PAGES_COMMIT_SHA", "GITHUB_SHA", "LOVABLE_GIT_COMMIT_SHA", "VERCEL_GIT_COMMIT_SHA", "RENDER_GIT_COMMIT", "SOURCE_VERSION"]) delete env[key];
+    for (const key of [
+      "VITE_APP_VERSION",
+      "CF_PAGES_COMMIT_SHA",
+      "GITHUB_SHA",
+      "LOVABLE_GIT_COMMIT_SHA",
+      "VERCEL_GIT_COMMIT_SHA",
+      "RENDER_GIT_COMMIT",
+      "SOURCE_VERSION",
+    ])
+      delete env[key];
 
-    await run(process.execPath, ["scripts/generate-build-version.mjs"], { cwd, env });
-    const first = JSON.parse(await readFile(join(cwd, "public/build-version.json"), "utf8")).version;
-    await run(process.execPath, ["scripts/generate-build-version.mjs"], { cwd, env });
-    const second = JSON.parse(await readFile(join(cwd, "public/build-version.json"), "utf8")).version;
+    await run(process.execPath, ["scripts/generate-build-version.mjs"], {
+      cwd,
+      env,
+    });
+    const first = JSON.parse(
+      await readFile(join(cwd, "public/build-version.json"), "utf8"),
+    ).version;
+    await run(process.execPath, ["scripts/generate-build-version.mjs"], {
+      cwd,
+      env,
+    });
+    const second = JSON.parse(
+      await readFile(join(cwd, "public/build-version.json"), "utf8"),
+    ).version;
 
     assert.match(first, /^[0-9a-f]{7}$/);
     assert.notEqual(first, "dev");

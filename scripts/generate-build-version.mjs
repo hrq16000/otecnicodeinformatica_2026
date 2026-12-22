@@ -8,19 +8,33 @@
  */
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 
 const out = resolve(process.cwd(), "public/build-version.json");
 
 function sourceFingerprint() {
   const hash = createHash("sha256");
-  const roots = ["src", "scripts", "config", "package.json", "package-lock.json", "vite.config.ts"];
+  const roots = [
+    "src",
+    "scripts",
+    "config",
+    "package.json",
+    "package-lock.json",
+    "vite.config.ts",
+  ];
   const visit = (entry) => {
     const absolute = resolve(process.cwd(), entry);
     const stat = statSync(absolute);
     if (stat.isDirectory()) {
-      for (const child of readdirSync(absolute).sort()) visit(resolve(absolute, child));
+      for (const child of readdirSync(absolute).sort())
+        visit(resolve(absolute, child));
       return;
     }
     hash.update(relative(process.cwd(), absolute).replaceAll("\\", "/"));
