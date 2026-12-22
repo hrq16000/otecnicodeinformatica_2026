@@ -111,7 +111,7 @@ test("gate aceita 301/308 próprios e salto único", async () => {
   assert.ok(report.checks > 0);
 });
 
-test("gate rejeita redirects inválidos, soft-404 e 403", async () => {
+test("gate rejeita redirects inválidos e soft-404, mas aceita bloqueio 403 de sondagem", async () => {
   const { code, report, redirects, chain } = await exercise(true);
   assert.equal(code, 1);
   assert.equal(report.status, "failed");
@@ -121,7 +121,6 @@ test("gate rejeita redirects inválidos, soft-404 e 403", async () => {
     `[alias] ${redirects[3].from} → 302`,
     `[alias] destino ${chain.to} → 301`,
     "[404] /rota-inexistente-001 → 200",
-    "[404] /wp-admin → 403",
   ];
   for (const finding of expected) {
     assert.ok(
@@ -129,4 +128,8 @@ test("gate rejeita redirects inválidos, soft-404 e 403", async () => {
       finding,
     );
   }
+  assert.ok(
+    !report.failures.some((line) => line.includes("[404] /wp-admin → 403")),
+    "403 do WAF para /wp-admin deve ser aceito como bloqueio seguro",
+  );
 });

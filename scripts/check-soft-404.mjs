@@ -61,6 +61,11 @@ const INVALID_URLS = [
   "/blog/2026/01/post",
 ];
 
+// A borda pode bloquear sondagens conhecidas antes que a aplicação responda.
+// Para estes caminhos sensíveis, 403 é tão correto quanto 404: em ambos os
+// casos o recurso não existe publicamente e nenhum conteúdo é exposto.
+const SECURITY_PROBE_URLS = new Set(["/wp-admin", "/wp-login.php", "/.env"]);
+
 /** Combinações de query string aplicadas às checagens 200/404. */
 const QUERY_COMBOS = [
   "?utm_source=google&utm_medium=cpc&utm_campaign=curitiba",
@@ -197,7 +202,13 @@ async function main() {
   // Teste 3 — URLs inexistentes.
   for (const p of INVALID_URLS) {
     const r = await get(base, p);
-    assert(r.status === 404, `[404] ${p} → ${r.status} (esperado 404)`);
+    const accepted = SECURITY_PROBE_URLS.has(p)
+      ? r.status === 403 || r.status === 404
+      : r.status === 404;
+    assert(
+      accepted,
+      `[404] ${p} → ${r.status} (esperado ${SECURITY_PROBE_URLS.has(p) ? "403/404" : "404"})`,
+    );
   }
 
   // Teste 4 — Conteúdo da resposta 404.
