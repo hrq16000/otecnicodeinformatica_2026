@@ -41,7 +41,7 @@ const TECHNICAL_ALIASES: Readonly<Record<string, string>> = {
 export function technicalPrompt(value: unknown): string {
   const normalized = normalizeEntryText(sanitizeChatTranscript(value, 7200));
   return (normalized.match(/[a-z]+/g) ?? [])
-    .map((word) => Object.hasOwn(TECHNICAL_ALIASES, word) ? TECHNICAL_ALIASES[word] : word)
+    .map((word) => Object.prototype.hasOwnProperty.call(TECHNICAL_ALIASES, word) ? TECHNICAL_ALIASES[word] : word)
     .filter((word) => TECHNICAL_WORDS.has(word))
     .join(" ").slice(0, 7200);
 }
