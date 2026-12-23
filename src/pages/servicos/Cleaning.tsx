@@ -7,7 +7,7 @@ import config from "@/lib/config/commercial";
 import { SITE_BASE_URL, whatsappLink } from "@/lib/siteConfig";
 import "./cleaning.css";
 
-export default function Cleaning({device}:{device:"notebook"|"computador"}) {
+export default function Cleaning({device,hero}:{device:"notebook"|"computador";hero:(action:(id:string,label:string,isGamer?:boolean)=>React.ReactNode)=>React.ReactNode}) {
   const note = device === "notebook";
   const path = "/servicos/limpeza-interna-" + device;
   const name = note ? "notebook" : "PC convencional";
@@ -54,19 +54,7 @@ export default function Cleaning({device}:{device:"notebook"|"computador"}) {
       breadcrumbs={[{name:"Início",path:"/"},{name:"Serviços",path:"/servicos"},{name:title,path}]}/>
     <Header />
     <main className={"cl-page "+(note?"cl-note":"cl-pc")}>
-      <section className="cl-hero">
-        {note && <img className="cl-photo" src={photos.hero.src} srcSet={photos.hero.mobile+" 640w, "+photos.hero.src+" 1280w"} sizes="100vw" alt={photos.hero.alt} fetchPriority="high"/>}
-        <div className="cl-copy">
-          <nav><a href="/">Início</a> / <a href="/servicos">Serviços</a> / Limpeza interna</nav>
-          <p className="cl-label">Curitiba e região · No seu endereço</p>
-          <h1>Limpeza interna de <em>{note?"notebook":"computador"}</em></h1>
-          <p className="cl-price">{price} <small>{note?"Notebook":"PC convencional"}</small></p>
-          <p>{config.cleaning.terms}</p>
-          {action("inicio",note?"Agendar limpeza":"Agendar para PC convencional")}
-          {!note && <a className="cl-alt" href="#gamer">PC Gamer a partir de {gamer} ↓</a>}
-        </div>
-        {!note && <div className="cl-tower" aria-hidden="true"><i/><i/><i/></div>}
-      </section>
+      {hero(action)}
       <section ref={scene} className="cl-scene">
         <div className="cl-mechanism" aria-hidden="true"><div className="cl-stack">
           <div className="cl-metal"/><div className="cl-frame"/>
