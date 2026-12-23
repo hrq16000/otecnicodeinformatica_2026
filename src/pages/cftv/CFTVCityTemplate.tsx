@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { kit4, cftvMeta, cftvServiceSchema, cftvTerms } from "../../../config/cftv-catalog.mjs";
+import { CftvCatalog } from "@/components/CftvCatalog";
 import { SafeJsonLd } from "@/components/SafeJsonLd";
 import { PageSEO } from "@/components/PageSEO";
 import { Link } from "@/lib/router-compat";
@@ -21,15 +23,14 @@ const WHATSAPP_NUMBER = WA_NUMBER;
 interface CFTVCityPageProps {
   city: string;
   slug: string;
-  metaTitle: string;
-  metaDescription: string;
   neighborhoods: string[];
   cityDescription: string;
   localStats: string;
 }
 
-const CFTVCityTemplate = ({ city, slug, metaTitle, metaDescription, neighborhoods, cityDescription, localStats }: CFTVCityPageProps) => {
-  const whatsappMessage = `Olá! Tenho interesse no Kit 4 Câmeras Intelbras com instalação em ${city}. Gostaria de mais informações.`;
+const CFTVCityTemplate = ({ city, slug, neighborhoods, cityDescription, localStats }: CFTVCityPageProps) => {
+  const { title: metaTitle, description: metaDescription } = cftvMeta(city);
+  const whatsappMessage = `Olá! Gostaria de um orçamento para o kit 4 câmeras Full HD em ${city}. Equipamentos e instalação a confirmar.`;
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
   useEffect(() => {
@@ -42,14 +43,7 @@ const CFTVCityTemplate = ({ city, slug, metaTitle, metaDescription, neighborhood
   return (
     <div className="min-h-screen bg-background">
       <PageSEO title={metaTitle} description={metaDescription} path={`/cftv/${slug}`} noindex breadcrumbs={[{ name: "Início", path: "/" }, { name: "CFTV", path: "/cftv" }, { name: city, path: `/cftv/${slug}` }]} />
-      <SafeJsonLd schema={{
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "name": `Instalação de Câmeras de Segurança em ${city}`,
-        "provider": { "@type": "Organization", "name": "O Técnico de Informática" },
-        "areaServed": { "@type": "City", "name": city },
-        "offers": { "@type": "Offer", "price": "1350.00", "priceCurrency": "BRL" }
-      }} />
+      <SafeJsonLd schema={cftvServiceSchema(city)} />
 
       <Header />
       <main>
@@ -69,12 +63,16 @@ const CFTVCityTemplate = ({ city, slug, metaTitle, metaDescription, neighborhood
                 Câmeras de Segurança em <span className="text-accent">{city}</span>
               </h1>
               <p className="text-lg md:text-xl text-white/90 mb-4 max-w-2xl">
-                Kit 4 Câmeras Intelbras com instalação profissional inclusa. Proteja seu imóvel em {city} por um investimento único.
+                Kit 4 câmeras Full HD em {city}. Equipamentos e instalação sujeitos a avaliação.
               </p>
-              <div className="flex items-baseline gap-3 mb-8">
-                <span className="text-4xl md:text-5xl font-bold text-accent">R$ 1.350</span>
-                <span className="text-white/70 text-lg">pacote completo</span>
+              <div className="flex flex-wrap items-baseline gap-3 mb-8">
+                <span className="text-white/70 text-lg">a partir de</span>
+                <span className="text-4xl md:text-5xl font-bold text-accent">{kit4.priceLabel}</span>
               </div>
+              <p className="text-white/90 text-sm mb-4">{cftvTerms}</p>
+              <Button variant="heroCta" size="xl" asChild>
+                <a href="#catalogo-cftv">Ver kits e serviços</a>
+              </Button>
               <Button variant="heroWhatsapp" size="xl" asChild>
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-6 w-6" />
@@ -84,6 +82,8 @@ const CFTVCityTemplate = ({ city, slug, metaTitle, metaDescription, neighborhood
             </div>
           </div>
         </section>
+
+        <CftvCatalog />
 
         {/* Local Info */}
         <section className="py-8 md:py-10 bg-muted/50">
@@ -96,12 +96,12 @@ const CFTVCityTemplate = ({ city, slug, metaTitle, metaDescription, neighborhood
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
-                { icon: Camera, title: "4 Câmeras HD Intelbras", desc: "Imagem nítida dia e noite" },
-                { icon: Moon, title: "Visão Noturna IR", desc: "Até 30m no escuro total" },
-                { icon: HardDrive, title: "DVR + HD Gravação", desc: "Armazena dias de gravação" },
+                { icon: Camera, title: "4 câmeras Full HD", desc: "Imagem nítida dia e noite" },
+                { icon: Moon, title: "Visão Noturna IR", desc: "Alcance conforme modelo" },
+                { icon: HardDrive, title: "DVR + HD Gravação", desc: "Retenção conforme equipamento" },
                 { icon: Smartphone, title: "Acesso pelo Celular", desc: "Monitore de qualquer lugar" },
-                { icon: Shield, title: "Garantia 1 Ano", desc: "Equipamento e mão de obra" },
-                { icon: CheckCircle2, title: "Sem Mensalidade", desc: "Pague uma vez, use sempre" },
+                { icon: Shield, title: "Garantia conforme orçamento", desc: "Equipamento e mão de obra" },
+                { icon: CheckCircle2, title: "Sem Mensalidade", desc: "Condições e serviços informados no orçamento" },
               ].map((item, i) => (
                 <div key={i} className="bg-background rounded-xl p-5 border border-primary/5">
                   <item.icon className="h-6 w-6 text-accent mb-3" />
@@ -180,12 +180,12 @@ const CFTVCityTemplate = ({ city, slug, metaTitle, metaDescription, neighborhood
               Proteja Seu Imóvel em {city} Hoje
             </h2>
             <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
-              Kit 4 Câmeras Intelbras com instalação profissional por <strong className="text-accent">R$ 1.350</strong>
+              Kit 4 câmeras Full HD a partir de <strong className="text-accent">{kit4.priceLabel}</strong>
             </p>
             <Button variant="heroWhatsapp" size="xl" className="" asChild>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-6 w-6" />
-                Garantir Instalação em {city}
+                Solicitar orçamento em {city}
               </a>
             </Button>
           </div>

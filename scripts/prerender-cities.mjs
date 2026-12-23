@@ -5,6 +5,7 @@
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { cftvMeta, cftvServiceSchema } from "../config/cftv-catalog.mjs";
 import { CURATED_ROUTES } from "./curated-routes-meta.mjs";
 import { blocos4q } from "./lib/blocos-4q.mjs";
 import { staticBodyFor, jsonLdScriptsFor } from "./curated-static-body.mjs";
@@ -120,45 +121,29 @@ export { CATEGORIES, LOCAIS };
 export const CFTV_ROUTES = [
   {
     path: "/cftv", city: "Curitiba e Região", hub: true,
-    title: "Kit 4 Câmeras de Segurança Intelbras | Instalação Profissional em Curitiba e Região | R$ 1.350",
-    description: "Kit 4 Câmeras Intelbras com instalação profissional inclusa e acesso remoto pelo celular. R$ 1.350 completo. Atendemos Curitiba, São José dos Pinhais, Itapoá e Guaratuba. Desde 1998. WhatsApp.",
   },
   {
     path: "/cftv/curitiba", city: "Curitiba",
-    title: "Câmeras de Segurança em Curitiba | Kit 4 Câmeras Intelbras R$ 1.350 | Instalação Profissional",
-    description: "Instalação de câmeras de segurança Intelbras em Curitiba. Kit 4 câmeras com DVR, HD e acesso remoto por R$ 1.350. Desde 1998. WhatsApp.",
   },
   {
     path: "/cftv/sao-jose-dos-pinhais", city: "São José dos Pinhais",
-    title: "Câmeras de Segurança em São José dos Pinhais | Kit Intelbras R$ 1.350 | Instalação Inclusa",
-    description: "Kit 4 câmeras Intelbras com instalação profissional em São José dos Pinhais. Acesso remoto pelo celular. R$ 1.350 completo. Desde 1998. WhatsApp.",
   },
   {
     path: "/cftv/litoral", city: "Litoral do Paraná",
-    title: "Câmeras de Segurança no Litoral do PR | Itapoá e Guaratuba | Kit Intelbras R$ 1.350",
-    description: "Instalação de câmeras de segurança no Litoral do Paraná: Itapoá, Guaratuba e região. Kit 4 câmeras Intelbras com acesso remoto. R$ 1.350. WhatsApp.",
   },
   {
     path: "/cftv/guaratuba", city: "Guaratuba",
-    title: "Câmeras de Segurança em Guaratuba | Kit 4 Câmeras Intelbras R$ 1.350 | Instalação Profissional",
-    description: "Kit 4 câmeras Intelbras com instalação em Guaratuba. Monitore sua casa de praia pelo celular de qualquer lugar. R$ 1.350 completo. WhatsApp.",
   },
   {
     path: "/cftv/araucaria", city: "Araucária",
-    title: "Câmeras de Segurança em Araucária | Kit Intelbras R$ 1.350 | Instalação Inclusa",
-    description: "Kit 4 câmeras Intelbras com instalação profissional em Araucária. Acesso remoto pelo celular. R$ 1.350 completo. Desde 1998. WhatsApp.",
   },
   {
     path: "/cftv/campo-largo", city: "Campo Largo",
-    title: "Câmeras de Segurança em Campo Largo | Kit Intelbras R$ 1.350 | Instalação Inclusa",
-    description: "Kit 4 câmeras Intelbras com instalação profissional em Campo Largo. Acesso remoto pelo celular. R$ 1.350 completo. Desde 1998. WhatsApp.",
   },
   {
     path: "/cftv/pinhais", city: "Pinhais",
-    title: "Câmeras de Segurança em Pinhais | Kit Intelbras R$ 1.350 | Instalação Inclusa",
-    description: "Kit 4 câmeras Intelbras com instalação profissional em Pinhais. Acesso remoto pelo celular. R$ 1.350 completo. Desde 1998. WhatsApp.",
   },
-];
+].map((route) => ({ ...route, ...cftvMeta(route.city) }));
 
 
 
@@ -816,20 +801,7 @@ export async function prerenderCities(distDir) {
   // self-referente com noindex,follow. Fora de todos os sitemaps.
   for (const r of CFTV_ROUTES) {
     const url = `${SITE}${r.path}`;
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      name: `Instalação de Câmeras de Segurança em ${r.city}`,
-      serviceType: "Instalação de CFTV e câmeras de segurança",
-      provider: { "@type": "Organization", name: "O Técnico de Informática" },
-      areaServed: r.hub
-        ? { "@type": "AdministrativeArea", name: "Curitiba e Região Metropolitana" }
-        : { "@type": "City", name: r.city },
-      // Sem Offer: página legada (noindex) sem preço visível — ver gate
-      // scripts/check-jsonld-content-parity.mjs.
-      description: r.description,
-      url,
-    };
+    const jsonLd = { ...cftvServiceSchema(r.city, r.hub), url };
     const html = injectMeta(baseHtml, {
       path: r.path, url, title: r.title, description: r.description,
       ogImage: DEFAULT_OG, jsonLd, robots: ROBOTS_NOINDEX,
