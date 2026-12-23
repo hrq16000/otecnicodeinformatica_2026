@@ -6,16 +6,16 @@ import { commercialConfig } from "@/lib/config/commercial";
 import { SITE_BASE_URL } from "@/lib/siteConfig";
 import { SERVICOS_CORE } from "@/lib/servicosCore";
 import { SERVICOS_LOCAL } from "@/lib/servicosLocal";
-import { IMAGES } from "@/lib/images";
-import { creditFor } from "@/lib/imageCredits";
 import ServicoCore from "./ServicoCore";
 import "./gamer-experience.css";
 
 const path = "/servicos/pc-gamer";
 const title = "PC Gamer: montagem, diagnóstico, manutenção e upgrade em Curitiba";
 const price = commercialConfig.assembly.gamer.priceLabel;
-const heroPhoto = IMAGES.desktopMontado;
-const heroCredit = creditFor(heroPhoto);
+const heroPhoto = "/fotos/cinematic-gamer/hero.webp";
+const heroMobile = "/fotos/cinematic-gamer/hero-mobile.webp";
+const heroSource = "https://commons.wikimedia.org/wiki/File:Gaming_pc.jpg";
+const heroLicense = "https://creativecommons.org/publicdomain/zero/1.0/";
 
 const tracks = [
   { id: "montagem", name: "Montagem", title: "Monte para o jogo que você quer jogar", description: "Orçamento por componente e finalidade: resolução, jogos, streaming ou criação. Conferimos plataforma, compatibilidade, potência da fonte, espaço do gabinete e refrigeração antes de fechar a configuração.", action: "Planejar montagem gamer" },
@@ -59,9 +59,9 @@ function GamerHero({entry, onCta}: {entry: PortalEntryContext; onCta: () => void
       </div>
       <a className="gmx-action" {...portalCta(entry)} onClick={onCta}>Iniciar atendimento gamer <span aria-hidden="true">↗</span></a>
       <figure className="gmx-panorama">
-        <img src={heroPhoto} alt="Fotografia editorial de computador desktop montado" width={600} height={400} loading="eager" decoding="async" fetchPriority="high"/>
+        <picture><source media="(max-width: 600px)" srcSet={heroMobile}/><img src={heroPhoto} alt="Gabinete gamer com lateral transparente iluminada, em exposição de terceiro" width={1280} height={720} loading="eager" decoding="async" fetchPriority="high"/></picture>
         <span className="gmx-frame-label" aria-hidden="true">HARDWARE / INSPEÇÃO / PROJETO</span>
-        <figcaption>{heroCredit.creditText} · <a href={heroCredit.licenseUrl} rel="nofollow noopener noreferrer">Licença</a> · fotografia editorial, não registro de atendimento.</figcaption>
+        <figcaption>Foto: <a href={heroSource} rel="nofollow noopener noreferrer">Prolete / Wikimedia Commons</a> · <a href={heroLicense} rel="nofollow noopener noreferrer">CC0 1.0</a> · gabinete em exposição de terceiro (2018); fotografia editorial, não registro de atendimento OTI.</figcaption>
       </figure>
       <nav className="gmx-toc" aria-label="Trilhas para PC Gamer">
         {tracks.map(t=><a href={"#gmx-"+t.id} key={t.id}>{t.name}</a>)}
