@@ -4,3 +4,24 @@
 @media(max-width:900px){.nc-hero{min-height:auto;padding-top:1.5rem;gap:1.5rem}.nc-hero h1{font-size:clamp(2.7rem,6vw,4.8rem)}.nc-reveal{grid-template-columns:1fr 1fr;gap:1.5rem}.nc-dust{grid-column:1;grid-row:1}.nc-overlap{grid-column:2;grid-row:1;padding:1.5rem}.nc-sink{grid-column:2;grid-row:2}.nc-thermal{grid-column:1;grid-row:2}.nc-diagnosis,.nc-process{gap:1.5rem}}
 @media(max-width:640px){.nc-page{overflow:clip}.nc-hero{display:flex;flex-direction:column;align-items:stretch;padding:1.25rem 1.2rem 1rem}.nc-crumb{margin-bottom:1rem}.nc-hero h1{font-size:clamp(2.8rem,12vw,4.2rem)}.nc-hero-picture{order:0}.nc-hero-picture img{max-height:340px;height:auto;aspect-ratio:640/580;object-fit:cover}.nc-hero-copy .nc-action,.nc-diagnosis .nc-action,.nc-process .nc-action,.nc-close .nc-action{width:100%}.nc-index{justify-content:flex-start;gap:0 1.15rem;padding:.6rem 1.2rem}.nc-reveal,.nc-diagnosis,.nc-process{display:flex;flex-direction:column;align-items:stretch}.nc-overlap{margin-top:-1.5rem;box-shadow:none}.nc-dust img{max-height:460px}.nc-thermal{order:4}.nc-visit,.nc-faq,.nc-close{padding-inline:1.25rem}.nc-close{padding-bottom:7rem}.nc-visit ol{padding-left:1.4rem}}
 @media(prefers-reduced-motion:reduce){.nc-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Mobile editorial: the component is visible before the commercial detail. */
+@media(max-width:640px){
+  .nc-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;padding-top:1rem}
+  .nc-hero-copy{display:contents}
+  .nc-crumb{grid-row:1;margin-bottom:.25rem}
+  .nc-hero .nc-eyebrow{grid-row:2;margin-bottom:0!important}
+  .nc-hero h1{grid-row:3;font-size:clamp(2.35rem,10vw,3.5rem);margin:0}
+  .nc-hero-picture{grid-row:4;width:100%}
+  .nc-hero-picture img{height:clamp(150px,45vw,260px);object-position:50% 48%}
+  .nc-hero-picture figcaption{padding:.4rem 0}
+  .nc-hero .nc-offer{grid-row:5;margin:0}
+  .nc-hero-copy>p:not(.nc-eyebrow):not(.nc-lead):not(.nc-offer){grid-row:6;margin:0}
+  .nc-hero-copy>.nc-action{grid-row:7}
+  .nc-hero .nc-lead{grid-row:8;font-size:1rem;margin:0}
+}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference) and (max-width:899px){
+  .nc-motion{animation:nc-mobile-depth linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  @keyframes nc-mobile-depth{from{transform:translateY(10px) scale(.985)}to{transform:translateY(0) scale(1)}}
+ }
+}
