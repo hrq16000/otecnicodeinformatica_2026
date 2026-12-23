@@ -109,6 +109,7 @@ test.describe("OTI Gamer R6 — homologação focal visual e funcional", () => {
       await expect(page.locator(hero + " h1")).toBeInViewport();
       const heroAction = page.locator(hero + ' a[data-wa-funnel="required"]');
       await expect(heroAction).toBeInViewport({ ratio: 0.5 });
+      await expect(heroImage).toBeInViewport({ ratio: 0.25 });
       await capture("01-hero");
 
       const labHeading = page.locator("#gmx-lab-title");
@@ -117,6 +118,9 @@ test.describe("OTI Gamer R6 — homologação focal visual e funcional", () => {
       await expect(labHeading).toBeInViewport();
       await noOverflow(page);
       await capture("02-laboratorio");
+      const socketMacro = page.locator('.gmx-detail-photo img[src$="socket-macro.webp"]');
+      await socketMacro.scrollIntoViewIfNeeded();
+      await socketMacro.evaluate((img: HTMLImageElement) => img.decode());
 
       const thermalHeading = page.locator("#gmx-thermal-title");
       await thermalHeading.scrollIntoViewIfNeeded();
@@ -124,6 +128,9 @@ test.describe("OTI Gamer R6 — homologação focal visual e funcional", () => {
       await expect(thermalHeading).toBeInViewport();
       await noOverflow(page);
       await capture("03-termica");
+      const thermalPhoto = page.locator('.gmx-detail-photo img[src$="thermal-interface.webp"]');
+      await thermalPhoto.scrollIntoViewIfNeeded();
+      await thermalPhoto.evaluate((img: HTMLImageElement) => img.decode());
 
       await page.emulateMedia({ reducedMotion: "reduce" });
       await labHeading.scrollIntoViewIfNeeded();

@@ -454,22 +454,6 @@
     }
   }
 }
-/* On desktop, the headline uses the editorial panorama's full measure.
-   Keep the offer and its primary action in the first scene, without
-   compressing the tablet/mobile composition or hiding any copy. */
-@media (min-width: 781px) {
-  .gmx-hero-inner {
-    padding-top: clamp(30px, 3.2vw, 46px);
-  }
-  .gmx-hero h1 {
-    max-width: 100%;
-    font-size: clamp(3.3rem, 6.2vw, 5.875rem);
-    line-height: 1;
-  }
-  .gmx-hero-strip {
-    margin: 1.25rem 0;
-  }
-}
 @media (max-width: 780px) {
   .gmx-hero-strip,
   .gmx-lab-grid,
@@ -552,6 +536,148 @@
   }
   .gmx-commercial {
     padding: 16px;
+  }
+}
+/* R6.2 — editorial product portrait. The actual hardware leads the opening,
+   with price/action in the first scene; longer explanation follows on mobile. */
+.gmx-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  grid-template-areas:
+    "title photo"
+    "description photo"
+    "price photo"
+    "action photo";
+  column-gap: clamp(22px, 4vw, 66px);
+  align-items: start;
+}
+.gmx-hero-main h1 {
+  grid-area: title;
+  font-size: clamp(2.6rem, 4.35vw, 5rem);
+  max-width: 13ch;
+  margin: 0.45em 0 0.2em;
+}
+.gmx-hero-main .gmx-hero-strip {
+  display: contents;
+}
+.gmx-hero-main .tldr {
+  grid-area: description;
+  margin: 0;
+  padding: 0 0 1.1rem;
+}
+.gmx-hero-main .gmx-price {
+  grid-area: price;
+  margin: 0 0 1.1rem;
+}
+.gmx-hero-main > .gmx-action {
+  grid-area: action;
+  justify-self: start;
+}
+.gmx-hero-main .gmx-panorama {
+  grid-area: photo;
+  min-width: 0;
+  margin: 1.65rem 0 1rem;
+  align-self: stretch;
+}
+.gmx-hero-main .gmx-panorama img {
+  height: clamp(340px, 39vw, 545px);
+  object-position: 57% 50%;
+}
+.gmx-detail-photo {
+  margin: 0;
+  background: #101418;
+  border: 1px solid #5c6e76;
+}
+.gmx-detail-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.gmx-detail-photo figcaption {
+  padding: 12px;
+  color: var(--gmx-dim);
+  font-size: 0.78rem;
+  line-height: 1.48;
+}
+.gmx-detail-photo figcaption a {
+  color: var(--gmx-signal);
+  text-decoration: underline;
+}
+.gmx-cooler-photo {
+  background: #202b31;
+}
+.gmx-cooler-photo img {
+  object-fit: contain;
+  aspect-ratio: 779 / 720;
+  max-height: 340px;
+  background: #fff;
+}
+.gmx-cooler-photo figcaption {
+  background: #101418;
+}
+.gmx-thermal-media {
+  display: grid;
+  gap: 14px;
+}
+.gmx-thermal-media .gmx-thermal-graphic {
+  min-height: 220px;
+}
+@media (min-width: 781px) {
+  .gmx-hero-inner {
+    padding-top: clamp(30px, 3.2vw, 46px);
+  }
+}
+@media (max-width: 780px) {
+  .gmx-hero-main {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      "title photo"
+      "price price"
+      "action action"
+      "description description";
+    column-gap: 13px;
+  }
+  .gmx-hero-main h1 {
+    align-self: center;
+    font-size: clamp(1.85rem, 5vw, 3.45rem);
+    letter-spacing: -0.042em;
+    margin: 0.5em 0;
+    max-width: 100%;
+  }
+  .gmx-hero-main .gmx-panorama {
+    margin: 0.8rem 0;
+  }
+  .gmx-hero-main .gmx-panorama img {
+    height: clamp(152px, 35vw, 248px);
+    object-position: 60% center;
+  }
+  .gmx-hero-main .gmx-panorama figcaption {
+    font-size: 0.65rem;
+    padding: 6px 0 0;
+    line-height: 1.32;
+  }
+  .gmx-hero-main .gmx-frame-label {
+    right: 5px;
+    top: 5px;
+    padding: 5px;
+    font-size: 0.56rem;
+  }
+  .gmx-hero-main .gmx-price {
+    margin: 0.3rem 0 0.75rem;
+  }
+  .gmx-hero-main .gmx-action {
+    justify-self: stretch;
+    text-align: center;
+  }
+  .gmx-hero-main .tldr {
+    margin: 0.9rem 0 0.2rem;
+    font-size: 0.97rem;
+    line-height: 1.55;
+  }
+  .gmx-cooler-photo img {
+    max-height: 275px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
