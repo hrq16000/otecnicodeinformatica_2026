@@ -42,7 +42,7 @@ export function CleaningGuide({note}:{note:boolean}) {
     ["Posso agendar vários computadores da empresa?", "Informe quantas estações existem, quais podem parar e os horários de menor movimento. A equipe confirma o escopo e as condições para o conjunto antes de agendar."],
   ];
   useJsonLdSlot(SCHEMA_SLOTS.faq, {"@context":"https://schema.org","@type":"FAQPage","@id":url+"#duvidas",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))});
-  useJsonLdSlot(SCHEMA_SLOTS.service, {"@context":"https://schema.org","@type":"Service","@id":url+"#servico",url,name:"Limpeza interna de "+device+" em domicílio",areaServed:["Curitiba","São José dos Pinhais"],provider:{"@type":"Organization",name:"O Técnico de Informática",url:SITE_BASE_URL},image:SITE_BASE_URL+photo.src});
+  useJsonLdSlot(SCHEMA_SLOTS.service, {"@context":"https://schema.org","@type":"Service","@id":url+"#servico",url,name:"Limpeza interna de "+device+" em domicílio",serviceType:"Limpeza interna de "+device,description:"Atendimento no endereço do cliente em Curitiba e região. "+(note?"Notebook por ":"PC convencional por ")+price+". "+config.cleaning.terms,areaServed:["Curitiba","São José dos Pinhais"],provider:{"@type":"Organization",name:"O Técnico de Informática",url:SITE_BASE_URL},image:SITE_BASE_URL+photo.src});
   const office = note ? photos.computadores : photos.redes;
   return <>
     <section id="sintomas" className="scroll-mt-24">
