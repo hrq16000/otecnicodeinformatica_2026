@@ -75,7 +75,7 @@ function GamerHero({entry, onCta}: {entry: PortalEntryContext; onCta: () => void
       <a className="gmx-action" {...portalCta(entry)} onClick={onCta}>Iniciar atendimento gamer <span aria-hidden="true">↗</span></a>
       <figure className="gmx-panorama">
         <picture><source media="(max-width: 600px)" srcSet={heroMobile}/><img src={heroPhoto} alt="Interior iluminado de um computador gamer de terceiro, com placa gráfica, memória e refrigeração líquida" width={950} height={950} loading="eager" decoding="async" fetchPriority="high"/></picture>
-        <span className="gmx-frame-label" aria-hidden="true">HARDWARE / INSPEÇÃO / PROJETO</span>
+        <span className="gmx-frame-label" aria-hidden="true">FOTO EDITORIAL / HARDWARE / INSPEÇÃO</span>
         <figcaption>Foto editorial: <a href={heroSource} rel="nofollow noopener noreferrer">Jacek Halicki / Wikimedia Commons</a> · <a href={heroLicense} rel="nofollow noopener noreferrer">CC BY-SA 4.0</a>. PC de terceiro (2025); recorte responsivo e compressão. Não é trabalho OTI.</figcaption>
       </figure>
       </div>
@@ -129,7 +129,15 @@ function GamerExperience() {
           <img src="/fotos/cinematic-gamer/thermal-interface.webp" alt="Base de cooler original com interface térmica pré-aplicada e aletas do dissipador" width={779} height={720} loading="lazy" decoding="async"/>
           <figcaption>Interface térmica de cooler original · <a href="https://commons.wikimedia.org/wiki/File:Thermal_Paste_9648.jpg" rel="nofollow noopener noreferrer">Ashley Pomeroy / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow noopener noreferrer">CC BY 4.0</a> · redimensionada e comprimida; ilustração fotográfica, não medição nem produto recomendado.</figcaption>
         </figure>
-        <div className="gmx-thermal-graphic" aria-hidden="true"><div className="gmx-chip"><i/><i/><i/></div><span>CPU → INTERFACE → DISSIPADOR · ESQUEMA DIDÁTICO</span></div></div><div><p>O calor precisa sair do componente, atravessar a interface térmica e chegar ao dissipador; pasta, pressão de contato, ventilação e design do sistema influenciam esse caminho.</p><p>Usamos como referência materiais premium compatíveis com o modelo. A durabilidade depende da formulação, armazenamento, aplicação e condições de uso. A garantia do produto e a da mão de obra são confirmadas no orçamento, sem promessa universal.</p><p>A troca de pasta térmica da CPU não significa automaticamente troca de pads ou pasta da GPU. Sistemas líquidos, conectores danificados e componentes com defeito pedem avaliação individual.</p><Action id="termica" label="Consultar revisão térmica"/></div></div>
+        <div className="gmx-thermal-graphic" aria-hidden="true"><div className="gmx-chip"><i/><i/><i/></div><span>CPU → INTERFACE → DISSIPADOR · ESQUEMA DIDÁTICO</span></div></div><div className="gmx-thermal-notes">
+        <p className="gmx-thermal-path" aria-hidden="true">CALOR <span>→</span> CONTATO <span>→</span> DISSIPAÇÃO</p>
+        <ol className="gmx-thermal-steps">
+          <li><span>01 / CAMINHO TÉRMICO</span><p>O calor precisa sair do componente, atravessar a interface térmica e chegar ao dissipador; pasta, pressão de contato, ventilação e design do sistema influenciam esse caminho.</p></li>
+          <li><span>02 / MATERIAIS E DURABILIDADE</span><p>Usamos como referência materiais premium compatíveis com o modelo. A durabilidade depende da formulação, armazenamento, aplicação e condições de uso. A garantia do produto e a da mão de obra são confirmadas no orçamento, sem promessa universal.</p></li>
+          <li><span>03 / INSPEÇÃO SOB MEDIDA</span><p>A troca de pasta térmica da CPU não significa automaticamente troca de pads ou pasta da GPU. Sistemas líquidos, conectores danificados e componentes com defeito pedem avaliação individual.</p></li>
+        </ol>
+        <Action id="termica" label="Consultar revisão térmica"/>
+      </div></div>
     </section>
     <section className="gmx-plan" aria-labelledby="gmx-plan-title"><div className="gmx-section-head"><span>04 / DECISÃO</span><h2 id="gmx-plan-title">O próximo upgrade precisa fazer sentido.</h2></div><ol><li><strong>Definir o alvo.</strong> Jogos, resolução, orçamento, edição ou streaming e limites que você observa.</li><li><strong>Entender a plataforma.</strong> Compatibilidade de CPU, GPU, placa-mãe, RAM, armazenamento, fonte e gabinete.</li><li><strong>Priorizar.</strong> Limpeza, ajuste, substituição ou montagem de acordo com diagnóstico e custo, sem gerar compra desnecessária.</li><li><strong>Autorizar.</strong> Escopo, peças, riscos, modalidade, deslocamento e disponibilidade são confirmados antes de iniciar.</li></ol>
       <div className="gmx-commercial"><b>Montagem, manutenção e limpeza gamer a partir de {price}.</b><p>O diagnóstico inicial segue o valor da fonte comercial vigente: a partir de {commercialConfig.diagnosis.priceLabel}. Confirme modalidade, cobertura, deslocamento e escopo. Peças e itens adicionais são aprovados separadamente.</p><a href="/precos-e-politicas">Ver política comercial</a><Action id="orcamento" label="Solicitar proposta gamer"/></div>

@@ -866,6 +866,244 @@
     }
   }
 }
+/* R6.4 — one continuous photographic aperture, instead of two isolated
+   columns. The typography and existing offer stay above the fold. */
+@media (min-width: 1025px) {
+  .gmx-hero-main {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+    column-gap: clamp(24px, 4vw, 62px);
+    grid-template-areas:
+      "title ."
+      "description ."
+      "price ."
+      "action ."
+      "credit credit";
+    grid-template-rows: auto auto auto minmax(68px, 1fr) auto;
+    padding-top: 20px;
+  }
+  .gmx-hero-main .gmx-panorama {
+    display: contents;
+  }
+  .gmx-hero-main .gmx-panorama picture {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 1 / 5;
+    align-self: stretch;
+    min-height: clamp(460px, 38vw, 548px);
+    background: #101418;
+    border: 1px solid #4c5c62;
+    overflow: hidden;
+  }
+  .gmx-hero-main .gmx-panorama picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      #101418 4%,
+      #101418 22%,
+      #101418f2 37%,
+      #101418d4 47%,
+      #10141852 60%,
+      transparent 72%
+    );
+    pointer-events: none;
+  }
+  .gmx-hero-main .gmx-panorama img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 76%;
+    height: 100%;
+    border: none;
+    object-position: 68% 47%;
+  }
+  .gmx-hero-main h1,
+  .gmx-hero-main .tldr,
+  .gmx-hero-main .gmx-price,
+  .gmx-hero-main > .gmx-action {
+    position: relative;
+    z-index: 1;
+    margin-left: clamp(18px, 2.6vw, 40px);
+  }
+  .gmx-hero-main h1 {
+    margin-top: clamp(20px, 2.2vw, 34px);
+    font-size: clamp(2.55rem, 3.65vw, 4.2rem);
+    max-width: 100%;
+  }
+  .gmx-hero-main .tldr {
+    max-width: 53ch;
+    font-size: 1.1rem;
+    line-height: 1.52;
+  }
+  .gmx-hero-main .gmx-price {
+    margin-bottom: 14px;
+  }
+  .gmx-hero-main > .gmx-action {
+    margin-bottom: 28px;
+    align-self: start;
+  }
+  .gmx-hero-main .gmx-frame-label {
+    top: 38px;
+    right: 18px;
+    z-index: 1;
+    border-left: 2px solid var(--gmx-signal);
+  }
+  .gmx-hero-main .gmx-panorama figcaption {
+    grid-area: credit;
+    justify-self: start;
+    max-width: 82ch;
+    margin-bottom: 8px;
+    text-align: left;
+    padding: 10px 0;
+  }
+}
+/* Thermal scene: photographic evidence of components and a clearly marked
+   didactic path, never a real temperature reading. */
+.gmx-experience > .gmx-thermal {
+  padding-block: clamp(48px, 6.5vw, 96px);
+}
+.gmx-thermal-grid {
+  align-items: start;
+  gap: clamp(22px, 4vw, 56px);
+}
+.gmx-thermal-media {
+  gap: 16px;
+}
+.gmx-gpu-thermal {
+  background: radial-gradient(
+    ellipse at 52% 43%,
+    #4c3324 0%,
+    #201914 44%,
+    #101418 78%
+  );
+  border-color: #a07b5e;
+}
+.gmx-gpu-thermal img {
+  background: transparent;
+  aspect-ratio: 6 / 5;
+  max-height: 390px;
+  object-fit: contain;
+}
+.gmx-gpu-thermal figcaption {
+  border-top: 1px solid #755944;
+}
+.gmx-thermal-notes {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 32px);
+  background: linear-gradient(140deg, #1b251f, #151b1e 42%, #101418 100%);
+  border: 1px solid #405057;
+}
+.gmx-thermal-notes .gmx-thermal-path {
+  color: var(--gmx-signal);
+  font:
+    700 0.72rem/1.55 ui-monospace,
+    monospace;
+  letter-spacing: 0.07em;
+  overflow-wrap: anywhere;
+}
+.gmx-thermal-path span {
+  color: #f2b479;
+}
+.gmx-thermal-steps {
+  list-style: none;
+  padding: 0 0 0 20px;
+  margin: 24px 0 0 5px;
+  border-left: 1px solid #80654e;
+}
+.gmx-thermal-steps li {
+  position: relative;
+  padding-bottom: 24px;
+  margin: 0;
+}
+.gmx-thermal-steps li:last-child {
+  padding-bottom: 0;
+}
+.gmx-thermal-steps li::before {
+  content: "";
+  position: absolute;
+  top: 0.46rem;
+  left: -25px;
+  width: 9px;
+  height: 9px;
+  background: #f2b479;
+  border: 2px solid #101418;
+  box-shadow: 0 0 0 1px #f2b479;
+}
+.gmx-thermal-steps li > span {
+  display: block;
+  margin-bottom: 8px;
+  color: #f2b479;
+  font:
+    700 0.75rem/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.05em;
+}
+.gmx-thermal-steps li p {
+  margin: 0;
+  font-size: 0.99rem;
+}
+.gmx-thermal-notes .gmx-action {
+  margin-top: 25px;
+}
+@media (min-width: 1025px) {
+  .gmx-thermal-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
+  .gmx-thermal-media {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gmx-gpu-thermal {
+    grid-column: 1 / -1;
+  }
+  .gmx-thermal-media .gmx-cooler-photo {
+    display: block;
+  }
+  .gmx-thermal-media .gmx-cooler-photo img {
+    max-height: 180px;
+    width: 100%;
+  }
+  .gmx-thermal-media .gmx-thermal-graphic {
+    min-height: 240px;
+  }
+}
+@media (min-width: 650px) and (max-width: 1024px) {
+  .gmx-thermal-media {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: start;
+  }
+  .gmx-gpu-thermal {
+    grid-row: 1 / 3;
+  }
+  .gmx-thermal-media .gmx-gpu-thermal img {
+    aspect-ratio: 499 / 750;
+    max-height: 420px;
+  }
+  .gmx-thermal-media .gmx-cooler-photo {
+    display: block;
+  }
+  .gmx-thermal-media .gmx-cooler-photo img {
+    max-height: 164px;
+    width: 100%;
+  }
+  .gmx-thermal-media .gmx-thermal-graphic {
+    min-height: 200px;
+  }
+}
+@media (max-width: 780px) {
+  .gmx-gpu-thermal img {
+    max-height: min(320px, 80vw);
+  }
+  .gmx-thermal-notes {
+    padding: 18px 15px;
+  }
+  .gmx-experience .gmx-action,
+  .gmx-experience .gmx-static-guide summary,
+  .gmx-choice input {
+    scroll-margin-block: 112px 145px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .gmx-hero *,
   .gmx-experience * {
