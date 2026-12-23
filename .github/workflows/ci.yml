@@ -284,9 +284,17 @@ jobs:
           retention-days: 7
           if-no-files-found: error
       - name: Run targeted E2E (whatsapp + termos + sitemap + como-funciona + PROJECTT)
-        run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts e2e/catalogo-cabeamento.spec.ts e2e/projectt-campaign.spec.ts e2e/projectt-discovery.spec.ts e2e/impressora-cold-ssr-r11.spec.ts
+        run: npx playwright test e2e/whatsapp-funnel.spec.ts e2e/termos-e-condicoes.spec.ts e2e/seo-sitemap-robots.spec.ts e2e/como-funciona-mobile.spec.ts e2e/catalogo-cabeamento.spec.ts e2e/projectt-campaign.spec.ts e2e/projectt-discovery.spec.ts e2e/impressora-cold-ssr-r11.spec.ts e2e/gamer-experience.spec.ts
         env:
           E2E_BASE_URL: http://127.0.0.1:8080
+      - name: Evidências focal Gamer R6 (somente candidato)
+        if: ${{ always() && github.event_name == 'pull_request' && github.head_ref == 'feat/oti-pc-gamer-cinematic-20261223-r6' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gamer-r6-qa
+          path: test-results/**/gamer-*-0*.jpg
+          retention-days: 2
+          if-no-files-found: error
       # Reutiliza o mesmo build e os browsers pré-instalados; não duplica
       # as verificações HTTP de segurança nem os snapshots exclusivos Chromium.
       - name: E2E Firefox obrigatório (WhatsApp, termos, SEO, mobile e PROJECTT)
