@@ -14,6 +14,20 @@ A referência é o nível de acabamento, não copiar identidade, layout, materia
 - [Igloo Inc — Awwwards](https://www.awwwards.com/sites/igloo-inc): imersão, transições conectando ambientes, 3D e narrativa contínua; não copiar estética.
 - Publicidade premium da categoria: macrofotografia, textura física, iluminação controlada, materialidade real, direção de arte, enquadramento e edição profissional. Para comércio real, imagens do negócio e dos produtos quando disponíveis e reutilizáveis; confirmar origem, licença e contexto. Fotografia editorial identificada como tal; jamais apresentar foto gerada ou de terceiro como loja, cliente, técnico ou resultado real.
 
+### 1.1 Direção artística dinâmica e repertório vivo — adendo de 23/12/2026
+
+**Ambição de acabamento:** o exemplo [Lando Norris](https://landonorris.com/) e o [estudo do estúdio responsável](https://www.itsoffbrand.com/our-work/lando-norris) orientam a integração entre identidade, fotografia protagonista, hierarquia, ritmo de cenas, interação e continuidade em mobile. Não se trata de repetir esporte, paleta, tipografia, componentes, efeitos, marca ou conteúdo de terceiros. A exigência é uma experiência com assinatura própria, na intensidade apropriada ao propósito de cada página, não um conjunto fixo de efeitos.
+
+| Repertório de referência | Gramática a investigar e reinterpretar |
+| --- | --- |
+| Lando Norris, Apple, [Awwwards](https://www.awwwards.com/) e [Igloo Inc](https://www.awwwards.com/sites/igloo-inc) | Direção de arte, abertura memorável, luz/materialidade, narrativa em capítulos, escala, profundidade e movimento ligado ao conteúdo. |
+| [Astro Themes](https://astro.build/themes/), [ThemeForest](https://themeforest.net/category/site-templates), [Webflow](https://webflow.com/templates) e [Framer](https://www.framer.com/marketplace/templates/) | Repertório de composições, sistemas editoriais, navegação, interação responsiva, transições e padrões adequados a cada setor; não importar o esqueleto de um catálogo. |
+| [Elias Rocha — Digital Universe](https://eliasrocha.com/#catalogo) | Ritmo cinematográfico de produtos e serviços: cada assunto como cena com contexto, escala, camadas e tipografia próprias; não reproduzir um template adquirido ou de prévia. |
+
+Essas fontes ficam classificadas como **REFERENCE_ONLY** nesta norma, conforme o [método OTI de seleção de referências](agent-tools-selection-2026-11-21.md). Reconsultar na rodada, selecionar referências pelo objetivo da página e registrar o que será reinterpretado e o que será descartado. A observação de uma demonstração não prova licença de reutilização de código/mídia, segurança, desempenho ou acesso a plano pago. Não contratar, instalar bibliotecas, importar tema, clonar interface, reutilizar assets proprietários ou migrar stack por esta norma. Qualquer ADAPT/USE de código ou mídia depende de análise de direitos, custo, SSR, acessibilidade, segurança e rollback, respeitando `AGENTS.md`.
+
+**A assinatura da página é verificável:** descrever em uma frase a metáfora/cena protagonista, a composição de abertura, a linguagem fotográfica, as transições entre capítulos e o comportamento próprio em mobile; comparar pelo menos duas páginas irmãs (ou portfólios de negócios diferentes). Remover mentalmente logos, nomes e cores: se continuam sendo o mesmo layout ou sequência, a direção deve ser refeita antes de publicação. Reusar infraestrutura e regras de negócio, não a composição narrativa. Para superfícies informativas, utilitárias e administrativas, a mesma exigência se traduz em clareza, foco e interação útil, sem cinematografia que esconda a tarefa ou viole a intenção editorial.
+
 ## 2. Padrão visual e de interação bloqueante
 
 1. Brief autoral antes de implementar: público/intenção, promessa comprovada, história, ponto focal, referência, paleta, materiais, iluminação, tipografia, geometria, comportamento de scroll e direção mobile. Comparar a página com irmãs; a diferença deve existir mesmo retirando logo, títulos e cores.
@@ -63,6 +77,14 @@ Avaliar com evidência humana e técnica, registrar pontuação antes/depois:
 | **Total** | **100** |
 
 Aceite visual >=90/100, com justificativa e capturas por página. Não chamar critérios não avaliados de aprovados. Mesmo com 90+, são bloqueantes: página autoral (não clone), veracidade, direitos de mídia, ausência de quebra visual/funcional, acessibilidade e reduced-motion, links/funil testados sem envio, preços/condições/canonical/robots conforme fonte, SEO SSR, build/typecheck e gates CI pertinentes verdes. Performance mantém os limites existentes, sem enfraquecer gates. Não alterar produção antes de validação. QA de mudança com captura 390/768/1440, duas cenas, fallback estático, teste de navegação e conversão; verificar SHA publicado, URL oficial, vitrine/sitemap quando aplicável.
+
+### 5.1 Evidência visual e rastreabilidade da rodada — adendo de 23/12/2026
+
+A entrega concluída exige três resultados independentes: **nota visual humana fundamentada ≥90/100**, **gates técnicos pertinentes aprovados**, **publicação verificada no domínio oficial**. Os dois primeiros são exigidos na homologação da candidata, antes do merge; o terceiro só pode ser confirmado após o deploy. Uma nota técnica Lighthouse alta não comprova direção de arte; CI verde não aprova composição ou animação; merge não comprova deploy. Uma melhoria isolada ou evidência herdada de outro SHA não satisfaz o aceite completo.
+
+- Comparar capturas reais do antes/depois em 390/768/1440, com identidade, oferta e CTA legíveis, pontos focais, duas ou mais cenas de scroll e ausência de oclusão. Para motion, registrar sequência antes/durante/depois ou vídeo curto/inspeção de estados de transformação e progresso durante scroll; uma imagem estática não prova animação nem 3D. Testar também reduced-motion, scroll/teclado/toque e fallback sem JS quando aplicável.
+- Na PR ou roadmap existente, registrar rota, intenção, briefing e referência selecionada, SHA de base + HEAD candidato exatos, limites de escopo, comparações com páginas irmãs, direitos e procedência da mídia, capturas/trace e viewport, nota por dimensão com justificativa, gates/run IDs e evidência funcional sem envio real. Marcar `não verificado` ou `bloqueado` quando faltar prova; não elevar notas por intenção, usar imagens de outro candidato ou mascarar falhas.
+- Continuar o trabalho por micro-rodadas reaproveitando PR/branch e documentação já existentes; separar responsável, dependências, próximo passo e bloqueios, sem abrir norma paralela nem duplicar trabalho concorrente. Estados distintos: planejada → candidata → homologada → integrada → publicação confirmada; atualizar SHA e estado após qualquer mudança material. A documentação não autoriza merge, alteração comercial, índice indevido, gasto ou intervenção em infraestrutura.
 
 ## 6. Primeiro lote piloto OTI: três experiências, três composições
 
