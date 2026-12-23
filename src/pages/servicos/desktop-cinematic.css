@@ -6,3 +6,21 @@
 @media(max-width:900px){.dc-opening{grid-template-columns:1fr 1fr;gap:1.4rem}.dc-heading{display:block}.dc-heading h1{margin-bottom:1rem}.dc-intro{max-width:60ch!important}.dc-offer{padding:1.5rem}.dc-flow-copy{display:block}.dc-flow,.dc-included,.dc-visit,.dc-symptoms{gap:1.5rem}.dc-gamer{flex-wrap:wrap}.dc-gamer .dc-action{flex-shrink:1}}
 @media(max-width:640px){.dc-opening{display:flex;flex-direction:column;padding:1.3rem 1.2rem 2rem;gap:1rem}.dc-heading h1{font-size:clamp(2.6rem,10.5vw,4rem)}.dc-heading h1 br{display:none}.dc-offer{order:0;padding:1.3rem}.dc-hero-frame{order:1;padding:8px}.dc-hero-frame img{aspect-ratio:7/6}.dc-offer .dc-action,.dc-included .dc-action,.dc-symptoms .dc-action,.dc-gamer .dc-action,.dc-close .dc-action{width:100%}.dc-index{justify-content:flex-start;gap:0 1rem;padding:.6rem 1.2rem}.dc-flow,.dc-included,.dc-visit,.dc-symptoms{display:flex;flex-direction:column;align-items:stretch;padding-inline:1.25rem}.dc-flow-diagram span{font-size:.72rem;padding:.45rem .2rem}.dc-paste{max-width:440px;align-self:center}.dc-visit figure{order:1}.dc-gamer{align-items:stretch;padding:2.6rem 1.25rem;flex-direction:column;gap:.5rem}.dc-faq,.dc-close{padding-inline:1.25rem}.dc-close{padding-bottom:7rem}}
 @media(prefers-reduced-motion:reduce){.dc-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Mobile puts the actual tower into the opening frame, without scroll locking. */
+@media(max-width:640px){
+ .dc-opening{gap:.85rem;padding-top:1rem}
+ .dc-heading{display:contents}
+ .dc-heading>p:first-child{order:0;margin:0}
+ .dc-heading h1{order:1;margin:0;font-size:clamp(2.2rem,9.7vw,3.5rem)}
+ .dc-hero-frame{order:2}
+ .dc-hero-frame img{height:clamp(150px,44vw,250px);aspect-ratio:auto;object-position:center 46%}
+ .dc-hero-frame figcaption{padding:.4rem 0}
+ .dc-offer{order:3;padding:1rem;gap:.75rem}
+ .dc-intro{order:4}
+}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference) and (max-width:899px){
+  .dc-flow-photo,.dc-paste{animation:dc-mobile-depth linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  @keyframes dc-mobile-depth{from{transform:translateY(10px) scale(.985)}to{transform:translateY(0) scale(1)}}
+ }
+}

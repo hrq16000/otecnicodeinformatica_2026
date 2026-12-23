@@ -72,7 +72,7 @@ export default function DesktopCleaning() {
         <nav className="dc-crumb" aria-label="breadcrumb" data-breadcrumb=""><a href="/">Início</a><span aria-hidden="true">/</span><a href="/servicos">Serviços</a><span aria-hidden="true">/</span><span aria-current="page">Limpeza de computador</span></nav>
         <div className="dc-heading">
           <p>PC convencional · Curitiba e região</p>
-          <h1>Limpeza interna<br/>de computador.</h1>
+          <h1>Limpeza interna<br/> de computador.</h1>
           <p className="dc-intro">Por dentro do gabinete, poeira, filtros obstruídos e ventilação comprometida merecem cuidado. Atendimento no seu endereço, com troca de pasta térmica.</p>
         </div>
         <figure className="dc-hero-frame">
