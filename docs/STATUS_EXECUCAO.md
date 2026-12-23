@@ -5,6 +5,13 @@
 **Branch oficial:** `main`  
 **HEADs de referência R11:** candidata `17accf4f82bec2eff664986a97d437b32cff0f89` · main `29531fa7139449363c78d816612e47e4450ddc82`.
 
+## 23/12/2026 — OTI-COPILOT-TELA-AZUL-FCP-20261223-R1 (FCP não reproduzido)
+
+- **Base:** `origin/main` atualizada e confirmada em `23a6061fc50315aa2952239b3ab71d18bed22716`; o HEAD inicial da worktree era idêntico. Branch exclusiva solicitada `fix/oti-tela-azul-fcp-20261223-r1`; o app aplicou o prefixo configurado e a branch efetiva ficou `hrq16000-a11y-fix/oti-tela-azul-fcp-20261223-r1`.
+- **Diagnóstico da rota `/problemas/tela-azul`:** a evidência histórica fornecida (FCP 2.616 ms, acima de 2.200 ms) não foi reproduzida na base atual. Lighthouse mobile oficial, três execuções equivalentes: FCP 1.285,9 / 1.305,0 / 1.317,1 ms (mediana 1.305,0); LCP igual ao FCP; CLS 0; acessibilidade e SEO 1,0 em todas. O trace local encontrou tarefas longas e TBT de 1.947,5 / 3.817,5 / 3.981,4 ms; a maior tarefa não atribuída começa após o FCP, e o bundle compartilhado `index-*.js` transfere ~256,8 kB, contra ~1,7 kB do módulo da rota. Isso caracteriza uma preocupação separada de main thread, não comprova a causa do FCP histórico. INP não foi medido pelo Lighthouse de laboratório.
+- **Executado e validado:** `npm ci --no-audit --no-fund`; `npm run build`; `npx.cmd --no-install tsc --noEmit`; contratos E2E de CTA (3/3) e SSR conversacional da rota (3/3); verificações com Chrome em 390/768/1440: SSR 200, hidratação, sem overflow horizontal e funil abre/fecha com Escape sem requisição externa; axe com zero violações nas três larguras. CTA/testes navegaram com QA UTMs.
+- **Decisão:** sem alteração de runtime, conteúdo, SEO, schema ou funil; não reduzir thresholds. Registrar os TBTs como diagnóstico separado e reabrir apenas com evidência/protocolo próprio. O trace do job histórico não foi usado nesta frente por pertencer a uma branch excluída do escopo. Sem merge ou publicação; gates completos de publicação não executados.
+
 
 ## 06/12/2026 — OTI-FILA-ZERO-F1-R12 (saneamento, HOLD)
 
