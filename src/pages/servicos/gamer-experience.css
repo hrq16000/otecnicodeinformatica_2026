@@ -687,7 +687,10 @@
   background: #171c22;
 }
 .gmx-track--photo {
-  grid-template-columns: minmax(48px, 0.18fr) minmax(0, 1.08fr) minmax(0, 0.94fr);
+  grid-template-columns: minmax(48px, 0.18fr) minmax(0, 1.08fr) minmax(
+      0,
+      0.94fr
+    );
   gap: clamp(18px, 3vw, 47px);
   align-items: center;
 }
@@ -754,10 +757,16 @@
 }
 @media (min-width: 781px) {
   .gmx-track--reparo {
-    grid-template-columns: minmax(48px, 0.18fr) minmax(0, 0.83fr) minmax(0, 1.19fr);
+    grid-template-columns: minmax(48px, 0.18fr) minmax(0, 0.83fr) minmax(
+        0,
+        1.19fr
+      );
   }
   .gmx-track--upgrade {
-    grid-template-columns: minmax(48px, 0.18fr) minmax(0, 0.84fr) minmax(0, 1.18fr);
+    grid-template-columns: minmax(48px, 0.18fr) minmax(0, 0.84fr) minmax(
+        0,
+        1.18fr
+      );
   }
 }
 @media (max-width: 780px) {

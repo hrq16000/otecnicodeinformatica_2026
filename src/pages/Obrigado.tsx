@@ -139,7 +139,7 @@ const Obrigado = () => {
   }, []);
 
   const modality = ctx?.modality;
-  const copy = modality && Object.hasOwn(MODALITY_COPY, modality) ? MODALITY_COPY[modality] : null;
+  const copy = modality && Object.prototype.hasOwnProperty.call(MODALITY_COPY, modality) ? MODALITY_COPY[modality] : null;
 
   const faqSchema = useMemo(
     () => ({
