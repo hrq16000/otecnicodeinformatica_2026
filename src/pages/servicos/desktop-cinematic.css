@@ -604,3 +604,190 @@
     }
   }
 }
+
+/* R2: industrial cutaway. Air paths are schematic, not measured. */
+.dc-opening {
+  background: linear-gradient(135deg, #eeeae1 55%, #d6c9b4);
+}
+.dc-hero-frame {
+  border: 1px solid #8a7865;
+  box-shadow: 0 20px 50px #231d151f;
+}
+.dc-offer {
+  background: linear-gradient(150deg, #2f302c, #1b1b18 76%);
+  border-top: 3px solid #ba8050;
+}
+.dc-air-scene {
+  height: clamp(220px, 24vw, 330px);
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    repeating-linear-gradient(0deg, #353630 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(90deg, #353630 0 1px, #252623 1px 20px);
+  border: 1px solid #75634d;
+}
+.dc-air-chassis {
+  width: 72%;
+  height: 58%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(14deg) rotateY(-25deg);
+  border: 1px solid #9e8261;
+  background: linear-gradient(135deg, #393a34aa, #1c1e1bcc);
+  box-shadow: 10px 16px 0 #10110d99;
+}
+.dc-air-front,
+.dc-air-back {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b68c61;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s ease,
+    background 0.4s;
+}
+.dc-air-front {
+  left: 0;
+  transform: rotateY(58deg) translateX(-24%);
+  background: repeating-linear-gradient(0deg, #2b2d29 0 4px, #ad8c63 4px 5px);
+}
+.dc-air-back {
+  right: 0;
+  transform: rotateY(-58deg) translateX(24%);
+  background: radial-gradient(
+    circle,
+    #a79370 3%,
+    #383a31 5% 46%,
+    #ad9276 47% 48%,
+    #252623 49%
+  );
+}
+.dc-air-front span,
+.dc-air-back span {
+  background: #20211e;
+  color: #fff;
+  padding: 3px;
+  font-size: 0.7rem;
+}
+.dc-air-tunnel {
+  position: absolute;
+  inset: 18% 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15%;
+  transform: translateZ(16px);
+  transition: transform 0.45s ease;
+}
+.dc-air-tunnel i {
+  height: 2px;
+  background: #d69956;
+  position: relative;
+  box-shadow: 0 0 8px #ffbe7a80;
+  opacity: 0.6;
+}
+.dc-air-tunnel i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  border-left: 8px solid #ffc17a;
+  border-block: 5px solid transparent;
+}
+.dc-air-tunnel b {
+  position: absolute;
+  top: 43%;
+  left: 28%;
+  font-size: 0.72rem;
+  background: #252623;
+  color: #ffc17a;
+  padding: 2px;
+}
+.dc-air-scene[data-flow="0"] .dc-air-front {
+  transform: rotateY(40deg) translateX(-58%);
+  background: repeating-linear-gradient(0deg, #51422e 0 3px, #ffc17a 3px 5px);
+}
+.dc-air-scene[data-flow="1"] .dc-air-tunnel {
+  transform: translateZ(44px);
+}
+.dc-air-scene[data-flow="1"] .dc-air-tunnel i {
+  opacity: 1;
+}
+.dc-air-scene[data-flow="2"] .dc-air-back {
+  transform: rotateY(-40deg) translateX(58%);
+  outline: 2px solid #ffc17a;
+}
+.dc-decision {
+  padding: clamp(2rem, 6vw, 6rem) clamp(1.3rem, 5vw, 5rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 4rem;
+  border-top: 1px solid #b9aa96;
+}
+.dc-decision h2 {
+  grid-column: 1/-1;
+}
+.dc-decision > div {
+  padding-top: 1.25rem;
+  border-top: 3px solid #a2663c;
+}
+@media (max-width: 767px) {
+  .dc-decision {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .dc-heading h1 {
+    font-size: clamp(2.1rem, 8.8vw, 3.3rem);
+  }
+  .dc-offer {
+    order: 2;
+    gap: 0.6rem;
+  }
+  .dc-offer strong {
+    font-size: 2.65rem;
+  }
+  .dc-offer p {
+    line-height: 1.4;
+    font-size: 0.95rem;
+  }
+  .dc-offer .dc-action {
+    width: calc(100% - 44px);
+    padding: 0.8rem;
+  }
+  .dc-hero-frame {
+    order: 3;
+  }
+  .dc-offer > a:not(.dc-action) {
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+}
+@media (max-width: 639px) {
+  body:has(.dc-page) [data-consent-banner-shell] {
+    width: calc(100vw - 24px) !important;
+    max-width: 420px;
+    padding: 8px 10px !important;
+  }
+  body:has(.dc-page) [data-consent-banner-shell] > div {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px !important;
+  }
+  body:has(.dc-page) [data-consent-banner-shell] button {
+    white-space: normal !important;
+    padding: 4px 5px !important;
+    min-height: 44px !important;
+    font-size: 12px !important;
+  }
+  html:has(.dc-page) {
+    scroll-padding-bottom: calc(var(--consent-banner-h, 0px) + 92px);
+  }
+}
