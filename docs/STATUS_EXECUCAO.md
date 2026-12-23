@@ -606,6 +606,29 @@ Candidato anterior f1799ab33dd0da1cb1f73c6b956148eb530ac3d9 7/7 verde; não prom
 
 - **F5-R12 — CI 47602249064 / 145935782941:** 38/39 visual; novo teste determinístico 390px identificou lead cinco→quatro linhas (28,046875px; trace 15968495645). Complemento CSS apenas blog mobile <=412px; mantém regressão, asserções e limite intactos. Novo HEAD requer revalidação.
 
+## 23/12/2026 — OTI — Segurança Eletrônica Comercial 360° R1
+
+- **Feito:** inventário documental das rotas CFTV, das páginas locais, da campanha
+  `/seguranca-eletronica`, do funil PROJECTT e dos recursos existentes.
+- **Documento oficial:** [OTI-SEGURANCA-ELETRONICA-COMERCIAL-360-20261223-R1](OTI-SEGURANCA-ELETRONICA-COMERCIAL-360-20261223-R1.md).
+- **Base/HEAD desta rodada:** `8ea55152220848d891f55b58ab1601b76642ad0e`;
+  branch `hrq16000-a11y-jubilant-couscous`, main/remota observada no mesmo SHA.
+- **Preservado:** PROJECTT, `/cftv`, oito rotas CFTV locais, PRs abertas,
+  histórico, LPs congeladas e preços de produção.
+- **Divergência registrada:** preço antigo `R$ 1.350`/`1350.00` continua em hub,
+  template local, metadata/prerender e JSON-LD CFTV. Nenhuma alteração desta
+  rodada revoga, substitui ou redigita esse preço.
+- **Política documentada:** novos valores iniciais de câmeras, kits,
+  diagnóstico, acesso remoto, instalação e revisão; viabilidade técnica,
+  distinção entre gravação contínua e monitoramento humano e ausência de
+  portaria/vigilância/rondas sem confirmação operacional.
+- **Lacunas registradas:** catálogo canônico ausente, funil CFTV ainda direto ao
+  WhatsApp, conteúdo comercial/local superficial, SEO noindex e claims antigos
+  que precisam ser conciliados com o ledger.
+- **Próxima validação:** micro-PR documental; verificar diff, marca, template,
+  histórico e PR, sem executar alteração pesada, build, deploy ou publicação.
+- **Publicação:** não realizada.
+
 ## 10/12/2026 — OTI-CODEX-R20-F4: Fix & Solve, contraste e hit-test
 
 - **Base conferida:** PR #741 avançou de `f938c7afe9eef6f79796df0affd3d8a181165bf9` para `4e610bdd39ac00d292643eee6b8d1d1f2f8a66d9` (merge interno da #739); PR aberta, sem merge em main. A cópia isolada desta rodada parte do HEAD atual da #741. #736 também avançou para `8215dcc4406167953f09e22f6fc9b419df4f84b8`; #737 permanece no HEAD `31e631bcd1598034e3ab09ec160e557c4e2e3e96`. As evidências antigas não são transferidas a esses SHAs.
