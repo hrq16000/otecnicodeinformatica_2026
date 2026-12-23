@@ -680,6 +680,183 @@
     max-height: 275px;
   }
 }
+/* R6.3 — photographic narrative: the hardware is the opening scene, not
+   a thumbnail; subsequent plates alternate inspection and decisions. */
+.gmx-hero-main .gmx-panorama img {
+  object-position: center 48%;
+  background: #171c22;
+}
+.gmx-track--photo {
+  grid-template-columns: minmax(48px, 0.18fr) minmax(0, 1.08fr) minmax(0, 0.94fr);
+  gap: clamp(18px, 3vw, 47px);
+  align-items: center;
+}
+.gmx-track--photo .gmx-track-index {
+  align-self: start;
+  font-size: clamp(2.5rem, 6.5vw, 6rem);
+}
+.gmx-track-photo {
+  min-width: 0;
+  margin: 0;
+}
+.gmx-track-image {
+  overflow: hidden;
+  background: #182125;
+  border: 1px solid #55666b;
+}
+.gmx-track-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.gmx-track-photo figcaption {
+  color: var(--gmx-dim);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  padding: 10px 0;
+}
+.gmx-track-photo figcaption a {
+  color: var(--gmx-signal);
+  text-decoration: underline;
+}
+.gmx-track--reparo .gmx-track-image {
+  border-color: #997659;
+}
+.gmx-track--upgrade .gmx-track-photo img {
+  aspect-ratio: 5 / 4;
+  object-position: 50% 74%;
+}
+.gmx-track--photo .gmx-track-copy {
+  min-width: 0;
+}
+.gmx-gpu-thermal img {
+  aspect-ratio: 6 / 5;
+  max-height: 460px;
+  object-fit: contain;
+  background: #17120e;
+}
+.gmx-thermal-media .gmx-cooler-photo {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.37fr) minmax(0, 0.63fr);
+  align-items: center;
+  background: #172126;
+}
+.gmx-thermal-media .gmx-cooler-photo img {
+  max-height: 154px;
+  aspect-ratio: 779 / 720;
+  object-fit: contain;
+}
+.gmx-thermal-media .gmx-cooler-photo figcaption {
+  background: #172126;
+}
+@media (min-width: 781px) {
+  .gmx-track--reparo {
+    grid-template-columns: minmax(48px, 0.18fr) minmax(0, 0.83fr) minmax(0, 1.19fr);
+  }
+  .gmx-track--upgrade {
+    grid-template-columns: minmax(48px, 0.18fr) minmax(0, 0.84fr) minmax(0, 1.18fr);
+  }
+}
+@media (max-width: 780px) {
+  .gmx-hero-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "credit"
+      "price"
+      "action"
+      "description";
+    gap: 0;
+    isolation: isolate;
+  }
+  .gmx-hero-main .gmx-panorama {
+    display: contents;
+  }
+  .gmx-hero-main .gmx-panorama picture {
+    grid-area: stage;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .gmx-hero-main .gmx-panorama picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 18%,
+      #10141826 40%,
+      #101418eb 78%,
+      #101418 100%
+    );
+    pointer-events: none;
+  }
+  .gmx-hero-main .gmx-panorama img {
+    height: clamp(214px, 43vw, 326px);
+    object-position: center 38%;
+  }
+  .gmx-hero-main h1 {
+    grid-area: stage;
+    align-self: end;
+    z-index: 1;
+    position: relative;
+    padding: 12px 13px 8px;
+    font-size: clamp(1.72rem, 5.5vw, 2.6rem);
+    line-height: 1.02;
+    max-width: 100%;
+    margin: 0;
+    text-shadow: 0 2px 12px #000;
+  }
+  .gmx-hero-main .gmx-panorama figcaption {
+    grid-area: credit;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    padding: 5px 0 8px;
+  }
+  .gmx-hero-main .gmx-frame-label {
+    display: none;
+  }
+  .gmx-hero-main .gmx-price {
+    margin: 0.12rem 0 0.7rem;
+    gap: 5px;
+  }
+  .gmx-track--photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .gmx-track--photo .gmx-track-index {
+    font-size: 2.6rem;
+  }
+  .gmx-track-photo img {
+    aspect-ratio: 4 / 3;
+  }
+  .gmx-track--upgrade .gmx-track-photo img {
+    aspect-ratio: 4 / 3;
+  }
+  .gmx-gpu-thermal img {
+    max-height: 370px;
+  }
+}
+@supports (animation-timeline: view()) {
+  .gmx-track-photo img,
+  .gmx-gpu-thermal img {
+    animation: gmx-detail-approach linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+  @keyframes gmx-detail-approach {
+    from {
+      transform: scale(1.045);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .gmx-hero *,
   .gmx-experience * {

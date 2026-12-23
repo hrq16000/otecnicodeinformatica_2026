@@ -128,14 +128,28 @@ test.describe("OTI Gamer R6 — homologação focal visual e funcional", () => {
       await expect(thermalHeading).toBeInViewport();
       await noOverflow(page);
       await capture("03-termica");
+      const gpuThermal = page.locator('.gmx-detail-photo img[src$="gpu-thermal.webp"]');
+      await gpuThermal.scrollIntoViewIfNeeded();
+      await gpuThermal.evaluate((img: HTMLImageElement) => img.decode());
       const thermalPhoto = page.locator('.gmx-detail-photo img[src$="thermal-interface.webp"]');
       await thermalPhoto.scrollIntoViewIfNeeded();
       await thermalPhoto.evaluate((img: HTMLImageElement) => img.decode());
 
+      const trackPhotos = ["montagem", "reparo", "upgrade"] as const;
+      for (const track of trackPhotos) {
+        const image = page.locator("#gmx-" + track + " .gmx-track-photo img");
+        await expect(image).toBeVisible();
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((img: HTMLImageElement) => img.decode());
+        await settled(page);
+        await noOverflow(page);
+        await capture("06-oficio-" + track);
+      }
+
       await page.emulateMedia({ reducedMotion: "reduce" });
       await labHeading.scrollIntoViewIfNeeded();
       await settled(page);
-      const animated = await page.locator(".gmx-layer,.gmx-chip i").evaluateAll((els) =>
+      const animated = await page.locator(".gmx-layer,.gmx-chip i,.gmx-track-photo img,.gmx-gpu-thermal img").evaluateAll((els) =>
         els.filter((el) => getComputedStyle(el).animationName !== "none").length,
       );
       expect(animated, "camadas devem permanecer estáticas com movimento reduzido").toBe(0);

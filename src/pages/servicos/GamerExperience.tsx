@@ -14,8 +14,8 @@ const title = "PC Gamer: montagem, diagnóstico, manutenção e upgrade em Curit
 const price = commercialConfig.assembly.gamer.priceLabel;
 const heroPhoto = "/fotos/cinematic-gamer/hero.webp";
 const heroMobile = "/fotos/cinematic-gamer/hero-mobile.webp";
-const heroSource = "https://commons.wikimedia.org/wiki/File:Gaming_pc.jpg";
-const heroLicense = "https://creativecommons.org/publicdomain/zero/1.0/";
+const heroSource = "https://commons.wikimedia.org/wiki/File:2025_Wn%C4%99trze_komputera_PC.jpg";
+const heroLicense = "https://creativecommons.org/licenses/by-sa/4.0/";
 
 const tracks = [
   { id: "montagem", name: "Montagem", title: "Monte para o jogo que você quer jogar", description: "Orçamento por componente e finalidade: resolução, jogos, streaming ou criação. Conferimos plataforma, compatibilidade, potência da fonte, espaço do gabinete e refrigeração antes de fechar a configuração.", action: "Planejar montagem gamer" },
@@ -24,6 +24,20 @@ const tracks = [
   { id: "reparo", name: "Reparo", title: "Reparos sensíveis exigem diagnóstico", description: "Pinos de processador ou contatos de soquete empenados, encaixes comprometidos, falhas de alimentação e componentes suspeitos: avaliação de viabilidade e risco antes de qualquer tentativa. Não energize o equipamento com dano físico aparente.", action: "Avaliar reparo de hardware" },
   { id: "upgrade", name: "Upgrade", title: "Planeje o próximo salto, não uma troca por palpite", description: "CPU, GPU, memória, SSD, fonte e refrigeração são analisados como conjunto. Compare custo e benefício por aplicação, compatibilidade, estabilidade e capacidade da plataforma.", action: "Planejar upgrade do PC Gamer" },
 ] as const;
+
+type TrackMedia = { src: string; alt: string; width: number; height: number; source: string; author: string; license: string; licenseName: string; note: string };
+const trackMedia: Record<string, TrackMedia> = {
+  montagem: { src: "assembly-hands.webp", alt: "Mão posicionando um processador Ryzen no soquete da placa-mãe", width: 1000, height: 667, source: "https://www.pexels.com/photo/a-person-touching-the-laptop-hardware-7596370/", author: "IT services EU / Pexels", license: "https://www.pexels.com/license/", licenseName: "Licença Pexels", note: "Montagem em placa desktop de terceiro" },
+  reparo: { src: "board-inspection.webp", alt: "Mãos com pontas de prova examinando uma placa-mãe sobre bancada", width: 1000, height: 667, source: "https://www.pexels.com/photo/a-person-holding-a-motherboard-9242893/", author: "Mikhail Nilov / Pexels", license: "https://www.pexels.com/license/", licenseName: "Licença Pexels", note: "Inspeção eletrônica ilustrativa, não procedimento instruído ao visitante" },
+  upgrade: { src: "upgrade-board.webp", alt: "Placa-mãe em fase de montagem com processador e slots de expansão expostos", width: 634, height: 950, source: "https://commons.wikimedia.org/wiki/File:Astaroth-_Build_in_Progress.jpg", author: "bwDraco / Wikimedia Commons", license: "https://creativecommons.org/licenses/by-sa/2.0/", licenseName: "CC BY-SA 2.0", note: "Projeto de terceiro (2017), não recomendação de componente" },
+};
+
+function TrackPhoto({ media }: { media: TrackMedia }) {
+  return <figure className="gmx-track-photo">
+    <div className="gmx-track-image"><img src={"/fotos/cinematic-gamer/" + media.src} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" /></div>
+    <figcaption>{media.note} · <a href={media.source} rel="nofollow noopener noreferrer">{media.author}</a> · <a href={media.license} rel="nofollow noopener noreferrer">{media.licenseName}</a>. Redimensionada e comprimida; referência editorial, não atendimento OTI.</figcaption>
+  </figure>;
+}
 
 const symptoms = [
   { label: "FPS cai depois de alguns minutos", area: "CPU · GPU · refrigeração", advice: "Anote o jogo, a configuração gráfica, o momento da queda e se o ruído aumenta. Redução térmica de frequência, gargalos e processos em segundo plano podem ter sintomas parecidos." },
@@ -60,9 +74,9 @@ function GamerHero({entry, onCta}: {entry: PortalEntryContext; onCta: () => void
       </div>
       <a className="gmx-action" {...portalCta(entry)} onClick={onCta}>Iniciar atendimento gamer <span aria-hidden="true">↗</span></a>
       <figure className="gmx-panorama">
-        <picture><source media="(max-width: 600px)" srcSet={heroMobile}/><img src={heroPhoto} alt="Gabinete gamer com lateral transparente iluminada, em exposição de terceiro" width={1280} height={720} loading="eager" decoding="async" fetchPriority="high"/></picture>
+        <picture><source media="(max-width: 600px)" srcSet={heroMobile}/><img src={heroPhoto} alt="Interior iluminado de um computador gamer de terceiro, com placa gráfica, memória e refrigeração líquida" width={950} height={950} loading="eager" decoding="async" fetchPriority="high"/></picture>
         <span className="gmx-frame-label" aria-hidden="true">HARDWARE / INSPEÇÃO / PROJETO</span>
-        <figcaption>Foto: <a href={heroSource} rel="nofollow noopener noreferrer">Prolete / Wikimedia Commons</a> · <a href={heroLicense} rel="nofollow noopener noreferrer">CC0 1.0</a> · gabinete em exposição de terceiro (2018); fotografia editorial, não registro de atendimento OTI.</figcaption>
+        <figcaption>Foto editorial: <a href={heroSource} rel="nofollow noopener noreferrer">Jacek Halicki / Wikimedia Commons</a> · <a href={heroLicense} rel="nofollow noopener noreferrer">CC BY-SA 4.0</a>. PC de terceiro (2025); recorte responsivo e compressão. Não é trabalho OTI.</figcaption>
       </figure>
       </div>
       <nav className="gmx-toc" aria-label="Trilhas para PC Gamer">
@@ -95,11 +109,22 @@ function GamerExperience() {
       <details className="gmx-static-guide"><summary>Consultar todas as situações (guia de leitura)</summary>{symptoms.map(s=><article key={s.label}><h3>{s.label}</h3><p>{s.advice}</p></article>)}</details>
     </section>
     <section className="gmx-tracks" aria-labelledby="gmx-track-title"><div className="gmx-section-head"><span>02 / OFÍCIO</span><h2 id="gmx-track-title">Cinco caminhos. Um plano sob medida.</h2><p>Da primeira montagem à investigação de falhas. Escolha a etapa que faz sentido para o seu equipamento.</p></div>
-      {tracks.map((t,i)=><article className="gmx-track" key={t.id} id={"gmx-"+t.id}><span className="gmx-track-index" aria-hidden="true">0{i+1}</span><div><p className="gmx-technical-label">{t.name}</p><h3>{t.title}</h3><p>{t.description}</p><Action id={t.id} label={t.action}/></div></article>)}
+      {tracks.map((t,i)=> {
+        const media = trackMedia[t.id];
+        return <article className={"gmx-track" + (media ? " gmx-track--photo gmx-track--" + t.id : "")} key={t.id} id={"gmx-"+t.id}>
+          <span className="gmx-track-index" aria-hidden="true">0{i+1}</span>
+          {media && <TrackPhoto media={media}/>}
+          <div className="gmx-track-copy"><p className="gmx-technical-label">{t.name}</p><h3>{t.title}</h3><p>{t.description}</p><Action id={t.id} label={t.action}/></div>
+        </article>;
+      })}
     </section>
     <section className="gmx-thermal" aria-labelledby="gmx-thermal-title">
       <div className="gmx-section-head"><span>03 / TÉRMICA</span><h2 id="gmx-thermal-title">A temperatura conta uma história.</h2></div>
       <div className="gmx-thermal-grid"><div className="gmx-thermal-media">
+        <figure className="gmx-detail-photo gmx-gpu-thermal">
+          <img src="/fotos/cinematic-gamer/gpu-thermal.webp" alt="Dissipador de GPU com base metálica, área de pasta térmica e pads, tubos de cobre e aletas" width={499} height={750} loading="lazy" decoding="async"/>
+          <figcaption>Dissipador de GPU · <a href="https://commons.wikimedia.org/wiki/File:GPU_and_VRAM_Cooler.jpg" rel="nofollow noopener noreferrer">Nick Stathas / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener noreferrer">CC BY-SA 4.0</a> · fotografia editorial (2015), sem medição nem recomendação de produto; redimensionada e comprimida.</figcaption>
+        </figure>
         <figure className="gmx-detail-photo gmx-cooler-photo">
           <img src="/fotos/cinematic-gamer/thermal-interface.webp" alt="Base de cooler original com interface térmica pré-aplicada e aletas do dissipador" width={779} height={720} loading="lazy" decoding="async"/>
           <figcaption>Interface térmica de cooler original · <a href="https://commons.wikimedia.org/wiki/File:Thermal_Paste_9648.jpg" rel="nofollow noopener noreferrer">Ashley Pomeroy / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow noopener noreferrer">CC BY 4.0</a> · redimensionada e comprimida; ilustração fotográfica, não medição nem produto recomendado.</figcaption>
