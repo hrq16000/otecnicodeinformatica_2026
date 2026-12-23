@@ -454,6 +454,22 @@
     }
   }
 }
+/* On desktop, the headline uses the editorial panorama's full measure.
+   Keep the offer and its primary action in the first scene, without
+   compressing the tablet/mobile composition or hiding any copy. */
+@media (min-width: 781px) {
+  .gmx-hero-inner {
+    padding-top: clamp(30px, 3.2vw, 46px);
+  }
+  .gmx-hero h1 {
+    max-width: 100%;
+    font-size: clamp(3.3rem, 6.2vw, 5.875rem);
+    line-height: 1;
+  }
+  .gmx-hero-strip {
+    margin: 1.25rem 0;
+  }
+}
 @media (max-width: 780px) {
   .gmx-hero-strip,
   .gmx-lab-grid,
