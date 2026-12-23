@@ -24,6 +24,7 @@ export function resolveTriagePreset(pathname: string): TriagePreset | null {
   return {
     ...hint,
     ...(hint.symptom && !symptomOk ? { symptom: undefined } : {}),
+    ...(hint.tipo && (eq?.id !== "pc" || !eq.identityFields.find(f => f.id === "tipo")?.options?.some(o => o.value === hint.tipo)) ? { tipo: undefined } : {}),
     ...(hint.namedDevice && (eq?.id !== "outro" || !eq.identityFields.some(f => f.id === "equip-nome")) ? { namedDevice: undefined } : {}),
     ...(hint.businessIntent && !BUSINESS_FIELDS.intent.options?.some(o => o.value === hint.businessIntent) ? { businessIntent: undefined } : {}),
     ...(hint.businessImpact && !BUSINESS_FIELDS.impact.options?.some(o => o.value === hint.businessImpact) ? { businessImpact: undefined } : {}),

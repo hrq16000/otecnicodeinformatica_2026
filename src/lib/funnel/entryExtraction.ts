@@ -35,7 +35,11 @@ const deviceRules: [EquipmentId, RegExp][] = [
   ["som", /\b(receiver|amplificador|soundbar|aparelho de som|home theater)\b/],
   ["videogame", /\b(videogame|playstation|xbox|nintendo switch|console)\b/],
 ];
+// An explicit cleaning request is a service objective, not a thermal diagnosis.
+const CLEANING_REQUEST = /(?:^|\b(?:quero|preciso|gostaria|agendar|solicitar|contratar|orcamento|fazer)\s+(?:(?:de|para|agendar|solicitar|contratar|fazer|uma?|a|o)\s+){0,4})(?:limpeza interna|troca (?:de|da) pasta termica|trocar (?:a )?pasta termica)\b/;
+const DESKTOP_TYPE = /\b(?:desktop|pc convencional|computador convencional)\b/;
 const pcSymptoms: [string, RegExp][] = [
+  ["limpeza-interna", CLEANING_REQUEST],
   ["nao-liga-placa", /\b(nao liga|nao inicia|nao inicializa|nao da sinal de energia|sem sinal de energia|sem boot|tela preta|sem video|sem imagem|sem sinal de video|nao (?:da|apresenta|mostra|exibe|aparece) (?:imagem|video)|cheiro de queimado)\b/],
   ["virus-lentidao", /\b(lentidao|lent[oa]s?|virus|malware|engasga|engasgando|congelando|travando|travou|travam|congelou|demora muito)\b/],
   ["windows-sistema", /\b(tela azul|formatar|formatacao|erro no sistema|windows com erro|linux com erro|erro no windows|erro no linux|windows (?:fica )?(?:reinicia|reiniciando|reiniciou)|instalar (?:o )?(?:windows|linux|ubuntu|macos|sistema operacional))\b/],
@@ -47,7 +51,7 @@ const pcSymptoms: [string, RegExp][] = [
   ["trocar-componente", /\b(?:trocar|substituir) (?:o |a )?(?:hd|ssd|ram|memoria(?: ram)?|fonte|componente)\b|\binstalar (?:o |a )?(?:hd|ssd|memoria|fonte|componente)\b/],
   ["rede-wifi", /\b(?:wifi|wi fi|conexao|rede)\b/],
   ["tela-teclado-bateria", /\b(tela (?:quebrada|trincada|rachada)|teclado|bateria|nao carrega|nao esta carregando|sem carga)\b/],
-  ["outro", /\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|limpeza interna|manutencao preventiva|(?:hd|ssd|disco|armazenamento) (?:nao reconhece|nao reconhecido|nao detectado|com falha|falhando|sumiu|corrompido))\b/],
+  ["outro", /\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|manutencao preventiva|(?:hd|ssd|disco|armazenamento) (?:nao reconhece|nao reconhecido|nao detectado|com falha|falhando|sumiu|corrompido))\b/],
 ];
 const deviceSymptoms: Partial<Record<EquipmentId, [string, RegExp][]>> = {
   rede: [["wifi-instavel", /\b(?:cai|caindo|falha|falhando|instavel|instabilidade|desconecta|nao conecta|sem conexao|sem acesso)\b/]],
@@ -173,7 +177,7 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
     else if (local.confidence > 0 || data.symptom !== "outro") data.urgencia = "media";
   }
   if (equipment === "pc") {
-    data.tipo = match(text, [["notebook", /\b(?:notebooks?|note|laptop)\b/], ["desktop", /\bdesktop\b/], ["all-in-one", /\ball in one\b/]]);
+    data.tipo = match(text, [["notebook", /\b(?:notebooks?|note|laptop)\b/], ["desktop", DESKTOP_TYPE], ["all-in-one", /\ball in one\b/]]);
     const intermittent = /\b(?:as vezes|volta a ligar|liga e desliga|liga mas desliga)\b/.test(text);
     const noPower = /\b(?:nao liga|nao da sinal de energia|sem sinal de energia)\b/.test(text) && !/\bnao liga (?:a )?(?:tela|monitor)\b/.test(text);
     const powered = /\b(?:liga|ligado|acende)\b/.test(text) && !noPower;
@@ -190,8 +194,10 @@ export function extractExplicitTechnical(description: string, knownEquipment?: s
     if (data.symptom === "windows-sistema" &&
       /\b(?:formatar|formatacao|instalar (?:o )?(?:windows|linux|ubuntu|macos|sistema operacional))\b/.test(text))
       data.servicoSlug = "formatacao";
+    if (data.symptom === "limpeza-interna")
+      data.servicoSlug = data.tipo === "notebook" ? "manutencao-de-notebook" : "manutencao-de-computador";
     if (data.symptom === "outro") {
-      if (/\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|limpeza interna|manutencao preventiva)\b/.test(text))
+      if (/\b(?:superaquece|superaquecimento|superaquecendo|esquenta|esquentando|muito quente|manutencao preventiva)\b/.test(text))
         data.servicoSlug = data.tipo === "notebook" ? "manutencao-de-notebook" : "manutencao-de-computador";
       // A storage failure describes a symptom, not proof of failure or a recovery request.
     }
@@ -353,7 +359,7 @@ export function resolveEntry(
     const namedCount = NAMED_OTHER_DEVICES.filter(name => new RegExp(`\\b${name}\\b`).test(activeText)).length;
     const distinctNamed = Boolean(named && evidence.rawDevices.length &&
       /\b(?:e (?:meu|minha|outro|outra)|tambem|alem de)\b/.test(activeText));
-    const computerTypes = matchesFor(activeText, [["notebook", /\b(?:notebooks?|note|laptop)\b/], ["desktop", /\bdesktop\b/]]);
+    const computerTypes = matchesFor(activeText, [["notebook", /\b(?:notebooks?|note|laptop)\b/], ["desktop", DESKTOP_TYPE]]);
     const deviceCount = new Set(evidence.rawDevices).size + Number(distinctNamed || computerTypes.length > 1) + (namedCount > 1 && !evidence.rawDevices.length ? namedCount : 0);
     const equipment = pick("equipment", v => EQUIPMENTS.some(eq => eq.id === v), "equipment",
       c => deviceCount <= 1 || c.source === "confirmed") as EquipmentId | undefined;
