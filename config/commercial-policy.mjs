@@ -160,6 +160,73 @@ export const commercialConfig = Object.freeze({
     printer3dMinimumValue: 500,
     printer3dMinimumLabel: "R$ 500,00",
   },
+  electronicSecurity: Object.freeze({
+    cameraWifiInternal: Object.freeze({
+      id: "camera-wifi-interna",
+      priceValue: 597.99,
+      priceLabel: money(597.99),
+    }),
+    cameraWifiExternal: Object.freeze({
+      id: "camera-wifi-externa",
+      priceValue: 797.99,
+      priceLabel: money(797.99),
+    }),
+    kit2Cameras: Object.freeze({
+      id: "kit-2-cameras",
+      priceValue: 1297.99,
+      priceLabel: money(1297.99),
+    }),
+    kit4CamerasFullHd: Object.freeze({
+      id: "kit-4-cameras-full-hd",
+      priceValue: 1897.99,
+      priceLabel: money(1897.99),
+    }),
+    kit8Cameras: Object.freeze({
+      id: "kit-8-cameras",
+      priceValue: 3297.99,
+      priceLabel: money(3297.99),
+    }),
+    kit16Cameras: Object.freeze({
+      id: "kit-16-cameras",
+      priceValue: 5997.99,
+      priceLabel: money(5997.99),
+    }),
+    cftvDiagnosis: Object.freeze({
+      id: "diagnostico-cftv",
+      priceValue: 149.99,
+      priceLabel: money(149.99),
+    }),
+    remoteAccessSetup: Object.freeze({
+      id: "configuracao-acesso-remoto",
+      priceValue: 149.99,
+      priceLabel: money(149.99),
+    }),
+    internalCameraInstallation: Object.freeze({
+      id: "instalacao-camera-interna",
+      priceValue: 199.99,
+      priceLabel: money(199.99),
+    }),
+    externalCameraInstallation: Object.freeze({
+      id: "instalacao-camera-externa",
+      priceValue: 299.99,
+      priceLabel: money(299.99),
+    }),
+    reviewUpTo4Cameras: Object.freeze({
+      id: "revisao-ate-4-cameras",
+      priceValue: 297.99,
+      priceLabel: money(297.99),
+    }),
+    reviewUpTo8Cameras: Object.freeze({
+      id: "revisao-ate-8-cameras",
+      priceValue: 497.99,
+      priceLabel: money(497.99),
+    }),
+    reviewUpTo16Cameras: Object.freeze({
+      id: "revisao-ate-16-cameras",
+      priceValue: 897.99,
+      priceLabel: money(897.99),
+    }),
+  }),
   networkServiceFromLabel: "R$ 169",
   pricingDisclaimer:
     "Os valores anunciados aplicam-se somente ao escopo, horário e aos limites descritos. Urgência, distância, deslocamento e logística de coleta e entrega influenciam o orçamento. Deslocamento excedente, peças, componentes, licenças, materiais e serviços adicionais são informados e aprovados antes da execução.",
