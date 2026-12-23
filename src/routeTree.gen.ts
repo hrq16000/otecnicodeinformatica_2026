@@ -23,7 +23,6 @@ import { Route as AvaliarRouteImport } from './routes/avaliar'
 import { Route as BairrosRouteImport } from './routes/bairros'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CftvRouteImport } from './routes/cftv'
-import { Route as SegurancaEletronicaRouteImport } from './routes/seguranca-eletronica'
 import { Route as ColetaEEntregaRouteImport } from './routes/coleta-e-entrega'
 import { Route as ColetaFormularioRouteImport } from './routes/coleta-formulario'
 import { Route as ComoAvaliarRouteImport } from './routes/como-avaliar'
@@ -73,6 +72,7 @@ import { Route as ProcedimentosPlacaRouteImport } from './routes/procedimentos-p
 import { Route as ProfissionaisRouteImport } from './routes/profissionais'
 import { Route as QuandoNaoCompensaRouteImport } from './routes/quando-nao-compensa'
 import { Route as SegurancaDosDadosRouteImport } from './routes/seguranca-dos-dados'
+import { Route as SegurancaEletronicaRouteImport } from './routes/seguranca-eletronica'
 import { Route as SejaParceiroRouteImport } from './routes/seja-parceiro'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -422,9 +422,9 @@ import { Route as ServicosConsertoMonitorRouteImport } from './routes/servicos_.
 import { Route as ServicosConsertoPlacaRouteImport } from './routes/servicos_.conserto-placa'
 import { Route as ServicosConsertoTvRouteImport } from './routes/servicos_.conserto-tv'
 import { Route as ServicosFormatacaoRouteImport } from './routes/servicos_.formatacao'
-import { Route as ServicosManutencaoDeComputadorRouteImport } from './routes/servicos_.manutencao-de-computador'
 import { Route as ServicosLimpezaInternaComputadorRouteImport } from './routes/servicos_.limpeza-interna-computador'
 import { Route as ServicosLimpezaInternaNotebookRouteImport } from './routes/servicos_.limpeza-interna-notebook'
+import { Route as ServicosManutencaoDeComputadorRouteImport } from './routes/servicos_.manutencao-de-computador'
 import { Route as ServicosManutencaoDeNotebookRouteImport } from './routes/servicos_.manutencao-de-notebook'
 import { Route as ServicosManutencaoPreventivaEmpresasRouteImport } from './routes/servicos_.manutencao-preventiva-empresas'
 import { Route as ServicosManutencaoTvRouteImport } from './routes/servicos_.manutencao-tv'
@@ -577,11 +577,6 @@ const BlogRoute = BlogRouteImport.update({
 const CftvRoute = CftvRouteImport.update({
   id: '/cftv',
   path: '/cftv',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SegurancaEletronicaRoute = SegurancaEletronicaRouteImport.update({
-  id: '/seguranca-eletronica',
-  path: '/seguranca-eletronica',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ColetaEEntregaRoute = ColetaEEntregaRouteImport.update({
@@ -831,6 +826,11 @@ const QuandoNaoCompensaRoute = QuandoNaoCompensaRouteImport.update({
 const SegurancaDosDadosRoute = SegurancaDosDadosRouteImport.update({
   id: '/seguranca-dos-dados',
   path: '/seguranca-dos-dados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SegurancaEletronicaRoute = SegurancaEletronicaRouteImport.update({
+  id: '/seguranca-eletronica',
+  path: '/seguranca-eletronica',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SejaParceiroRoute = SejaParceiroRouteImport.update({
@@ -2674,12 +2674,6 @@ const ServicosFormatacaoRoute = ServicosFormatacaoRouteImport.update({
   path: '/servicos/formatacao',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicosManutencaoDeComputadorRoute =
-  ServicosManutencaoDeComputadorRouteImport.update({
-    id: '/servicos_/manutencao-de-computador',
-    path: '/servicos/manutencao-de-computador',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ServicosLimpezaInternaComputadorRoute =
   ServicosLimpezaInternaComputadorRouteImport.update({
     id: '/servicos_/limpeza-interna-computador',
@@ -2690,6 +2684,12 @@ const ServicosLimpezaInternaNotebookRoute =
   ServicosLimpezaInternaNotebookRouteImport.update({
     id: '/servicos_/limpeza-interna-notebook',
     path: '/servicos/limpeza-interna-notebook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicosManutencaoDeComputadorRoute =
+  ServicosManutencaoDeComputadorRouteImport.update({
+    id: '/servicos_/manutencao-de-computador',
+    path: '/servicos/manutencao-de-computador',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ServicosManutencaoDeNotebookRoute =
@@ -3176,7 +3176,6 @@ export interface FileRoutesByFullPath {
   '/bairros': typeof BairrosRoute
   '/blog': typeof BlogRoute
   '/cftv': typeof CftvRoute
-  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/coleta-e-entrega': typeof ColetaEEntregaRoute
   '/coleta-formulario': typeof ColetaFormularioRoute
   '/como-avaliar': typeof ComoAvaliarRoute
@@ -3226,6 +3225,7 @@ export interface FileRoutesByFullPath {
   '/profissionais': typeof ProfissionaisRoute
   '/quando-nao-compensa': typeof QuandoNaoCompensaRoute
   '/seguranca-dos-dados': typeof SegurancaDosDadosRoute
+  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/seja-parceiro': typeof SejaParceiroRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -3575,9 +3575,9 @@ export interface FileRoutesByFullPath {
   '/servicos/conserto-placa': typeof ServicosConsertoPlacaRoute
   '/servicos/conserto-tv': typeof ServicosConsertoTvRoute
   '/servicos/formatacao': typeof ServicosFormatacaoRoute
-  '/servicos/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
   '/servicos/limpeza-interna-computador': typeof ServicosLimpezaInternaComputadorRoute
   '/servicos/limpeza-interna-notebook': typeof ServicosLimpezaInternaNotebookRoute
+  '/servicos/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
   '/servicos/manutencao-de-notebook': typeof ServicosManutencaoDeNotebookRoute
   '/servicos/manutencao-preventiva-empresas': typeof ServicosManutencaoPreventivaEmpresasRoute
   '/servicos/manutencao-tv': typeof ServicosManutencaoTvRoute
@@ -3675,7 +3675,6 @@ export interface FileRoutesByTo {
   '/bairros': typeof BairrosRoute
   '/blog': typeof BlogRoute
   '/cftv': typeof CftvRoute
-  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/coleta-e-entrega': typeof ColetaEEntregaRoute
   '/coleta-formulario': typeof ColetaFormularioRoute
   '/como-avaliar': typeof ComoAvaliarRoute
@@ -3725,6 +3724,7 @@ export interface FileRoutesByTo {
   '/profissionais': typeof ProfissionaisRoute
   '/quando-nao-compensa': typeof QuandoNaoCompensaRoute
   '/seguranca-dos-dados': typeof SegurancaDosDadosRoute
+  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/seja-parceiro': typeof SejaParceiroRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -4074,9 +4074,9 @@ export interface FileRoutesByTo {
   '/servicos/conserto-placa': typeof ServicosConsertoPlacaRoute
   '/servicos/conserto-tv': typeof ServicosConsertoTvRoute
   '/servicos/formatacao': typeof ServicosFormatacaoRoute
-  '/servicos/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
   '/servicos/limpeza-interna-computador': typeof ServicosLimpezaInternaComputadorRoute
   '/servicos/limpeza-interna-notebook': typeof ServicosLimpezaInternaNotebookRoute
+  '/servicos/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
   '/servicos/manutencao-de-notebook': typeof ServicosManutencaoDeNotebookRoute
   '/servicos/manutencao-preventiva-empresas': typeof ServicosManutencaoPreventivaEmpresasRoute
   '/servicos/manutencao-tv': typeof ServicosManutencaoTvRoute
@@ -4175,7 +4175,6 @@ export interface FileRoutesById {
   '/bairros': typeof BairrosRoute
   '/blog': typeof BlogRoute
   '/cftv': typeof CftvRoute
-  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/coleta-e-entrega': typeof ColetaEEntregaRoute
   '/coleta-formulario': typeof ColetaFormularioRoute
   '/como-avaliar': typeof ComoAvaliarRoute
@@ -4225,6 +4224,7 @@ export interface FileRoutesById {
   '/profissionais': typeof ProfissionaisRoute
   '/quando-nao-compensa': typeof QuandoNaoCompensaRoute
   '/seguranca-dos-dados': typeof SegurancaDosDadosRoute
+  '/seguranca-eletronica': typeof SegurancaEletronicaRoute
   '/seja-parceiro': typeof SejaParceiroRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -4574,9 +4574,9 @@ export interface FileRoutesById {
   '/servicos_/conserto-placa': typeof ServicosConsertoPlacaRoute
   '/servicos_/conserto-tv': typeof ServicosConsertoTvRoute
   '/servicos_/formatacao': typeof ServicosFormatacaoRoute
-  '/servicos_/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
   '/servicos_/limpeza-interna-computador': typeof ServicosLimpezaInternaComputadorRoute
   '/servicos_/limpeza-interna-notebook': typeof ServicosLimpezaInternaNotebookRoute
+  '/servicos_/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
   '/servicos_/manutencao-de-notebook': typeof ServicosManutencaoDeNotebookRoute
   '/servicos_/manutencao-preventiva-empresas': typeof ServicosManutencaoPreventivaEmpresasRoute
   '/servicos_/manutencao-tv': typeof ServicosManutencaoTvRoute
@@ -4725,6 +4725,7 @@ export interface FileRouteTypes {
     | '/profissionais'
     | '/quando-nao-compensa'
     | '/seguranca-dos-dados'
+    | '/seguranca-eletronica'
     | '/seja-parceiro'
     | '/servicos'
     | '/sobre'
@@ -5074,9 +5075,9 @@ export interface FileRouteTypes {
     | '/servicos/conserto-placa'
     | '/servicos/conserto-tv'
     | '/servicos/formatacao'
-    | '/servicos/manutencao-de-computador'
     | '/servicos/limpeza-interna-computador'
     | '/servicos/limpeza-interna-notebook'
+    | '/servicos/manutencao-de-computador'
     | '/servicos/manutencao-de-notebook'
     | '/servicos/manutencao-preventiva-empresas'
     | '/servicos/manutencao-tv'
@@ -5223,6 +5224,7 @@ export interface FileRouteTypes {
     | '/profissionais'
     | '/quando-nao-compensa'
     | '/seguranca-dos-dados'
+    | '/seguranca-eletronica'
     | '/seja-parceiro'
     | '/servicos'
     | '/sobre'
@@ -5572,9 +5574,9 @@ export interface FileRouteTypes {
     | '/servicos/conserto-placa'
     | '/servicos/conserto-tv'
     | '/servicos/formatacao'
-    | '/servicos/manutencao-de-computador'
     | '/servicos/limpeza-interna-computador'
     | '/servicos/limpeza-interna-notebook'
+    | '/servicos/manutencao-de-computador'
     | '/servicos/manutencao-de-notebook'
     | '/servicos/manutencao-preventiva-empresas'
     | '/servicos/manutencao-tv'
@@ -5721,6 +5723,7 @@ export interface FileRouteTypes {
     | '/profissionais'
     | '/quando-nao-compensa'
     | '/seguranca-dos-dados'
+    | '/seguranca-eletronica'
     | '/seja-parceiro'
     | '/servicos'
     | '/sobre'
@@ -6070,9 +6073,9 @@ export interface FileRouteTypes {
     | '/servicos_/conserto-placa'
     | '/servicos_/conserto-tv'
     | '/servicos_/formatacao'
-    | '/servicos_/manutencao-de-computador'
     | '/servicos_/limpeza-interna-computador'
     | '/servicos_/limpeza-interna-notebook'
+    | '/servicos_/manutencao-de-computador'
     | '/servicos_/manutencao-de-notebook'
     | '/servicos_/manutencao-preventiva-empresas'
     | '/servicos_/manutencao-tv'
@@ -6171,7 +6174,6 @@ export interface RootRouteChildren {
   BairrosRoute: typeof BairrosRoute
   BlogRoute: typeof BlogRoute
   CftvRoute: typeof CftvRoute
-  SegurancaEletronicaRoute: typeof SegurancaEletronicaRoute
   ColetaEEntregaRoute: typeof ColetaEEntregaRoute
   ColetaFormularioRoute: typeof ColetaFormularioRoute
   ComoAvaliarRoute: typeof ComoAvaliarRoute
@@ -6221,6 +6223,7 @@ export interface RootRouteChildren {
   ProfissionaisRoute: typeof ProfissionaisRoute
   QuandoNaoCompensaRoute: typeof QuandoNaoCompensaRoute
   SegurancaDosDadosRoute: typeof SegurancaDosDadosRoute
+  SegurancaEletronicaRoute: typeof SegurancaEletronicaRoute
   SejaParceiroRoute: typeof SejaParceiroRoute
   ServicosRoute: typeof ServicosRoute
   SobreRoute: typeof SobreRoute
@@ -6570,9 +6573,9 @@ export interface RootRouteChildren {
   ServicosConsertoPlacaRoute: typeof ServicosConsertoPlacaRoute
   ServicosConsertoTvRoute: typeof ServicosConsertoTvRoute
   ServicosFormatacaoRoute: typeof ServicosFormatacaoRoute
-  ServicosManutencaoDeComputadorRoute: typeof ServicosManutencaoDeComputadorRoute
   ServicosLimpezaInternaComputadorRoute: typeof ServicosLimpezaInternaComputadorRoute
   ServicosLimpezaInternaNotebookRoute: typeof ServicosLimpezaInternaNotebookRoute
+  ServicosManutencaoDeComputadorRoute: typeof ServicosManutencaoDeComputadorRoute
   ServicosManutencaoDeNotebookRoute: typeof ServicosManutencaoDeNotebookRoute
   ServicosManutencaoPreventivaEmpresasRoute: typeof ServicosManutencaoPreventivaEmpresasRoute
   ServicosManutencaoTvRoute: typeof ServicosManutencaoTvRoute
@@ -6754,13 +6757,6 @@ declare module '@tanstack/react-router' {
       path: '/cftv'
       fullPath: '/cftv'
       preLoaderRoute: typeof CftvRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seguranca-eletronica': {
-      id: '/seguranca-eletronica'
-      path: '/seguranca-eletronica'
-      fullPath: '/seguranca-eletronica'
-      preLoaderRoute: typeof SegurancaEletronicaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coleta-e-entrega': {
@@ -7104,6 +7100,13 @@ declare module '@tanstack/react-router' {
       path: '/seguranca-dos-dados'
       fullPath: '/seguranca-dos-dados'
       preLoaderRoute: typeof SegurancaDosDadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seguranca-eletronica': {
+      id: '/seguranca-eletronica'
+      path: '/seguranca-eletronica'
+      fullPath: '/seguranca-eletronica'
+      preLoaderRoute: typeof SegurancaEletronicaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/seja-parceiro': {
@@ -9549,13 +9552,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicosFormatacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/servicos_/manutencao-de-computador': {
-      id: '/servicos_/manutencao-de-computador'
-      path: '/servicos/manutencao-de-computador'
-      fullPath: '/servicos/manutencao-de-computador'
-      preLoaderRoute: typeof ServicosManutencaoDeComputadorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/servicos_/limpeza-interna-computador': {
       id: '/servicos_/limpeza-interna-computador'
       path: '/servicos/limpeza-interna-computador'
@@ -9568,6 +9564,13 @@ declare module '@tanstack/react-router' {
       path: '/servicos/limpeza-interna-notebook'
       fullPath: '/servicos/limpeza-interna-notebook'
       preLoaderRoute: typeof ServicosLimpezaInternaNotebookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicos_/manutencao-de-computador': {
+      id: '/servicos_/manutencao-de-computador'
+      path: '/servicos/manutencao-de-computador'
+      fullPath: '/servicos/manutencao-de-computador'
+      preLoaderRoute: typeof ServicosManutencaoDeComputadorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servicos_/manutencao-de-notebook': {
@@ -10156,7 +10159,6 @@ const rootRouteChildren: RootRouteChildren = {
   BairrosRoute: BairrosRoute,
   BlogRoute: BlogRoute,
   CftvRoute: CftvRoute,
-  SegurancaEletronicaRoute: SegurancaEletronicaRoute,
   ColetaEEntregaRoute: ColetaEEntregaRoute,
   ColetaFormularioRoute: ColetaFormularioRoute,
   ComoAvaliarRoute: ComoAvaliarRoute,
@@ -10206,6 +10208,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfissionaisRoute: ProfissionaisRoute,
   QuandoNaoCompensaRoute: QuandoNaoCompensaRoute,
   SegurancaDosDadosRoute: SegurancaDosDadosRoute,
+  SegurancaEletronicaRoute: SegurancaEletronicaRoute,
   SejaParceiroRoute: SejaParceiroRoute,
   ServicosRoute: ServicosRoute,
   SobreRoute: SobreRoute,
@@ -10561,9 +10564,9 @@ const rootRouteChildren: RootRouteChildren = {
   ServicosConsertoPlacaRoute: ServicosConsertoPlacaRoute,
   ServicosConsertoTvRoute: ServicosConsertoTvRoute,
   ServicosFormatacaoRoute: ServicosFormatacaoRoute,
-  ServicosManutencaoDeComputadorRoute: ServicosManutencaoDeComputadorRoute,
   ServicosLimpezaInternaComputadorRoute: ServicosLimpezaInternaComputadorRoute,
   ServicosLimpezaInternaNotebookRoute: ServicosLimpezaInternaNotebookRoute,
+  ServicosManutencaoDeComputadorRoute: ServicosManutencaoDeComputadorRoute,
   ServicosManutencaoDeNotebookRoute: ServicosManutencaoDeNotebookRoute,
   ServicosManutencaoPreventivaEmpresasRoute:
     ServicosManutencaoPreventivaEmpresasRoute,
