@@ -106,7 +106,7 @@ export default function GamerExperiencePage() {
   const local = SERVICOS_LOCAL["pc-gamer"];
   return <ServicoCore slug="pc-gamer" pageOverrides={{
     metaTitle: "PC Gamer em Curitiba | Montagem, manutenção e upgrade",
-    metaDescription: "Assistência PC Gamer em Curitiba: montagem, diagnóstico de FPS e temperatura, limpeza, reparo de pinos/socket e upgrade. Avalie compatibilidade e orçamento antes de trocar peças.",
+    metaDescription: "PC Gamer em Curitiba: montagem, manutenção, limpeza, FPS baixo, temperatura, reparo de pinos e upgrade com avaliação antes de trocar peças.",
     serviceName: title,
     serviceDescription: "Montagem, diagnóstico, manutenção, limpeza, avaliação de reparos de hardware e upgrade de PC Gamer em Curitiba e região. Escopo, materiais e modalidade aprovados após avaliação.",
     h1: "PC Gamer em Curitiba. Performance sob controle.",
