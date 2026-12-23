@@ -81,6 +81,10 @@ export interface ServicoLandingData {
   precoNota?: string;
   /** Bloco extra opcional renderizado antes da FAQ */
   extra?: ReactNode;
+  /** Slots autorais opt-in; todas as outras rotas mantêm o layout original. */
+  customHero?: (entry: PortalEntryContext, onCta: () => void) => ReactNode;
+  beforeContent?: ReactNode;
+  ogImage?: string;
   /** Rodada 3P (piloto visual) — resumo objetivo exibido logo abaixo do hero */
   resumo?: { label: string; value: string }[];
   /** Rodada 3P (piloto visual) — sumário "Nesta página" */
@@ -252,6 +256,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
         title={data.metaTitle}
         description={data.metaDescription}
         path={`/servicos/${data.path}`}
+        ogImage={data.ogImage}
         breadcrumbs={[
           { name: "Início", path: "/" },
           { name: "Serviços", path: "/servicos" },
@@ -263,6 +268,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
         description={data.serviceDescription}
         path={`/servicos/${data.path}`}
         priceFrom={offerPrice}
+        primaryImageUrl={data.ogImage}
         faqs={data.faqs}
         dateModified={data.dateModified}
       />
@@ -279,7 +285,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
             : undefined
       }>
       {/* Hero — identidade "centro técnico local premium", sem partículas/glow */}
-      <section className={`commercial-hero ${data.path === "redes-e-wifi" ? "commercial-hero--redes " : ""}relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white`}>
+      {data.customHero ? data.customHero(heroEntry, handleCtaAt("hero")) : <section className={`commercial-hero ${data.path === "redes-e-wifi" ? "commercial-hero--redes " : ""}relative overflow-hidden bg-[hsl(var(--hero-bg))] text-white`}>
         <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--hero-bg))] via-[hsl(205_55%_16%)] to-[hsl(var(--hero-bg-end))]" />
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -342,7 +348,8 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
             </p>
           </div>
         </div>
-      </section>
+      </section>}
+      {data.beforeContent}
 
       {/* Rodada 3S — contexto B2B logo abaixo do hero (só variante empresarial) */}
       {isEmpresarial && (

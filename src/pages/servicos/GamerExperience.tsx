@@ -1,0 +1,123 @@
+import { useState } from "react";
+import { ConversationalEntry } from "@/components/ConversationalEntry";
+import { portalComposerProps } from "@/components/commercial/portalComposerProps";
+import { createPortalEntry, portalCta, type PortalEntryContext } from "@/components/commercial/portalEntryContext";
+import { commercialConfig } from "@/lib/config/commercial";
+import { SITE_BASE_URL } from "@/lib/siteConfig";
+import { SERVICOS_CORE } from "@/lib/servicosCore";
+import { SERVICOS_LOCAL } from "@/lib/servicosLocal";
+import { IMAGES } from "@/lib/images";
+import { creditFor } from "@/lib/imageCredits";
+import ServicoCore from "./ServicoCore";
+import "./gamer-experience.css";
+
+const path = "/servicos/pc-gamer";
+const title = "PC Gamer: montagem, diagnóstico, manutenção e upgrade em Curitiba";
+const price = commercialConfig.assembly.gamer.priceLabel;
+const heroPhoto = IMAGES.desktopMontado;
+const heroCredit = creditFor(heroPhoto);
+
+const tracks = [
+  { id: "montagem", name: "Montagem", title: "Monte para o jogo que você quer jogar", description: "Orçamento por componente e finalidade: resolução, jogos, streaming ou criação. Conferimos plataforma, compatibilidade, potência da fonte, espaço do gabinete e refrigeração antes de fechar a configuração.", action: "Planejar montagem gamer" },
+  { id: "diagnostico", name: "Diagnóstico", title: "O desempenho caiu? Investigue a causa", description: "FPS baixo, stutter, reinicialização, tela preta e artefatos pedem medições distintas. Compare o uso, a temperatura, a memória, o armazenamento e a alimentação antes de substituir peças.", action: "Investigar perda de desempenho" },
+  { id: "manutencao", name: "Manutenção", title: "Revisão térmica e limpeza do conjunto", description: "Inspeção de filtros, ventoinhas, dissipadores, fluxo de ar e composto térmico adequado. Pads e sistemas líquidos dependem do modelo e da condição observada; itens extras só entram com autorização.", action: "Solicitar manutenção gamer" },
+  { id: "reparo", name: "Reparo", title: "Reparos sensíveis exigem diagnóstico", description: "Pinos de processador ou contatos de soquete empenados, encaixes comprometidos, falhas de alimentação e componentes suspeitos: avaliação de viabilidade e risco antes de qualquer tentativa. Não energize o equipamento com dano físico aparente.", action: "Avaliar reparo de hardware" },
+  { id: "upgrade", name: "Upgrade", title: "Planeje o próximo salto, não uma troca por palpite", description: "CPU, GPU, memória, SSD, fonte e refrigeração são analisados como conjunto. Compare custo e benefício por aplicação, compatibilidade, estabilidade e capacidade da plataforma.", action: "Planejar upgrade do PC Gamer" },
+] as const;
+
+const symptoms = [
+  { label: "FPS cai depois de alguns minutos", area: "CPU · GPU · refrigeração", advice: "Anote o jogo, a configuração gráfica, o momento da queda e se o ruído aumenta. Redução térmica de frequência, gargalos e processos em segundo plano podem ter sintomas parecidos." },
+  { label: "Desliga ou reinicia durante jogos", area: "Fonte · temperatura · alimentação", advice: "Informe se apenas a imagem some ou todo o PC desliga. A alimentação e o limite térmico precisam ser diferenciados. Interrompa testes se houver cheiro de queimado, estalos ou dano aparente." },
+  { label: "Tela preta, sem vídeo ou artefatos", area: "GPU · memória · conexão de vídeo", advice: "Observe se o defeito aparece antes do Windows, em qual monitor e depois de qual mudança. Verificações de vídeo, alimentação e memória são diferentes de uma simples limpeza." },
+  { label: "Ruído alto ou aquecimento", area: "Ventoinhas · filtro · dissipadores", advice: "Descreva se o ruído começa em repouso ou sob carga e o ambiente de instalação. Não remova dissipadores ou altere tensões para tentar compensar a temperatura." },
+  { label: "Pino torto ou encaixe danificado", area: "CPU · socket · placa-mãe", advice: "Não force o encaixe, não energize e não tente corrigir contatos por pressão ou ferramentas improvisadas. A inspeção define se a intervenção é viável e qual o risco de perda da peça." },
+  { label: "Quero um projeto novo", area: "Plataforma · memória · GPU · fonte", advice: "Informe jogos, resolução, aplicações de edição ou streaming, orçamento e peças que já possui. Uma proposta equilibrada avalia o conjunto, não um componente isolado." },
+] as const;
+
+const extraFaqs = [
+  { question: "Quanto custa montagem, manutenção ou limpeza de PC Gamer em Curitiba?", answer: "Os três serviços têm referência a partir de " + price + " conforme a oferta gamer. O diagnóstico inicial segue a política comercial vigente; peças, pads, reparos, deslocamento e outras etapas dependem de avaliação e aprovação prévia. Não é o preço de um computador completo." },
+  { question: "Vocês avaliam pino torto de processador ou contato danificado no soquete?", answer: "Sim, a avaliação identifica o tipo de dano, a compatibilidade e a viabilidade de reparo. Não é possível garantir recuperação de dano físico sem inspeção. Não force a montagem nem energize a máquina quando houver pinos ou contatos visivelmente danificados." },
+  { question: "Qual pasta térmica utilizar e quanto tempo ela dura?", answer: "Preferimos composto térmico premium, adequado ao componente e ao fabricante. A durabilidade depende do produto, armazenamento, aplicação, temperaturas e uso. A marca, especificação, cobertura e garantia do insumo e do serviço devem ser confirmadas na proposta; não existe prazo universal." },
+  { question: "Posso solicitar somente revisão do sistema de refrigeração?", answer: "Sim, informe gabinete, tipo de cooler, ventoinhas, temperaturas observadas e sintomas. Dependendo do modelo, examinamos fluxo de ar, dissipadores, filtros e a compatibilidade dos materiais térmicos. Reparo ou substituição de peças requer avaliação separada." },
+  { question: "Como saber o que trocar primeiro em um PC Gamer?", answer: "A finalidade e o diagnóstico determinam a prioridade. Avaliamos carga de CPU e GPU, memória, armazenamento, capacidade da fonte, suporte da plataforma e refrigeração. Não prometemos FPS adicional antes de medir o equipamento." },
+];
+
+function gamerEntry(id: string, label: string): PortalEntryContext {
+  return createPortalEntry({ surface: "service", route: path, ctaLocation: "pc-gamer_" + id, title: "PC Gamer", serviceSlug: "pc-gamer", intent: "triage", intentLabel: label, coverage: "Curitiba e região", examples: [label, "Quero confirmar equipamento e condições de atendimento"] });
+}
+function Action({id, label}: {id: string; label: string}) {
+  return <a className="gmx-action" {...portalCta(gamerEntry(id, label))}>{label}<span aria-hidden="true"> ↗</span></a>;
+}
+function GamerHero({entry, onCta}: {entry: PortalEntryContext; onCta: () => void}) {
+  return <section className="gmx-hero" aria-labelledby="gmx-title" data-composition="gamer-panoramic-r6">
+    <div className="gmx-hero-inner">
+      <div className="gmx-kicker"><span>OTI / LAB GAMER</span><span>CURITIBA • RMC</span></div>
+      <h1 id="gmx-title">PC Gamer em Curitiba.<br/><strong>Performance sob controle.</strong></h1>
+      <div className="gmx-hero-strip">
+        <p className="tldr" data-speakable>Montagem, diagnóstico, manutenção, limpeza, reparo e upgrade de computadores gamer em Curitiba e região. Descubra o que limita a sua máquina antes de investir em novas peças.</p>
+        <div className="gmx-price"><span>Montagem, manutenção ou limpeza</span><b>A partir de {price}</b><small>Referência de mão de obra gamer; diagnóstico inicial conforme política vigente.</small></div>
+      </div>
+      <a className="gmx-action" {...portalCta(entry)} onClick={onCta}>Iniciar atendimento gamer <span aria-hidden="true">↗</span></a>
+      <figure className="gmx-panorama">
+        <img src={heroPhoto} alt="Fotografia editorial de computador desktop montado" width={600} height={400} loading="eager" decoding="async" fetchPriority="high"/>
+        <span className="gmx-frame-label" aria-hidden="true">HARDWARE / INSPEÇÃO / PROJETO</span>
+        <figcaption>{heroCredit.creditText} · <a href={heroCredit.licenseUrl} rel="nofollow noopener noreferrer">Licença</a> · fotografia editorial, não registro de atendimento.</figcaption>
+      </figure>
+      <nav className="gmx-toc" aria-label="Trilhas para PC Gamer">
+        {tracks.map(t=><a href={"#gmx-"+t.id} key={t.id}>{t.name}</a>)}
+        <a href="#gmx-lab">Sintomas</a><a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </section>;
+}
+function GamerExperience() {
+  const [selected,setSelected] = useState(0);
+  const current = symptoms[selected] ?? symptoms[0];
+  const selectedEntry = gamerEntry("lab", current.label);
+  return <div className="gmx-experience">
+    <section id="gmx-lab" className="gmx-lab" aria-labelledby="gmx-lab-title">
+      <div className="gmx-section-head"><span>01 / TRIAGEM</span><h2 id="gmx-lab-title">O que está acontecendo?</h2><p>Escolha o sintoma. As indicações abaixo são hipóteses para orientar a triagem, nunca um diagnóstico automático.</p></div>
+      <div className="gmx-lab-grid">
+        <fieldset className="gmx-choice"><legend>Sintoma ou intenção</legend>{symptoms.map((s,i)=><label key={s.label}><input type="radio" name="gmx-symptom" checked={selected===i} onChange={()=>setSelected(i)}/><span>{s.label}</span></label>)}</fieldset>
+        <div className="gmx-lab-result">
+          <div className="gmx-layer-scene" aria-hidden="true"><span className="gmx-layer l1">PCIe</span><span className="gmx-layer l2">SOCKET</span><span className="gmx-layer l3">AIRFLOW</span></div>
+          <p className="gmx-technical-label">Mapa de componentes — representação didática</p>
+          <div aria-live="polite"><h3>{current.area}</h3><p>{current.advice}</p></div>
+          <a className="gmx-action" {...portalCta(selectedEntry)}>Continuar com este contexto <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <details className="gmx-static-guide"><summary>Consultar todas as situações (guia de leitura)</summary>{symptoms.map(s=><article key={s.label}><h3>{s.label}</h3><p>{s.advice}</p></article>)}</details>
+    </section>
+    <section className="gmx-tracks" aria-labelledby="gmx-track-title"><div className="gmx-section-head"><span>02 / OFÍCIO</span><h2 id="gmx-track-title">Cinco caminhos. Um plano sob medida.</h2><p>Da primeira montagem à investigação de falhas. Escolha a etapa que faz sentido para o seu equipamento.</p></div>
+      {tracks.map((t,i)=><article className="gmx-track" key={t.id} id={"gmx-"+t.id}><span className="gmx-track-index" aria-hidden="true">0{i+1}</span><div><p className="gmx-technical-label">{t.name}</p><h3>{t.title}</h3><p>{t.description}</p><Action id={t.id} label={t.action}/></div></article>)}
+    </section>
+    <section className="gmx-thermal" aria-labelledby="gmx-thermal-title">
+      <div className="gmx-section-head"><span>03 / TÉRMICA</span><h2 id="gmx-thermal-title">A temperatura conta uma história.</h2></div>
+      <div className="gmx-thermal-grid"><div className="gmx-thermal-graphic" aria-hidden="true"><div className="gmx-chip"><i/><i/><i/></div><span>CPU → INTERFACE → DISSIPADOR</span></div><div><p>O calor precisa sair do componente, atravessar a interface térmica e chegar ao dissipador; pasta, pressão de contato, ventilação e design do sistema influenciam esse caminho.</p><p>Usamos como referência materiais premium compatíveis com o modelo. A durabilidade depende da formulação, armazenamento, aplicação e condições de uso. A garantia do produto e a da mão de obra são confirmadas no orçamento, sem promessa universal.</p><p>A troca de pasta térmica da CPU não significa automaticamente troca de pads ou pasta da GPU. Sistemas líquidos, conectores danificados e componentes com defeito pedem avaliação individual.</p><Action id="termica" label="Consultar revisão térmica"/></div></div>
+    </section>
+    <section className="gmx-plan" aria-labelledby="gmx-plan-title"><div className="gmx-section-head"><span>04 / DECISÃO</span><h2 id="gmx-plan-title">O próximo upgrade precisa fazer sentido.</h2></div><ol><li><strong>Definir o alvo.</strong> Jogos, resolução, orçamento, edição ou streaming e limites que você observa.</li><li><strong>Entender a plataforma.</strong> Compatibilidade de CPU, GPU, placa-mãe, RAM, armazenamento, fonte e gabinete.</li><li><strong>Priorizar.</strong> Limpeza, ajuste, substituição ou montagem de acordo com diagnóstico e custo, sem gerar compra desnecessária.</li><li><strong>Autorizar.</strong> Escopo, peças, riscos, modalidade, deslocamento e disponibilidade são confirmados antes de iniciar.</li></ol>
+      <div className="gmx-commercial"><b>Montagem, manutenção e limpeza gamer a partir de {price}.</b><p>O diagnóstico inicial segue o valor da fonte comercial vigente: a partir de {commercialConfig.diagnosis.priceLabel}. Confirme modalidade, cobertura, deslocamento e escopo. Peças e itens adicionais são aprovados separadamente.</p><a href="/precos-e-politicas">Ver política comercial</a><Action id="orcamento" label="Solicitar proposta gamer"/></div>
+      <div className="gmx-composer"><ConversationalEntry {...portalComposerProps(gamerEntry("composer","Descrever o meu PC Gamer"))}/></div>
+    </section>
+  </div>;
+}
+export default function GamerExperiencePage() {
+  const base = SERVICOS_CORE["pc-gamer"];
+  const local = SERVICOS_LOCAL["pc-gamer"];
+  return <ServicoCore slug="pc-gamer" pageOverrides={{
+    metaTitle: "PC Gamer em Curitiba | Montagem, manutenção e upgrade",
+    metaDescription: "Assistência PC Gamer em Curitiba: montagem, diagnóstico de FPS e temperatura, limpeza, reparo de pinos/socket e upgrade. Avalie compatibilidade e orçamento antes de trocar peças.",
+    serviceName: title,
+    serviceDescription: "Montagem, diagnóstico, manutenção, limpeza, avaliação de reparos de hardware e upgrade de PC Gamer em Curitiba e região. Escopo, materiais e modalidade aprovados após avaliação.",
+    h1: "PC Gamer em Curitiba. Performance sob controle.",
+    h1Accent: undefined,
+    intro: base.intro,
+    faqs: [...base.faqs, ...(local?.faqsLocais ?? []), ...extraFaqs],
+    customHero: (entry, onCta) => <GamerHero entry={entry} onCta={onCta}/>,
+    beforeContent: <GamerExperience/>,
+    imagens: { primary: "diagnostico", caption: "Imagem editorial de inspeção eletrônica; não é registro de atendimento." },
+    ogImage: SITE_BASE_URL + "/social/pc-gamer-r6.e55e5130.png",
+    relacionados: [...base.relacionados, { label: "Limpeza de computador convencional", to: "/servicos/limpeza-interna-computador" }],
+    dateModified: "2026-12-23",
+  }}/>;
+}
