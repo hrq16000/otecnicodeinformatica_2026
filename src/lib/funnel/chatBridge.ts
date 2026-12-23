@@ -320,9 +320,12 @@ export function applyChatExtraction(
           const reported = allowed(field, input.fields?.[field.id]);
           const routeName = !reported && chosen.id === "outro" && routeEq?.id === "outro" && field.id === "equip-nome" &&
             options.routePreset?.namedDevice ? allowed(field, options.routePreset.namedDevice) : "";
-          const value = reported || routeName;
+          const routeType = !reported && chosen.id === "pc" && routeEq?.id === "pc" && field.id === "tipo"
+            ? allowed(field, options.routePreset?.tipo) : "";
+          const routeValue = routeName || routeType;
+          const value = reported || routeValue;
           const key = `fields.${field.id}`;
-          const origin = routeName ? { source: "route" as const, confirmed: false } : source(key);
+          const origin = routeValue ? { source: "route" as const, confirmed: false } : source(key);
           if (value && canWrite(key, origin)) {
             next = { ...next, fields: { ...next.fields, [field.id]: value } };
             mark(key, origin);
