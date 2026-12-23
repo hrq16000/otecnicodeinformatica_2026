@@ -116,7 +116,8 @@ export const commercialConfig = Object.freeze({
   cleaning: Object.freeze({
     notebook: money(189),
     computador: money(169),
-    terms: "Troca de pasta térmica inclusa. Confirmamos as condições de deslocamento pelo endereço antes de agendar.",
+    terms:
+      "Troca de pasta térmica inclusa. Confirmamos as condições de deslocamento pelo endereço antes de agendar.",
   }),
   osPrefix: "OS-OTI",
   osFormatLabel: "OS-OTI-AAAAMMDD-0000",
