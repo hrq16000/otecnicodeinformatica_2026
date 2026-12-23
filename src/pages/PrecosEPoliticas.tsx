@@ -93,7 +93,8 @@ const servicosPrecos = [
       { nome: "Upgrade de SSD (mão de obra)", valor: "Sob orçamento", obs: "Peça não inclusa" },
       { nome: "Upgrade de memória RAM", valor: "Sob orçamento", obs: "Peça não inclusa" },
       { nome: "Troca de HD por SSD", valor: "Sob orçamento", obs: "Clonagem conforme o volume de dados" },
-      { nome: "Limpeza interna + pasta térmica", valor: "Sob orçamento", obs: "Notebook ou desktop" },
+      { nome: "Limpeza interna de notebook em domicílio", valor: commercialConfig.cleaning.notebook, obs: commercialConfig.cleaning.terms },
+      { nome: "Limpeza interna de PC convencional em domicílio", valor: commercialConfig.cleaning.computador, obs: commercialConfig.cleaning.terms },
     ]
   },
   {
@@ -101,7 +102,7 @@ const servicosPrecos = [
     icon: Wrench,
     servicos: [
       { nome: "Montagem convencional simples", valor: `A partir de ${VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL}`, obs: "Mão de obra; peças e serviços adicionais sob orçamento." },
-      { nome: "Montagem gamer", valor: `A partir de ${VALOR_MONTAGEM_PC_GAMER_LABEL}`, obs: "Mão de obra; escopo e compatibilidade avaliados antes da aprovação." },
+      { nome: "Montagem, manutenção ou limpeza de PC Gamer", valor: `A partir de ${VALOR_MONTAGEM_PC_GAMER_LABEL}`, obs: "Mão de obra; escopo e compatibilidade avaliados antes da aprovação." },
     ]
   },
   {

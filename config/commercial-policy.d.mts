@@ -51,6 +51,7 @@ export interface AssemblyRates {
 export function getAttendanceRate(localMinute: number, isEmergency?: boolean): AttendanceRate | null;
 
 export interface CommercialConfig {
+  readonly cleaning: Readonly<{ notebook: string; computador: string; terms: string }>;
   osPrefix: string;
   osFormatLabel: string;
   currency: string;

@@ -215,6 +215,9 @@ const ServicoCore = ({
   // com ponte curada em atlasPonteServicos.ts renderizam o bloco).
   const ficha = (
     <>
+      {["manutencao-de-computador", "manutencao-de-notebook"].includes(String(slug)) && (
+        <a className="container mx-auto block py-6 font-bold underline" href={"/servicos/limpeza-interna-" + String(slug).split("-").pop()}>Ver limpeza interna com troca de pasta térmica no seu endereço</a>
+      )}
       <FichaComercialServico slug={slug as string} nome={base.serviceName} />
       <AtlasPonteServico slug={slug as string} />
       <BibliotecaPonte chave={slug as string} />

@@ -173,6 +173,8 @@ export const BIBLIOTECA = [
 /** Serviços essenciais — slugs canônicos (nunca variações com redirect). */
 export const SERVICOS = [
   "/servicos/formatacao",
+  "/servicos/limpeza-interna-notebook",
+  "/servicos/limpeza-interna-computador",
   "/servicos/manutencao-de-notebook",
   "/servicos/manutencao-de-computador",
   "/servicos/upgrade-ssd-ram",

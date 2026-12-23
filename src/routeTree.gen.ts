@@ -423,6 +423,8 @@ import { Route as ServicosConsertoPlacaRouteImport } from './routes/servicos_.co
 import { Route as ServicosConsertoTvRouteImport } from './routes/servicos_.conserto-tv'
 import { Route as ServicosFormatacaoRouteImport } from './routes/servicos_.formatacao'
 import { Route as ServicosManutencaoDeComputadorRouteImport } from './routes/servicos_.manutencao-de-computador'
+import { Route as ServicosLimpezaInternaComputadorRouteImport } from './routes/servicos_.limpeza-interna-computador'
+import { Route as ServicosLimpezaInternaNotebookRouteImport } from './routes/servicos_.limpeza-interna-notebook'
 import { Route as ServicosManutencaoDeNotebookRouteImport } from './routes/servicos_.manutencao-de-notebook'
 import { Route as ServicosManutencaoPreventivaEmpresasRouteImport } from './routes/servicos_.manutencao-preventiva-empresas'
 import { Route as ServicosManutencaoTvRouteImport } from './routes/servicos_.manutencao-tv'
@@ -2678,6 +2680,18 @@ const ServicosManutencaoDeComputadorRoute =
     path: '/servicos/manutencao-de-computador',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicosLimpezaInternaComputadorRoute =
+  ServicosLimpezaInternaComputadorRouteImport.update({
+    id: '/servicos_/limpeza-interna-computador',
+    path: '/servicos/limpeza-interna-computador',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicosLimpezaInternaNotebookRoute =
+  ServicosLimpezaInternaNotebookRouteImport.update({
+    id: '/servicos_/limpeza-interna-notebook',
+    path: '/servicos/limpeza-interna-notebook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicosManutencaoDeNotebookRoute =
   ServicosManutencaoDeNotebookRouteImport.update({
     id: '/servicos_/manutencao-de-notebook',
@@ -3562,6 +3576,8 @@ export interface FileRoutesByFullPath {
   '/servicos/conserto-tv': typeof ServicosConsertoTvRoute
   '/servicos/formatacao': typeof ServicosFormatacaoRoute
   '/servicos/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
+  '/servicos/limpeza-interna-computador': typeof ServicosLimpezaInternaComputadorRoute
+  '/servicos/limpeza-interna-notebook': typeof ServicosLimpezaInternaNotebookRoute
   '/servicos/manutencao-de-notebook': typeof ServicosManutencaoDeNotebookRoute
   '/servicos/manutencao-preventiva-empresas': typeof ServicosManutencaoPreventivaEmpresasRoute
   '/servicos/manutencao-tv': typeof ServicosManutencaoTvRoute
@@ -4059,6 +4075,8 @@ export interface FileRoutesByTo {
   '/servicos/conserto-tv': typeof ServicosConsertoTvRoute
   '/servicos/formatacao': typeof ServicosFormatacaoRoute
   '/servicos/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
+  '/servicos/limpeza-interna-computador': typeof ServicosLimpezaInternaComputadorRoute
+  '/servicos/limpeza-interna-notebook': typeof ServicosLimpezaInternaNotebookRoute
   '/servicos/manutencao-de-notebook': typeof ServicosManutencaoDeNotebookRoute
   '/servicos/manutencao-preventiva-empresas': typeof ServicosManutencaoPreventivaEmpresasRoute
   '/servicos/manutencao-tv': typeof ServicosManutencaoTvRoute
@@ -4557,6 +4575,8 @@ export interface FileRoutesById {
   '/servicos_/conserto-tv': typeof ServicosConsertoTvRoute
   '/servicos_/formatacao': typeof ServicosFormatacaoRoute
   '/servicos_/manutencao-de-computador': typeof ServicosManutencaoDeComputadorRoute
+  '/servicos_/limpeza-interna-computador': typeof ServicosLimpezaInternaComputadorRoute
+  '/servicos_/limpeza-interna-notebook': typeof ServicosLimpezaInternaNotebookRoute
   '/servicos_/manutencao-de-notebook': typeof ServicosManutencaoDeNotebookRoute
   '/servicos_/manutencao-preventiva-empresas': typeof ServicosManutencaoPreventivaEmpresasRoute
   '/servicos_/manutencao-tv': typeof ServicosManutencaoTvRoute
@@ -5055,6 +5075,8 @@ export interface FileRouteTypes {
     | '/servicos/conserto-tv'
     | '/servicos/formatacao'
     | '/servicos/manutencao-de-computador'
+    | '/servicos/limpeza-interna-computador'
+    | '/servicos/limpeza-interna-notebook'
     | '/servicos/manutencao-de-notebook'
     | '/servicos/manutencao-preventiva-empresas'
     | '/servicos/manutencao-tv'
@@ -5551,6 +5573,8 @@ export interface FileRouteTypes {
     | '/servicos/conserto-tv'
     | '/servicos/formatacao'
     | '/servicos/manutencao-de-computador'
+    | '/servicos/limpeza-interna-computador'
+    | '/servicos/limpeza-interna-notebook'
     | '/servicos/manutencao-de-notebook'
     | '/servicos/manutencao-preventiva-empresas'
     | '/servicos/manutencao-tv'
@@ -6047,6 +6071,8 @@ export interface FileRouteTypes {
     | '/servicos_/conserto-tv'
     | '/servicos_/formatacao'
     | '/servicos_/manutencao-de-computador'
+    | '/servicos_/limpeza-interna-computador'
+    | '/servicos_/limpeza-interna-notebook'
     | '/servicos_/manutencao-de-notebook'
     | '/servicos_/manutencao-preventiva-empresas'
     | '/servicos_/manutencao-tv'
@@ -6545,6 +6571,8 @@ export interface RootRouteChildren {
   ServicosConsertoTvRoute: typeof ServicosConsertoTvRoute
   ServicosFormatacaoRoute: typeof ServicosFormatacaoRoute
   ServicosManutencaoDeComputadorRoute: typeof ServicosManutencaoDeComputadorRoute
+  ServicosLimpezaInternaComputadorRoute: typeof ServicosLimpezaInternaComputadorRoute
+  ServicosLimpezaInternaNotebookRoute: typeof ServicosLimpezaInternaNotebookRoute
   ServicosManutencaoDeNotebookRoute: typeof ServicosManutencaoDeNotebookRoute
   ServicosManutencaoPreventivaEmpresasRoute: typeof ServicosManutencaoPreventivaEmpresasRoute
   ServicosManutencaoTvRoute: typeof ServicosManutencaoTvRoute
@@ -9528,6 +9556,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicosManutencaoDeComputadorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/servicos_/limpeza-interna-computador': {
+      id: '/servicos_/limpeza-interna-computador'
+      path: '/servicos/limpeza-interna-computador'
+      fullPath: '/servicos/limpeza-interna-computador'
+      preLoaderRoute: typeof ServicosLimpezaInternaComputadorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicos_/limpeza-interna-notebook': {
+      id: '/servicos_/limpeza-interna-notebook'
+      path: '/servicos/limpeza-interna-notebook'
+      fullPath: '/servicos/limpeza-interna-notebook'
+      preLoaderRoute: typeof ServicosLimpezaInternaNotebookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/servicos_/manutencao-de-notebook': {
       id: '/servicos_/manutencao-de-notebook'
       path: '/servicos/manutencao-de-notebook'
@@ -10520,6 +10562,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServicosConsertoTvRoute: ServicosConsertoTvRoute,
   ServicosFormatacaoRoute: ServicosFormatacaoRoute,
   ServicosManutencaoDeComputadorRoute: ServicosManutencaoDeComputadorRoute,
+  ServicosLimpezaInternaComputadorRoute: ServicosLimpezaInternaComputadorRoute,
+  ServicosLimpezaInternaNotebookRoute: ServicosLimpezaInternaNotebookRoute,
   ServicosManutencaoDeNotebookRoute: ServicosManutencaoDeNotebookRoute,
   ServicosManutencaoPreventivaEmpresasRoute:
     ServicosManutencaoPreventivaEmpresasRoute,
