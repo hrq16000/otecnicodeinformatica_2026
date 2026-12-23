@@ -785,3 +785,10 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - PR #759 aberta em draft na branch publicada. No HEAD documental `36fffc52434d4d3f33240bf75017352319810587`, CI, Quality CI, Security, Security recorrente, Lighthouse e SSR diário passaram. Reconfirmar no HEAD após este delta documental.
 - Auditoria ao vivo encontrou 11 PRs abertas e 8 issues abertas. Plano de prioridade, dependências e evidência externa em [PLANO-AUDITORIA-GITHUB-2026-12.md](PLANO-AUDITORIA-GITHUB-2026-12.md).
 - Próximo: revalidar o SHA atual do PR; se todos os gates mantiverem sucesso, integrar #759 e acompanhar o workflow da `main` e a confirmação do SHA servido. Merge não equivale a publicação.
+
+## 23/12/2026 — compatibilidade pontual de Object.hasOwn
+
+- Substituição direta por `Object.prototype.hasOwnProperty.call` nos 14 usos próprios, sem alterar layout, textos, rotas ou regras de negócio.
+- Polyfill mínimo adicionado em `src/router.tsx` antes da criação do router/renderização, pois dependências do pacote ainda usam `Object.hasOwn`; nenhuma dependência foi editada.
+- Verificação automática: build OK. Testes focados: 77/77. Navegador com `Object.hasOwn` nativo removido: Home, formulário, abertura do funil e `/servicos/formatacao-computador/batel` passaram, sem erro de compatibilidade; navegações marcadas com UTMs de QA.
+- `npm run build` concluído com código 0; artefatos automáticos do prebuild foram restaurados para preservar o escopo. Avisos preexistentes de hidratação da Home foram observados e não alterados nesta correção. Nenhuma publicação solicitada ou realizada.

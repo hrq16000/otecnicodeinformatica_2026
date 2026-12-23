@@ -256,7 +256,7 @@ function RootComponent() {
   // de slugs legados que renderizam NotFound dentro de um componente.
   const recovering = routeFailed || recoveryActive;
   const privateSurface = /^\/(?:admin(?:[/-]|$)|auth(?:[/-]|$)|login(?:[/-]|$)|checkout(?:[/-]|$)|pagamento(?:[/-]|$)|ordem-de-servico(?:[/-]|$)|status(?:[/-]|$)|painel(?:[/-]|$)|minha-conta(?:[/-]|$)|cadastro(?:[/-]|$)|reset-password(?:[/-]|$))/i.test(pathname);
-  const publicPath = Object.hasOwn(legacyRouteElements, pathname) ? pathname : undefined;
+  const publicPath = Object.prototype.hasOwnProperty.call(legacyRouteElements, pathname) ? pathname : undefined;
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.
   const jsonLdCollector = useMemo(() => createJsonLdCollector(), [pathname]);
 

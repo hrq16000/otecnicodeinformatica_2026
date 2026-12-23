@@ -46,7 +46,7 @@ const UTM_KEYS = [
 ];
 const contexts = new WeakSet();
 const owns = (object, key) =>
-  typeof key === "string" && Object.hasOwn(object, key);
+  typeof key === "string" && Object.prototype.hasOwnProperty.call(object, key);
 const optional = (value, catalog) => (owns(catalog, value) ? value : "");
 
 /** Sanitização de texto plano, não um sanitizador de HTML. */
