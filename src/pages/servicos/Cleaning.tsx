@@ -1,3 +1,4 @@
+import { CleaningGuide } from "@/components/servico/CleaningGuide";
 import { useEffect, useRef } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -55,6 +56,9 @@ export default function Cleaning({device,hero}:{device:"notebook"|"computador";h
     <Header />
     <main className={"cl-page "+(note?"cl-note":"cl-pc")}>
       {hero(action)}
+      <nav aria-label="Nesta página" className="flex flex-wrap justify-center gap-x-8 gap-y-3 bg-slate-800 px-5 py-5 text-base underline">
+        <a href="#incluido">O que está incluso</a><a href="#sintomas">Sintomas</a><a href="#visita">Como funciona</a><a href="#duvidas">Perguntas frequentes</a>
+      </nav>
       <section ref={scene} className="cl-scene">
         <div className="cl-mechanism" aria-hidden="true"><div className="cl-stack">
           <div className="cl-metal"/><div className="cl-frame"/>
@@ -66,7 +70,7 @@ export default function Cleaning({device,hero}:{device:"notebook"|"computador";h
           <p>{note?"Se o notebook desliga durante o uso, conte em que momento isso acontece.":"Se o PC reinicia durante jogos ou tarefas pesadas, informe também quando o problema começou."} Esses sinais podem ter outras causas e exigir diagnóstico.</p>
         </div>
       </section>
-      <section className="cl-service">
+      <section id="incluido" className="cl-service scroll-mt-24">
         <p className="cl-label">Atendimento em domicílio</p>
         <h2>O que entra nos {price}?</h2>
         <div className="cl-cols">
@@ -83,6 +87,13 @@ export default function Cleaning({device,hero}:{device:"notebook"|"computador";h
         <p>Montagem, manutenção ou limpeza. Informe o serviço desejado, o gabinete e o tipo de refrigeração para confirmar o valor e as condições da visita.</p>
         {action("gamer","Orçar PC Gamer",true)}</div>
       </section>}
+      <CleaningGuide note={note}/>
+      <section className="cl-service">
+        <h2>Vamos combinar a visita?</h2>
+        <p>Limpeza interna de {name} por {price}. {config.cleaning.terms}</p>
+        {action("final","Agendar limpeza de "+name)}
+        {!note && <a className="cl-alt underline" href="#gamer">Ver condições para PC Gamer</a>}
+      </section>
       <div className="cl-links">
         <a href={"/servicos/manutencao-de-"+device}>Precisa de reparo? Ver manutenção de {device} →</a>
         <a href={"/servicos/limpeza-interna-"+(note?"computador":"notebook")}>Limpeza de {note?"computador":"notebook"} →</a>
