@@ -8,6 +8,8 @@ import { hasBlockingOverlay } from "@/components/WhatsAppFunnelOnDemand";
 function contextualMessage(publicPath?: string, recovering = false) {
   if (recovering)
     return "Olá! Preciso de orientação técnica após encontrar uma página indisponível.";
+  if (publicPath === "/servicos/limpeza-interna-notebook") return "Quero limpeza interna de notebook com troca de pasta térmica no meu endereço.";
+  if (publicPath === "/servicos/limpeza-interna-computador") return "Quero consultar a limpeza interna de computador no meu endereço. Preciso confirmar o tipo de PC.";
   if (publicPath === "/")
     return "Olá! Gostaria de iniciar uma triagem técnica pela página inicial.";
   if (publicPath === "/oferta-suporte-curitiba") {

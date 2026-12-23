@@ -95,7 +95,7 @@ const conventionalAssembly = Object.freeze({
 });
 const gamerAssembly = Object.freeze({
   id: "gamer",
-  priceValue: 349,
+  priceValue: 389,
   get priceLabel() {
     return money(this.priceValue);
   },
@@ -113,6 +113,11 @@ const travelPolicy =
   "Deslocamento de até 15 km conforme modalidade; excedente de R$ 2,00 por km, informado e aprovado antes do agendamento.";
 
 export const commercialConfig = Object.freeze({
+  cleaning: Object.freeze({
+    notebook: money(189),
+    computador: money(169),
+    terms: "Troca de pasta térmica inclusa. Confirmamos as condições de deslocamento pelo endereço antes de agendar.",
+  }),
   osPrefix: "OS-OTI",
   osFormatLabel: "OS-OTI-AAAAMMDD-0000",
   currency: "BRL",

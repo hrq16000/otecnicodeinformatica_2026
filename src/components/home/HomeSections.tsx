@@ -101,6 +101,18 @@ const services = [
     href: "/servicos/manutencao-de-computador",
   },
   {
+    t: "Limpeza interna de notebook",
+    d: "No seu endereço, com troca de pasta térmica.",
+    loc: "svc_limpeza_note",
+    href: "/servicos/limpeza-interna-notebook",
+  },
+  {
+    t: "Limpeza interna de computador",
+    d: "Veja os valores para PC convencional e Gamer.",
+    loc: "svc_limpeza_pc",
+    href: "/servicos/limpeza-interna-computador",
+  },
+  {
     t: "Formatação e sistemas",
     d: "Reinstalação do Windows, drivers, contas, licenças e programas de trabalho.",
     loc: "svc_formatacao",
