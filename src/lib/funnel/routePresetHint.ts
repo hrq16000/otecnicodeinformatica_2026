@@ -5,6 +5,8 @@ import type { EquipmentId } from "./triageConfig";
 export type TriagePreset = {
   equipment?: EquipmentId;
   symptom?: string;
+  /** Editable device type advertised by a specific service route. */
+  tipo?: "desktop" | "notebook";
   namedDevice?: "monitor" | "impressora";
   businessIntent?: "dados";
   businessImpact?: "preventiva";
@@ -19,6 +21,8 @@ const RULES: Rule[] = [
   { test: /^\/servicos\/conserto-tv/, equipment: "tv", source: "servico_tv" },
   { test: /^\/servicos\/conserto-monitor(?:\/|$)/, equipment: "outro", namedDevice: "monitor", source: "servico_monitor" },
   { test: /^\/servicos\/conserto-placa/, equipment: "pc", symptom: "nao-liga-placa", source: "servico_placa" },
+  { test: /^\/servicos\/limpeza-interna-notebook(?:\/|$)/, equipment: "pc", symptom: "limpeza-interna", tipo: "notebook", source: "servico_limpeza_notebook" },
+  { test: /^\/servicos\/limpeza-interna-computador(?:\/|$)/, equipment: "pc", symptom: "limpeza-interna", tipo: "desktop", source: "servico_limpeza_pc" },
   { test: /^\/servicos\/pc-gamer/, equipment: "pc", source: "servico_pc_gamer" },
   { test: /^\/servicos\/montagem-de-pc/, equipment: "pc", source: "servico_montagem" },
   // Business pages advertise a need, not a PC or an agreed contract.

@@ -7,6 +7,7 @@ import { resolveTriagePresetHint } from "./routePresetHint";
 import { resolveTriagePreset } from "../triagePreset";
 import { applyChatExtraction } from "./chatBridge";
 import { EMPTY_ANSWERS } from "./triageConfig";
+import { buildTriageSummary } from "./triageMachine";
 
 describe("R4 specialized service context", () => {
   it("suggests a standalone monitor, without assuming a PC or diagnosis", () => {
@@ -41,5 +42,31 @@ describe("R4 specialized service context", () => {
     const base = { ...EMPTY_ANSWERS, customerType: "business" as const };
     expect(applyChatExtraction(base, {}, { routePreset: preset }).answers.business["biz-intent"]).toBe("dados");
     expect(applyChatExtraction({ ...base, business: { "biz-intent": "rede" } }, {}, { routePreset: preset }).answers.business["biz-intent"]).toBe("rede");
+  });
+});
+
+describe("Limpeza interna — contexto do CTA e confirmação do visitante", () => {
+  it.each([
+    ["/servicos/limpeza-interna-computador", "desktop"],
+    ["/servicos/limpeza-interna-notebook", "notebook"],
+  ])("preenche o contexto específico em %s", (route, tipo) => {
+    const preset = resolveTriagePreset(route);
+    expect(preset).toEqual(resolveTriagePresetHint(route));
+    const applied = applyChatExtraction(EMPTY_ANSWERS, {}, { routePreset: preset });
+    expect(applied.answers).toMatchObject({ equipment: "pc", symptom: "limpeza-interna", fields: { tipo } });
+    expect(applied.provenance.symptom).toEqual({ source: "route", confirmed: false });
+    expect(applied.provenance["fields.tipo"]).toEqual({ source: "route", confirmed: false });
+    expect(applied.answers.customerType).toBeNull();
+    expect(applied.answers.fields.liga).toBeUndefined();
+    const rows = buildTriageSummary({ ...applied.answers, customerType: "residential" }, false);
+    expect(rows).toContainEqual({ label: "Problema", value: "Limpeza interna e troca de pasta térmica" });
+  });
+  it("não substitui escolhas já confirmadas nem força perfil residencial", () => {
+    const routePreset = resolveTriagePreset("/servicos/limpeza-interna-computador");
+    const prior = { ...EMPTY_ANSWERS, customerType: "residential" as const, equipment: "pc" as const, symptom: "windows-sistema", fields: { tipo: "notebook" } };
+    expect(applyChatExtraction(prior, {}, { routePreset }).answers).toMatchObject({ symptom: "windows-sistema", fields: { tipo: "notebook" } });
+    const business = applyChatExtraction({ ...EMPTY_ANSWERS, customerType: "business" }, {}, { routePreset });
+    expect(business.answers.equipment).toBeNull();
+    expect(business.answers.symptom).toBeNull();
   });
 });
