@@ -119,6 +119,7 @@ export default function DesktopGuide() {
             <img
               src="/fotos/cinematic-computador/hero.webp"
               alt=""
+              aria-hidden="true"
               width={1280}
               height={900}
               loading="lazy"
