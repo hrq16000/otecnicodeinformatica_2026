@@ -1,3 +1,4 @@
+import NotebookGuide, { NotebookCover } from "./NotebookGuide";
 import { lazy, Suspense, type ReactNode } from "react";
 import { ServicoLandingLayout } from "@/components/servico/ServicoLandingLayout";
 import { VISUAL_3S_SERVICO_SLUGS } from "@/lib/visualEmpresarial3s";
@@ -114,6 +115,10 @@ const ServicoCore = ({
   const piloto =
     slug === "manutencao-de-notebook"
       ? {
+          clarezaHero: <NotebookGuide />,
+          heroArtwork: <NotebookCover />,
+          heroArtworkSummary:
+            "Tela, bateria, aquecimento ou desempenho. Entenda a causa antes de decidir o reparo. Atendimento em Curitiba e região.",
           resumo: [
             { label: "Atendimento", value: "Domicílio, coleta e entrega ou remoto" },
             { label: "Região", value: "Curitiba e Região Metropolitana" },

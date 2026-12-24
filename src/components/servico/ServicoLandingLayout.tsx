@@ -109,6 +109,9 @@ export interface ServicoLandingData {
    * portanto não quebra a paridade HTML × React nem o escopo do serviço.
    */
   clarezaHero?: ReactNode;
+  /** Optional cinematic cover; the standard service markup remains the default. */
+  heroArtwork?: ReactNode;
+  heroArtworkSummary?: string;
   /** Fotos reais (fotografia, nunca imagem gerada) ilustrando a bancada/serviço */
   imagens?: {
     primary: ImageKey;
@@ -246,6 +249,20 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       </section>
     ) : null;
 
+  const heroHeadline = (
+    <>
+      <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-[hsl(var(--accent))] sm:px-4 sm:py-1.5 sm:text-xs">
+        <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--accent))]" aria-hidden="true" />
+        {isEmpresarial ? heroB2B.contexto : data.eyebrow}
+      </span>
+      <h1 className={`mt-3 font-heading text-[1.7rem] font-bold leading-[1.1] tracking-tight sm:mt-5 sm:text-4xl ${isEmpresarial ? "md:text-[2.6rem]" : "md:text-5xl"}`}>
+        {data.h1}
+        {data.h1Accent && <span className="text-[hsl(var(--accent))]"> {data.h1Accent}</span>}
+      </h1>
+      <ExperienciaBadge className="mt-3 sm:mt-4" />
+    </>
+  );
+
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-0">
       <PageSEO
@@ -292,15 +309,29 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
         />
         <div className={`container relative z-10 mx-auto py-8 sm:py-12 ${isEmpresarial ? "md:py-9" : "md:py-20"}`}>
           <div data-ai-entry-slot="service" className="min-w-0 max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-[hsl(var(--accent))] sm:px-4 sm:py-1.5 sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--accent))]" aria-hidden="true" />
-              {isEmpresarial ? heroB2B.contexto : data.eyebrow}
-            </span>
-            <h1 className={`mt-3 font-heading text-[1.7rem] font-bold leading-[1.1] tracking-tight sm:mt-5 sm:text-4xl ${isEmpresarial ? "md:text-[2.6rem]" : "md:text-5xl"}`}>
-              {data.h1}
-              {data.h1Accent && <span className="text-[hsl(var(--accent))]"> {data.h1Accent}</span>}
-            </h1>
-            <ExperienciaBadge className="mt-3 sm:mt-4" />
+            {data.heroArtwork ? (
+              <div className="service-cinematic-cover">
+                {data.heroArtwork}
+                <div className="service-cinematic-headline">{heroHeadline}</div>
+                <div className="service-cinematic-offer">
+                  <p>{data.heroArtworkSummary}</p>
+                  <div className="service-cinematic-actions">
+                    <a
+                      {...portalCta(entryAt("hero_visual"))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleCtaAt("hero_visual")}
+                      className={CTA_BASE}
+                    >
+                      Solicitar diagnóstico
+                    </a>
+                    <a href="#notebook-triagem" className="service-cinematic-secondary">
+                      Explorar o diagnóstico <span aria-hidden="true">↓</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ) : heroHeadline}
             <p
               className="tldr mt-3 line-clamp-5 max-w-2xl text-[0.95rem] leading-relaxed text-white/85 sm:mt-5 sm:line-clamp-none sm:text-base md:text-lg"
               data-speakable
@@ -308,7 +339,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
               {data.intro}
             </p>
             {data.clarezaHero}
-            <div className="mt-5 min-w-0 max-w-3xl text-left">
+            <div id={data.heroArtwork ? "notebook-triagem" : undefined} className="mt-5 min-w-0 max-w-3xl text-left">
               <ConversationalEntry key={heroEntry.route} {...portalComposerProps(heroEntry)} />
             </div>
             <div className="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center">
