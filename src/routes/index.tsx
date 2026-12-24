@@ -4,6 +4,7 @@ import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 import {
   HOME_HERO_DESKTOP_SIZES,
   HOME_HERO_DESKTOP_SRCSET,
+  HOME_HERO_MOBILE_MEDIA,
   HOME_PHOTOGRAPHY,
 } from "@/components/home/homePhotography";
 
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/")({
         as: "image",
         href: HOME_PHOTOGRAPHY.hero.mobileAvif,
         type: "image/avif",
-        media: "(max-width: 719px)",
+        media: HOME_HERO_MOBILE_MEDIA,
         fetchPriority: "high",
       },
       {
