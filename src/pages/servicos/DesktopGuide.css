@@ -114,3 +114,283 @@
 .repair-computador-note p {
   margin: 0;
 }
+
+/* R5 — bancada editorial, circuitos ilustrativos em planos independentes. */
+.repair-computador {
+  --rc-copper: #ffc285;
+  --rc-muted: #efe0d2;
+  --rc-line: #b57b4a;
+  max-width: none;
+  position: static;
+}
+.repair-computador-plate {
+  margin: 0 0 1rem;
+  border: 1px solid #b57b4a;
+  padding: 0.8rem;
+  color: var(--rc-muted);
+  background:
+    repeating-linear-gradient(0deg, #ffbd830d 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, #251d18, #090807);
+  box-shadow: 0 12px 28px #0005;
+  overflow: clip;
+}
+.repair-computador-plate-label,
+.repair-computador-plate figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  letter-spacing: 0.09em;
+  font:
+    600 0.65rem/1.5 ui-monospace,
+    monospace;
+  color: var(--rc-copper);
+}
+.repair-computador-stage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(145px, 20vw, 245px);
+  perspective: 650px;
+  overflow: clip;
+}
+.repair-computador-chassis,
+.repair-computador-board {
+  position: absolute;
+  inset: 13% 11%;
+  border: 1px solid #9b7150;
+  transform: rotateX(30deg) rotateZ(-9deg);
+}
+.repair-computador-chassis {
+  background: repeating-linear-gradient(90deg, #443126 0 3px, #1d1814 3px 12px);
+  box-shadow: 7px 14px 0 #080706;
+}
+.repair-computador-board {
+  transform: translateY(-9px) rotateX(30deg) rotateZ(-9deg);
+  background:
+    radial-gradient(circle at 55% 55%, #42362c, transparent 58%), #211a16;
+  border: 2px solid #c08250;
+}
+.repair-computador-board svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  stroke: #bc8358;
+  stroke-width: 1.6;
+}
+.repair-computador-board circle {
+  fill: #ffc285;
+}
+.repair-computador-chip {
+  position: absolute;
+  left: 36%;
+  top: 30%;
+  display: grid;
+  height: 50%;
+  width: auto;
+  aspect-ratio: 1;
+  place-items: center;
+  color: #fff0d8;
+  font:
+    600 clamp(0.65rem, 1.4vw, 1rem) ui-monospace,
+    monospace;
+  background: linear-gradient(130deg, #86684f, #2e251e);
+  border: 3px double #ffd0a1;
+  box-shadow: 3px 5px #080706;
+}
+.repair-computador-memory {
+  position: absolute;
+  right: 10%;
+  top: 17%;
+  bottom: 17%;
+  width: 11%;
+  background: repeating-linear-gradient(
+    90deg,
+    #b57843 0 2px,
+    #4f3b2b 2px 6px,
+    #17120e 6px 10px
+  );
+}
+.repair-computador-cooler {
+  position: absolute;
+  display: grid;
+  gap: 4px;
+  top: 20%;
+  left: 34%;
+  width: 25%;
+  transform: translateY(-24px) rotateX(30deg) rotateZ(-9deg);
+  opacity: 0.85;
+}
+.repair-computador-cooler span {
+  display: block;
+  height: 5px;
+  border: 1px solid #e4ab78;
+  background: linear-gradient(to right, #563b27, #e4b184, #563b27);
+  box-shadow: 0 4px #2b2019;
+}
+.repair-computador-scan {
+  position: absolute;
+  top: 24%;
+  left: 11%;
+  width: 78%;
+  height: 1px;
+  opacity: 0.55;
+  background: #ffca95;
+  box-shadow: 0 0 10px #ffd5ac;
+}
+.repair-computador-plate small {
+  display: block;
+  font-size: 0.7rem;
+  color: #d6c2b2;
+  margin-top: 0.55rem;
+}
+.repair-computador-plate small a {
+  min-height: auto;
+  height: auto;
+  display: inline;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.repair-computador-terminal {
+  border-left: 2px solid var(--rc-copper);
+  padding-left: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+.repair-computador-terminal > span {
+  color: var(--rc-copper);
+  font:
+    600 0.75rem/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+}
+.repair-computador-terminal h2 {
+  font-size: 1.13rem;
+  letter-spacing: -0.015em;
+  font-weight: 750;
+}
+.repair-computador-terminal p {
+  padding: 0;
+  margin: 0.15rem 0 0;
+  color: var(--rc-muted);
+}
+.repair-computador-symptoms {
+  border: 1px solid #a66e45 !important;
+  background: linear-gradient(130deg, #38271d, #1d1713);
+  padding: 0 0.75rem;
+}
+.repair-computador-symptoms > summary {
+  justify-content: flex-start;
+}
+.repair-computador-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.4rem 0.8rem;
+  padding-inline: 0 !important;
+  background: transparent !important;
+}
+.repair-computador-options details {
+  border-top-color: #9e69454d;
+}
+.repair-computador-options summary {
+  font-size: 0.86rem;
+}
+.repair-computador-options details[open] {
+  border-top-color: var(--rc-copper);
+}
+@media (max-width: 639px) {
+  .repair-computador-stage {
+    height: 102px;
+  }
+  .repair-computador-plate {
+    padding: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+  .repair-computador-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .repair-computador-plate {
+    position: absolute;
+    top: clamp(22rem, 36vw, 34rem);
+    left: 1rem;
+    width: 40%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .repair-computador-stage {
+      view-timeline-name: --pc-bancada;
+      view-timeline-axis: block;
+    }
+    .repair-computador-board {
+      animation: pc-board-depth linear both;
+      animation-timeline: --pc-bancada;
+      animation-range: entry 0% exit 100%;
+    }
+    .repair-computador-cooler {
+      animation: pc-cooler-depth linear both;
+      animation-timeline: --pc-bancada;
+      animation-range: entry 0% exit 100%;
+    }
+    .repair-computador-scan {
+      animation: pc-scan linear both;
+      animation-timeline: --pc-bancada;
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes pc-board-depth {
+      from {
+        transform: translateY(0) rotateX(30deg) rotateZ(-9deg);
+      }
+      to {
+        transform: translateY(-13px) rotateX(30deg) rotateZ(-9deg);
+      }
+    }
+    @keyframes pc-cooler-depth {
+      from {
+        transform: translateY(-7px) rotateX(30deg) rotateZ(-9deg);
+      }
+      to {
+        transform: translateY(-35px) rotateX(30deg) rotateZ(-9deg);
+      }
+    }
+    @keyframes pc-scan {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(84px);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .repair-computador-stage *,
+  .commercial-hero:has(.repair-computador) > div:first-child {
+    animation: none !important;
+  }
+}
+
+.commercial-hero:has(.repair-computador)
+  [data-ai-entry-slot]
+  > span:first-child {
+  color: #ffd0a1;
+  border-color: #c1875a;
+  background: #241a14e0;
+}
+.commercial-hero:has(.repair-computador)
+  [data-ai-entry-slot]
+  > span:first-child
+  > span {
+  background: #ffd0a1;
+}
+/* A introdução técnica desta página deve continuar integral no mobile. */
+.commercial-hero:has(.repair-computador) .tldr {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+/* overflow:hidden criava um scroll container imóvel para a view timeline. */
+.commercial-hero:has(.repair-computador) {
+  overflow: clip;
+}

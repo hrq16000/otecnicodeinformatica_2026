@@ -109,10 +109,18 @@ const questions = [
 ];
 const credits = {
   hero: {
-    source: "https://commons.wikimedia.org/wiki/File:Torre_abierta.jpg",
-    author: "RUDOLFCLAUSELELFO",
-    license: "https://creativecommons.org/licenses/by-sa/4.0/",
-    label: "CC BY-SA 4.0",
+    source:
+      "https://www.pexels.com/photo/person-performing-computer-maintenance-on-desktop-pc-31854224/",
+    author: "Anete Lusina / Pexels",
+    license: "https://www.pexels.com/license/",
+    label: "Licença Pexels",
+  },
+  cooling: {
+    source:
+      "https://www.pexels.com/photo/close-up-of-computer-hardware-components-inside-pc-31854234/",
+    author: "Anete Lusina / Pexels",
+    license: "https://www.pexels.com/license/",
+    label: "Licença Pexels",
   },
   dust: {
     source:
@@ -190,7 +198,7 @@ export default function DesktopCleaning() {
       name: "O Técnico de Informática",
       url: SITE_BASE_URL,
     },
-    image: SITE_BASE_URL + root + "/hero.webp",
+    image: SITE_BASE_URL + root + "/opening.webp",
   });
   function action(id: string, label: string, symptom = "") {
     const message =
@@ -219,7 +227,7 @@ export default function DesktopCleaning() {
         rel="preload"
         as="image"
         media="(max-width: 640px)"
-        href={root + "/hero-mobile.webp"}
+        href={root + "/opening-mobile.webp"}
         fetchPriority="high"
       />
       <PageSEO
@@ -228,10 +236,10 @@ export default function DesktopCleaning() {
         path={path}
         ogImage={SITE_BASE_URL + root + "/social.jpg"}
         primaryImage={{
-          contentUrl: SITE_BASE_URL + root + "/hero.webp",
+          contentUrl: SITE_BASE_URL + root + "/opening.webp",
           width: 1280,
           height: 900,
-          caption: "Gabinete convencional aberto, fotografia editorial",
+          caption: "Abertura do gabinete para inspeção, fotografia editorial",
         }}
         breadcrumbs={[
           { name: "Início", path: "/" },
@@ -265,20 +273,20 @@ export default function DesktopCleaning() {
             <picture>
               <source
                 media="(max-width: 640px)"
-                srcSet={root + "/hero-mobile.webp"}
+                srcSet={root + "/opening-mobile.webp"}
                 width={700}
                 height={350}
               />
               <img
-                src={root + "/hero.webp"}
+                src={root + "/opening.webp"}
                 width={1280}
                 height={900}
-                alt="Gabinete convencional aberto, com placa-mãe, cooler e cabos"
+                alt="Detalhe de uma mão soltando o parafuso lateral de um gabinete de computador"
                 fetchPriority="high"
               />
             </picture>
             <div className="dc-frame-mark" aria-hidden="true">
-              <span>01 / Gabinete</span>
+              <span>01 / Abertura</span>
               <span>Inspeção interna</span>
             </div>
             <Credit photo="hero" />
@@ -314,16 +322,33 @@ export default function DesktopCleaning() {
               também precisam ser investigados.
             </p>
           </div>
-          <figure className="dc-flow-photo dc-motion">
-            <img
-              src={root + "/dust.webp"}
-              alt="Poeira em placas e componentes internos de um desktop"
-              width={1200}
-              height={680}
-              loading="lazy"
-            />
-            <Credit photo="dust" />
-          </figure>
+          <div className="dc-flow-photo dc-motion dc-flow-photo-sequence">
+            <figure>
+              <p className="dc-kicker">02 / Dissipação</p>
+              <img
+                className="dc-cooling-macro"
+                src={root + "/cooling-detail.webp"}
+                alt="Detalhe editorial das aletas do dissipador e ventoinhas no interior de um computador"
+                width={800}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+              />
+              <Credit photo="cooling" />
+            </figure>
+            <figure>
+              <p className="dc-kicker">03 / Obstrução</p>
+              <img
+                src={root + "/dust.webp"}
+                alt="Poeira em placas e componentes internos de um desktop"
+                width={1200}
+                height={680}
+                loading="lazy"
+                decoding="async"
+              />
+              <Credit photo="dust" />
+            </figure>
+          </div>
           <div className="dc-flow-controls">
             <p className="dc-kicker">Explore o caminho do ar</p>
             <div role="group" aria-label="Etapas da ventilação">

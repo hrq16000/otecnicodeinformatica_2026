@@ -29,11 +29,62 @@ const symptoms = [
 export default function DesktopGuide() {
   return (
     <div className="repair-computador">
-      <details>
+      <figure className="repair-computador-plate">
+        <div className="repair-computador-plate-label">
+          <span>DESKTOP / BANCADA</span>
+          <span>ESQUEMA DIDÁTICO</span>
+        </div>
+        <div className="repair-computador-stage" aria-hidden="true">
+          <div className="repair-computador-chassis" />
+          <div className="repair-computador-board">
+            <svg viewBox="0 0 320 164" fill="none">
+              <path d="M8 24H65V50H126V83H200V30H312M8 140H68V108H126V83M126 83V139H218V118H312M200 30V12M218 118V152H312" />
+              <path d="M16 61H35V93H76M232 52H268V81H308M244 81V104H312M16 113H32V145H48" />
+              {[
+                [65, 24],
+                [126, 83],
+                [200, 30],
+                [218, 118],
+                [268, 81],
+              ].map(([cx, cy]) => (
+                <circle key={cx} cx={cx} cy={cy} r="4" />
+              ))}
+            </svg>
+            <div className="repair-computador-chip">
+              <span>CPU</span>
+            </div>
+            <div className="repair-computador-memory" />
+          </div>
+          <div className="repair-computador-cooler">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="repair-computador-scan" />
+        </div>
+        <figcaption>
+          <span>01 / SINTOMA</span>
+          <span>02 / INSPEÇÃO</span>
+          <span>03 / DECISÃO</span>
+        </figcaption>
+        <small>
+          Ilustração não representa medição. Foto de fundo:{" "}
+          <a href="https://www.pexels.com/photo/man-fixing-a-computer-6754846/">
+            Tima Miroshnichenko / Pexels
+          </a>
+          .
+        </small>
+      </figure>
+      <div className="repair-computador-terminal">
+        <span aria-hidden="true">01—06</span>
+        <h2>Roteiro de diagnóstico</h2>
+        <p>Identifique o sintoma, sem adivinhar qual peça falhou.</p>
+      </div>
+      <details className="repair-computador-symptoms">
         <summary>O que acontece ao ligar o PC?</summary>
-        <div>
+        <div className="repair-computador-options">
           {symptoms.map(([title, body]) => (
-            <details key={title}>
+            <details key={title} name="pc-diagnostico-sintoma">
               <summary>{title}</summary>
               <p>{body}</p>
             </details>

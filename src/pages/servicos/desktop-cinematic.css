@@ -206,6 +206,21 @@
 .dc-flow-photo {
   grid-column: 1;
 }
+.dc-flow-photo-sequence {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  align-self: start;
+}
+.dc-flow-photo-sequence figure {
+  border-top: 1px solid #8b724b;
+  padding-top: 0.8rem;
+}
+.dc-flow-photo-sequence .dc-cooling-macro {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 40%;
+  height: auto;
+}
 .dc-flow-controls {
   grid-column: 2;
   min-width: 0;
