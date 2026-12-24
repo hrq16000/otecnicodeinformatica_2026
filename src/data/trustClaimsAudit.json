@@ -1,14 +1,14 @@
 {
-  "geradoEm": "2026-12-08",
-  "total": 246,
+  "geradoEm": "2026-12-24",
+  "total": 245,
   "porClasse": {
     "COMPROVADA": 105,
     "INSTITUCIONAL": 29,
-    "CONDICIONAL": 112,
+    "CONDICIONAL": 111,
     "REMOVIDA": 0,
     "PENDENTE": 0
   },
-  "urlsCuradas": 472,
+  "urlsCuradas": 474,
   "familias": [
     {
       "id": "garantia",
@@ -20,7 +20,7 @@
       "id": "prazo-prometido",
       "titulo": "Prazo de atendimento prometido",
       "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "total": 67
+      "total": 66
     },
     {
       "id": "identificacao-tecnico",
@@ -5731,6 +5731,30 @@
       }
     },
     {
+      "path": "/servicos/limpeza-interna-computador",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
+      "path": "/servicos/limpeza-interna-notebook",
+      "curada": true,
+      "total": 0,
+      "porClasse": {
+        "COMPROVADA": 0,
+        "INSTITUCIONAL": 0,
+        "CONDICIONAL": 0,
+        "REMOVIDA": 0,
+        "PENDENTE": 0
+      }
+    },
+    {
       "path": "/servicos/manutencao-de-computador",
       "curada": true,
       "total": 0,
@@ -7150,19 +7174,6 @@
       "urls": []
     },
     {
-      "familia": "prazo-prometido",
-      "familiaTitulo": "Prazo de atendimento prometido",
-      "risco": "Prazo fixo sem controle de agenda, trânsito e peça.",
-      "arquivo": "src/lib/ferramentasTecnicas.ts",
-      "linha": 681,
-      "trecho": "\"Desligue o modem/roteador da tomada, aguarde os equipamentos apagarem por completo, religue e espere a sincronização terminar antes de reconectar os aparelhos. Reinício resolve es",
-      "classificacao": "CONDICIONAL",
-      "criterio": "Tempos de deslocamento e janelas de atendimento são estimativas dependentes de agenda, trânsito e disponibilidade de peça",
-      "evidencia": "Não existe SLA contratado; o texto precisa manter o qualificador ('conforme disponibilidade', 'estimado', 'quando há peça em estoque')",
-      "acao": "Proibido prazo absoluto sem condicionante. 'Atendimento imediato' e 'resposta em até 5 minutos' foram removidos nesta rodada.",
-      "urls": []
-    },
-    {
       "familia": "garantia",
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
@@ -7232,7 +7243,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/lib/guiasDecisao.ts",
-      "linha": 860,
+      "linha": 865,
       "trecho": "\"Cada componente mantém a garantia do próprio fabricante, e a montagem/configuração tem a garantia do serviço. É mais granular: troca-se apenas a peça que falhou, mas alguém precis",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8168,7 +8179,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/lib/servicosCore.ts",
-      "linha": 1827,
+      "linha": 1904,
       "trecho": "\"O teste final tem um roteiro mínimo que não pulamos: monitor remontado, ligado em duas entradas de vídeo diferentes, verificação de uniformidade de brilho e período contínuo de fu",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8213,7 +8224,7 @@
       "familiaTitulo": "Garantia",
       "risco": "Prazo ou abrangência divergente da política comercial central.",
       "arquivo": "src/pages/AssistenciaEletrodomesticosInteligentesCuritiba.tsx",
-      "linha": 156,
+      "linha": 163,
       "trecho": "{ i: <Shield className=\"w-7 h-7 text-accent\" />, t: \"Garantia de 90 dias\", d: \"Em serviços e peças, formalizada por escrito.\" },",
       "classificacao": "COMPROVADA",
       "criterio": "Prazo e escopo vêm da fonte comercial única",
@@ -8267,7 +8278,7 @@
       "familiaTitulo": "Identificação do técnico",
       "risco": "Compromisso operacional; precisa ser cumprido em todo atendimento.",
       "arquivo": "src/pages/AtendimentoDomicilio.tsx",
-      "linha": 42,
+      "linha": 40,
       "trecho": "title: \"Técnico Identificado\",",
       "classificacao": "INSTITUCIONAL",
       "criterio": "Compromisso operacional do negócio, não métrica",

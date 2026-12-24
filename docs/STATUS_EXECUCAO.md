@@ -799,3 +799,18 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - Polyfill mínimo adicionado em `src/router.tsx` antes da criação do router/renderização, pois dependências do pacote ainda usam `Object.hasOwn`; nenhuma dependência foi editada.
 - Verificação automática: build OK. Testes focados: 77/77. Navegador com `Object.hasOwn` nativo removido: Home, formulário, abertura do funil e `/servicos/formatacao-computador/batel` passaram, sem erro de compatibilidade; navegações marcadas com UTMs de QA.
 - `npm run build` concluído com código 0; artefatos automáticos do prebuild foram restaurados para preservar o escopo. Avisos preexistentes de hidratação da Home foram observados e não alterados nesta correção. Nenhuma publicação solicitada ou realizada.
+
+## 24/12/2026 — landing B2B de campanha `/suporte-ti-empresas`
+
+- Decisão do proprietário: `/empresas` existente permanece intacta; a landing de anúncio (suporte de TI só para empresas) fica em endereço separado.
+- Feito: rota `src/routes/suporte-ti-empresas.tsx` (noindex, fora do sitemap), página em `src/components/empresas-lp/EmpresasLanding.tsx`, validação em `src/lib/propostasEmpresas.ts`, gravação em `src/lib/propostasEmpresas.functions.ts` (tabela `propostas_empresas`, leitura só por administradores) e aviso por e-mail ao dono do projeto.
+- Única mudança global: `src/routes/__root.tsx` deixa de montar WhatsApp flutuante, triagem e busca nesse endereço. Nenhuma página existente alterada.
+- Exceção `plano-mensal` registrada em `scripts/trust-claims-allowlist.json` para os dois arquivos da landing (oferta definida pelo proprietário, sem preço publicado); inventário de afirmações regenerado.
+- Validado: 3 testes de validação; navegador 1280 e 390 (sem links para páginas do site além dos avisos legais de cookies, sem WhatsApp); envio de teste gravado, aviso enviado e linha de teste removida; `npm run build` código 0.
+- `npm run verify`: 33/36 gates sem teste passaram após os ajustes; `check:security` e 2 testes dependem de Docker/`git init`, indisponíveis neste ambiente (não verificados aqui). Não publicado.
+
+### 24/12/2026 — preços aprovados na landing B2B
+
+- Escopo limitado a `/suporte-ti-empresas`: Essencial R$ 499/mês (até 5 computadores), Profissional R$ 899/mês (até 10) e Empresarial R$ 1.499/mês (até 20), valores aprovados pelo proprietário.
+- Apenas os cards e a frase diretamente relacionada à definição de preço/escopo foram ajustados; formulário, rotas, demais páginas e regras B2B preservados. Exceção de `plano-mensal` atualizada com os valores aprovados.
+- `npm run check:trust-claims` e `npm run build` passaram. Prévia em 1280 px confirmou os três valores nos cards e ausência de link público de WhatsApp, com navegação marcada por UTMs de QA. Não publicado.

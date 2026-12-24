@@ -81,6 +81,7 @@ import { Route as StatusRouteImport } from './routes/status'
 import { Route as StatusDaOrdemDeServicoRouteImport } from './routes/status-da-ordem-de-servico'
 import { Route as StatusDeAnunciosRouteImport } from './routes/status-de-anuncios'
 import { Route as StatusOsRouteImport } from './routes/status-os'
+import { Route as SuporteTiEmpresasRouteImport } from './routes/suporte-ti-empresas'
 import { Route as TecnicoInformaticaAlmiranteTamandareRouteImport } from './routes/tecnico-informatica-almirante-tamandare'
 import { Route as TecnicoInformaticaAraucariaRouteImport } from './routes/tecnico-informatica-araucaria'
 import { Route as TecnicoInformaticaCampoLargoRouteImport } from './routes/tecnico-informatica-campo-largo'
@@ -871,6 +872,11 @@ const StatusDeAnunciosRoute = StatusDeAnunciosRouteImport.update({
 const StatusOsRoute = StatusOsRouteImport.update({
   id: '/status-os',
   path: '/status-os',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuporteTiEmpresasRoute = SuporteTiEmpresasRouteImport.update({
+  id: '/suporte-ti-empresas',
+  path: '/suporte-ti-empresas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TecnicoInformaticaAlmiranteTamandareRoute =
@@ -3234,6 +3240,7 @@ export interface FileRoutesByFullPath {
   '/status-da-ordem-de-servico': typeof StatusDaOrdemDeServicoRoute
   '/status-de-anuncios': typeof StatusDeAnunciosRoute
   '/status-os': typeof StatusOsRoute
+  '/suporte-ti-empresas': typeof SuporteTiEmpresasRoute
   '/tecnico-informatica-almirante-tamandare': typeof TecnicoInformaticaAlmiranteTamandareRoute
   '/tecnico-informatica-araucaria': typeof TecnicoInformaticaAraucariaRoute
   '/tecnico-informatica-campo-largo': typeof TecnicoInformaticaCampoLargoRoute
@@ -3733,6 +3740,7 @@ export interface FileRoutesByTo {
   '/status-da-ordem-de-servico': typeof StatusDaOrdemDeServicoRoute
   '/status-de-anuncios': typeof StatusDeAnunciosRoute
   '/status-os': typeof StatusOsRoute
+  '/suporte-ti-empresas': typeof SuporteTiEmpresasRoute
   '/tecnico-informatica-almirante-tamandare': typeof TecnicoInformaticaAlmiranteTamandareRoute
   '/tecnico-informatica-araucaria': typeof TecnicoInformaticaAraucariaRoute
   '/tecnico-informatica-campo-largo': typeof TecnicoInformaticaCampoLargoRoute
@@ -4233,6 +4241,7 @@ export interface FileRoutesById {
   '/status-da-ordem-de-servico': typeof StatusDaOrdemDeServicoRoute
   '/status-de-anuncios': typeof StatusDeAnunciosRoute
   '/status-os': typeof StatusOsRoute
+  '/suporte-ti-empresas': typeof SuporteTiEmpresasRoute
   '/tecnico-informatica-almirante-tamandare': typeof TecnicoInformaticaAlmiranteTamandareRoute
   '/tecnico-informatica-araucaria': typeof TecnicoInformaticaAraucariaRoute
   '/tecnico-informatica-campo-largo': typeof TecnicoInformaticaCampoLargoRoute
@@ -4734,6 +4743,7 @@ export interface FileRouteTypes {
     | '/status-da-ordem-de-servico'
     | '/status-de-anuncios'
     | '/status-os'
+    | '/suporte-ti-empresas'
     | '/tecnico-informatica-almirante-tamandare'
     | '/tecnico-informatica-araucaria'
     | '/tecnico-informatica-campo-largo'
@@ -5233,6 +5243,7 @@ export interface FileRouteTypes {
     | '/status-da-ordem-de-servico'
     | '/status-de-anuncios'
     | '/status-os'
+    | '/suporte-ti-empresas'
     | '/tecnico-informatica-almirante-tamandare'
     | '/tecnico-informatica-araucaria'
     | '/tecnico-informatica-campo-largo'
@@ -5732,6 +5743,7 @@ export interface FileRouteTypes {
     | '/status-da-ordem-de-servico'
     | '/status-de-anuncios'
     | '/status-os'
+    | '/suporte-ti-empresas'
     | '/tecnico-informatica-almirante-tamandare'
     | '/tecnico-informatica-araucaria'
     | '/tecnico-informatica-campo-largo'
@@ -6232,6 +6244,7 @@ export interface RootRouteChildren {
   StatusDaOrdemDeServicoRoute: typeof StatusDaOrdemDeServicoRoute
   StatusDeAnunciosRoute: typeof StatusDeAnunciosRoute
   StatusOsRoute: typeof StatusOsRoute
+  SuporteTiEmpresasRoute: typeof SuporteTiEmpresasRoute
   TecnicoInformaticaAlmiranteTamandareRoute: typeof TecnicoInformaticaAlmiranteTamandareRoute
   TecnicoInformaticaAraucariaRoute: typeof TecnicoInformaticaAraucariaRoute
   TecnicoInformaticaCampoLargoRoute: typeof TecnicoInformaticaCampoLargoRoute
@@ -7163,6 +7176,13 @@ declare module '@tanstack/react-router' {
       path: '/status-os'
       fullPath: '/status-os'
       preLoaderRoute: typeof StatusOsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/suporte-ti-empresas': {
+      id: '/suporte-ti-empresas'
+      path: '/suporte-ti-empresas'
+      fullPath: '/suporte-ti-empresas'
+      preLoaderRoute: typeof SuporteTiEmpresasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tecnico-informatica-almirante-tamandare': {
@@ -10217,6 +10237,7 @@ const rootRouteChildren: RootRouteChildren = {
   StatusDaOrdemDeServicoRoute: StatusDaOrdemDeServicoRoute,
   StatusDeAnunciosRoute: StatusDeAnunciosRoute,
   StatusOsRoute: StatusOsRoute,
+  SuporteTiEmpresasRoute: SuporteTiEmpresasRoute,
   TecnicoInformaticaAlmiranteTamandareRoute:
     TecnicoInformaticaAlmiranteTamandareRoute,
   TecnicoInformaticaAraucariaRoute: TecnicoInformaticaAraucariaRoute,
