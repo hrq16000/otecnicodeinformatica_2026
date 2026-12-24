@@ -960,3 +960,305 @@
     grid-row: 1/3;
   }
 }
+
+/* R7 — macro gallery, not the maintenance cover. The hardware photograph
+   occupies a full-height tangential panel; the service ticket is its counterpart. */
+.nc-hero.nc-hero--r7 {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - clamp(1.4rem, 4vw, 4rem));
+  max-width: 1550px;
+  min-height: clamp(560px, 77svh, 780px);
+  margin: clamp(0.75rem, 1.3vw, 1.5rem) auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+  overflow: clip;
+  border: 1px solid #5e9bad69;
+  border-radius: 0.8rem 0.8rem 0.15rem 0.15rem;
+  background: #09212b;
+}
+.nc-hero--r7 .nc-hero-copy {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  padding: clamp(1.3rem, 4.35vw, 4rem);
+  background:
+    radial-gradient(ellipse at 15% 0%, #2558659a, transparent 56%),
+    linear-gradient(145deg, #0d2d3a, #071820 72%);
+}
+.nc-hero--r7 .nc-crumb {
+  margin: 0 0 1.5rem;
+  font-size: 0.78rem;
+  color: #d0edf2;
+}
+.nc-hero-chapter {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border-top: 1px solid #659ba980;
+  padding-top: 0.8rem;
+  margin-bottom: 1.15rem;
+  font:
+    650 0.69rem/1.35 ui-monospace,
+    monospace;
+  color: #aee9f6;
+  letter-spacing: 0.12em;
+}
+.nc-hero--r7 .nc-eyebrow {
+  color: #aee9f6;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+}
+.nc-hero--r7 h1 {
+  font-size: clamp(2.75rem, 5.3vw, 5.5rem);
+  line-height: 0.96;
+  margin: 0.25rem 0 1.15rem;
+  letter-spacing: -0.063em;
+  color: #f6feff;
+}
+.nc-hero--r7 h1 em {
+  color: #aee9f6;
+}
+.nc-hero--r7 .nc-lead {
+  display: block;
+  color: #d4e5e9;
+  font-size: clamp(1rem, 1.35vw, 1.23rem);
+  line-height: 1.5;
+  margin: 0 0 1.35rem;
+}
+.nc-hero-ticket {
+  width: 100%;
+  padding: 1rem 0 0;
+  border-top: 1px solid #7babba91;
+}
+.nc-hero--r7 .nc-offer {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0 0 0.5rem;
+}
+.nc-hero--r7 .nc-offer strong {
+  font-size: clamp(2.8rem, 4.5vw, 4.8rem);
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+.nc-hero--r7 .nc-terms {
+  color: #d4e5e9;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+.nc-hero--r7 .nc-action {
+  width: 100%;
+  max-width: 24rem;
+  border-radius: 0.25rem;
+  background: #daf8ff;
+}
+.nc-hero--r7 .nc-hero-picture {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  margin: 0;
+  min-width: 0;
+  min-height: 100%;
+  overflow: clip;
+}
+.nc-hero--r7 .nc-macro-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  background: #10282f;
+  border: 0;
+  transform: none;
+}
+.nc-hero--r7 .nc-macro-frame img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  display: block;
+  object-fit: cover;
+  object-position: 48% 56%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.nc-hero--r7 .nc-macro-frame::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(0deg, #041219d9, transparent 30%),
+    linear-gradient(145deg, #09202a60, transparent 50%);
+  pointer-events: none;
+}
+.nc-hero-lab-label {
+  position: absolute;
+  left: 1.5rem;
+  top: 1.5rem;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #aee9f68c;
+  background: #06151de3;
+  color: #e7fcff;
+  font:
+    650 0.74rem/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.nc-hero-lab-label span:first-child {
+  color: #aee9f6;
+}
+.nc-hero--r7 .nc-hero-picture figcaption {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  color: #e8fbff;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .nc-hero--r7 {
+      view-timeline-name: --nb-r7-cleaning;
+    }
+    .nc-hero--r7 .nc-macro-frame img {
+      animation: nc-r7-macro-focus linear both;
+      animation-timeline: --nb-r7-cleaning;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes nc-r7-macro-focus {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.11) translateY(2%);
+      }
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .nc-hero.nc-hero--r7 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    min-height: 0;
+  }
+  .nc-hero--r7 .nc-hero-copy {
+    padding: 1.6rem;
+  }
+  .nc-hero--r7 h1 {
+    font-size: clamp(2.7rem, 5.2vw, 4.3rem);
+  }
+}
+@media (max-width: 639px) {
+  .nc-hero.nc-hero--r7 {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 1.25rem);
+  }
+  .nc-hero--r7 .nc-hero-copy {
+    padding: 1.15rem;
+    display: grid;
+  }
+  .nc-hero--r7 .nc-crumb {
+    margin-bottom: 0.8rem;
+  }
+  .nc-hero-chapter {
+    margin-bottom: 0.7rem;
+  }
+  .nc-hero--r7 .nc-eyebrow {
+    margin-bottom: 0.65rem !important;
+  }
+  .nc-hero--r7 h1 {
+    font-size: clamp(2.65rem, 10vw, 3.65rem);
+    margin: 0 0 0.7rem;
+  }
+  .nc-hero--r7 .nc-lead {
+    font-size: 0.96rem;
+    margin: 0 0 0.9rem;
+  }
+  .nc-hero--r7 .nc-hero-ticket {
+    padding-top: 0.75rem;
+  }
+  .nc-hero--r7 .nc-hero-picture {
+    min-height: 0;
+    aspect-ratio: 1.62;
+    display: block;
+  }
+  .nc-hero--r7 .nc-hero-picture figcaption {
+    left: 0.7rem;
+    right: 0.7rem;
+    bottom: 0.25rem;
+    font-size: 0.66rem;
+  }
+  .nc-hero-lab-label {
+    top: 0.6rem;
+    left: 0.6rem;
+    font-size: 0.63rem;
+    padding: 0.4rem 0.55rem;
+  }
+}
+
+/* Keep the product and the offer above the fold without clipping editorial
+   content; the longer technical introduction continues immediately below. */
+.nc-hero--r7 h1 {
+  letter-spacing: -0.05em;
+}
+@media (max-width: 639px) {
+  .nc-hero.nc-hero--r7 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+  .nc-hero--r7 .nc-hero-copy {
+    display: contents;
+  }
+  .nc-hero--r7 .nc-hero-copy > * {
+    grid-column: 1;
+    margin-inline: 1rem;
+  }
+  .nc-hero--r7 .nc-crumb {
+    grid-row: 1;
+    margin-block: 0;
+  }
+  .nc-hero--r7 .nc-hero-chapter {
+    grid-row: 2;
+    width: auto;
+    margin-block: 0;
+    padding-top: 0.6rem;
+  }
+  .nc-hero--r7 .nc-eyebrow {
+    grid-row: 3;
+    margin-block: 0 !important;
+  }
+  .nc-hero--r7 h1 {
+    grid-row: 4;
+    margin-block: 0;
+  }
+  .nc-hero--r7 .nc-hero-ticket {
+    grid-row: 5;
+    width: auto;
+    padding-bottom: 0.15rem;
+  }
+  .nc-hero--r7 .nc-hero-picture {
+    grid-row: 6;
+    margin: 0;
+  }
+  .nc-hero--r7 .nc-lead {
+    grid-row: 7;
+    margin-block: 0 1rem;
+    padding-block: 0.15rem;
+  }
+}

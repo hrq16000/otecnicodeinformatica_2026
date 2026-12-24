@@ -1,353 +1,552 @@
-.repair-notebook {
-  margin-top: 1rem;
-  color: white;
-  max-width: 38rem;
-}
-.repair-notebook summary,
-.repair-notebook a {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 0.6rem;
-  font-weight: 650;
-  color: #abebff;
-  line-height: 1.3;
-}
-.repair-notebook summary::before {
-  content: "+";
-  font: 1.3rem monospace;
-}
-.repair-notebook details[open] > summary::before {
-  content: "−";
-}
-.repair-notebook details {
-  border-top: 1px solid #ffffff42;
-}
-.repair-notebook details div {
-  padding-inline: 1rem;
-  background: #0004;
-}
-.repair-notebook p {
-  padding: 0.65rem 0;
-  font-size: 0.96rem;
-}
-.repair-notebook a {
-  text-decoration: underline;
-  text-underline-offset: 0.24em;
-}
-.repair-notebook :focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-.commercial-hero:has(.repair-notebook) {
-  background: #081924;
+/* R7 — Caderno de inspeção. Optical full-bleed cover followed by an
+   editorial, keyboard-operable diagnosis index. No global layout rules. */
+.commercial-hero:has(.repair-notebook-cover-media) {
+  --nb-night: #071419;
+  --nb-paper: #e9f4f6;
+  --nb-ice: #bceefa;
+  background: var(--nb-night);
   isolation: isolate;
   overflow: clip;
 }
-.commercial-hero:has(.repair-notebook) > div:first-child {
-  background:
-    radial-gradient(ellipse at 86% 24%, #4aaed333, transparent 43%),
-    linear-gradient(122deg, #081924, #102a38 75%, #061319);
+.commercial-hero:has(.repair-notebook-cover-media)::after {
+  display: none;
 }
-.commercial-hero:has(.repair-notebook) h1 span {
-  color: #abebff;
+.commercial-hero:has(.repair-notebook-cover-media) > div:first-child {
+  background: linear-gradient(155deg, #081921, #152b32 55%, #08151a);
 }
-.repair-notebook-scene {
-  margin: 0 0 1rem;
-  min-width: 0;
-  perspective: 1100px;
+.commercial-hero:has(.repair-notebook-cover-media) > .container {
+  max-width: 1600px;
+  width: 100%;
+  padding: clamp(0.75rem, 1.6vw, 1.5rem) clamp(0.75rem, 2.7vw, 2.5rem)
+    clamp(2.4rem, 5vw, 5rem);
 }
-.repair-notebook-orbit {
+.commercial-hero:has(.repair-notebook-cover-media) [data-ai-entry-slot] {
+  max-width: none;
+  width: 100%;
+}
+.service-cinematic-cover:has(.repair-notebook-cover-media) {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 2.7 / 1;
-  border: 1px solid #a1e7f17a;
-  padding: 0.45rem;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 19px, #91e6ff18 19px 20px),
-    repeating-linear-gradient(90deg, transparent 0 19px, #91e6ff18 19px 20px),
-    linear-gradient(135deg, #0a171e, #244c5c);
-  box-shadow: 0 16px 40px #0005;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: clamp(530px, 78svh, 760px);
+  padding: clamp(1.4rem, 4.5vw, 4.7rem);
+  overflow: clip;
+  border-radius: 1rem 1rem 0.15rem 0.15rem;
+  background: #0d242b;
 }
-.repair-notebook-lens {
+.repair-notebook-cover-media {
   position: absolute;
-  inset: 0.45rem;
+  z-index: -1;
+  inset: 0;
+  margin: 0;
   overflow: hidden;
-  background: #132932;
-  border: 1px solid #b3e7ef77;
 }
-.repair-notebook-lens img {
+.repair-notebook-cover-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 48%;
-  display: block;
+  object-position: 58% 52%;
 }
-.repair-notebook-lens::after {
+.repair-notebook-cover-media::after {
+  content: "";
   position: absolute;
   inset: 0;
-  content: "";
-  pointer-events: none;
   background:
-    linear-gradient(120deg, #071b2c88, transparent 65%),
-    repeating-linear-gradient(0deg, transparent 0 31px, #a7e8ff15 31px 32px);
+    linear-gradient(90deg, #020b12f0, #07131ca0 37%, transparent 78%),
+    linear-gradient(0deg, #02090df5, #07121970 27%, transparent 61%, #030c1377);
+  pointer-events: none;
 }
-.repair-notebook-scan {
+.repair-notebook-cover-light {
   position: absolute;
   z-index: 1;
   inset: 0;
-  transform: translateX(55%);
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    #94e4fa23 52%,
+    transparent 65%
+  );
   pointer-events: none;
 }
-.repair-notebook-scan::before {
-  content: "";
-  display: block;
-  height: 100%;
-  width: 1px;
-  background: #c0faff;
-  box-shadow: 0 0 22px 2px #8be3ff88;
-}
-.repair-notebook-corner,
-.repair-notebook-crosshair,
-.repair-notebook-side {
+.repair-notebook-cover-coordinate {
   position: absolute;
   z-index: 2;
-  color: #d1f4ff;
+  right: 2.4rem;
+  top: 2.4rem;
+  display: grid;
+  gap: 0.25rem;
+  text-align: right;
+  color: #eaffff;
   font:
-    700 0.66rem/1.2 system-ui,
-    sans-serif;
+    650 0.7rem/1.4 ui-monospace,
+    monospace;
   letter-spacing: 0.11em;
-  pointer-events: none;
 }
-.repair-notebook-corner {
-  top: 1rem;
-  left: 1rem;
-  padding: 0.45rem;
-  background: #07141dec;
-  border-left: 2px solid #a8ebff;
+.repair-notebook-cover-coordinate span:first-child {
+  font-size: 1rem;
+  color: #bceefa;
 }
-.repair-notebook-crosshair {
-  color: white;
-  right: 1.25rem;
+.repair-notebook-cover-media figcaption {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1rem, 3vw, 2.4rem);
   bottom: 1rem;
-  font-size: 1.5rem;
+  color: #e6f7fa;
+  font-size: 0.69rem;
+  background: #071419ce;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.2rem;
 }
-.repair-notebook-side {
-  display: none;
+.repair-notebook-cover-media figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
-.repair-notebook-scene figcaption {
+.service-cinematic-cover:has(.repair-notebook-cover-media)
+  .service-cinematic-headline {
+  grid-row: 1;
+  max-width: 64%;
+}
+.service-cinematic-cover:has(.repair-notebook-cover-media)
+  .service-cinematic-headline
+  > span {
+  color: #e5faff;
+  background: #04171caa;
+  border: 1px solid #a9dbe488;
+}
+.service-cinematic-cover:has(.repair-notebook-cover-media)
+  .service-cinematic-headline
+  > span
+  > span {
+  background: #bceefa;
+}
+.service-cinematic-cover:has(.repair-notebook-cover-media) h1 {
+  font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.067em;
+  text-wrap: balance;
+  color: #f5ffff;
+  text-shadow: 0 3px 22px #03101b80;
+}
+.service-cinematic-cover:has(.repair-notebook-cover-media) h1 span {
+  display: block;
+  font-size: 0.43em;
+  color: #bceefa;
+  margin-top: 0.7em;
+  line-height: 1.12;
+  letter-spacing: -0.026em;
+}
+.service-cinematic-cover:has(.repair-notebook-cover-media)
+  .service-cinematic-offer {
+  grid-row: 3;
+  align-self: end;
+  max-width: 42rem;
+  padding-bottom: 1rem;
+}
+.service-cinematic-cover:has(.repair-notebook-cover-media)
+  .service-cinematic-offer
+  p {
+  max-width: 45ch;
+  font-size: clamp(1rem, 1.4vw, 1.24rem);
+  color: #f0fcff;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  text-shadow: 0 1px 5px #000;
+}
+.service-cinematic-cover:has(.repair-notebook-cover-media)
+  .service-cinematic-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.1rem 0.6rem;
-  color: #e1f8ff;
-  font-size: 0.7rem;
-  line-height: 1.4;
-  padding-top: 0.45rem;
+  gap: 0.8rem 1.25rem;
+  align-items: center;
 }
-.repair-notebook-scene figcaption > span:first-child {
-  font-weight: 700;
-  letter-spacing: 0.035em;
+.service-cinematic-cover:has(.repair-notebook-cover-media)
+  .service-cinematic-actions
+  > a:first-child {
+  color: #08222a;
+  background: #daf8ff;
+  border-radius: 0.25rem;
+  box-shadow: 0 12px 36px #04131c6b;
 }
-.repair-notebook-scene figcaption a {
-  display: inline;
-  min-height: 0;
-  font-size: inherit;
-  color: #d1f4ff;
-  font-weight: 500;
+.service-cinematic-cover:has(.repair-notebook-cover-media)
+  .service-cinematic-secondary {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  color: #f0fcff;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  font-weight: 650;
+}
+.commercial-hero:has(.repair-notebook-cover-media) .tldr {
+  display: block;
+  -webkit-line-clamp: unset;
+  color: #d0e7e9;
+  max-width: 78ch;
+  margin: 2rem auto 2.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+.repair-notebook {
+  color: #f0fcff;
+  max-width: 1250px;
+  margin: 0 auto 2.5rem;
+}
+.repair-notebook-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.repair-notebook-kicker {
+  color: #a9e6f3;
+  font:
+    650 0.73rem/1.45 ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.repair-notebook-editorial-copy h2 {
+  font-size: clamp(2.3rem, 4.5vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.048em;
+  margin: 0.6rem 0 1rem;
+  font-weight: 750;
+}
+.repair-notebook-editorial-copy > p:not(.repair-notebook-kicker) {
+  color: #d0e7e9;
+  line-height: 1.65;
+  margin-bottom: 1.3rem;
 }
 .repair-notebook-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block: 1px solid #8dd7f55c;
-  margin-block: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  border-block: 1px solid #81c5d34f;
+  padding: 0.8rem 0;
+  margin-bottom: 1.1rem;
+  font-size: 0.78rem;
 }
 .repair-notebook-steps > span {
-  display: grid;
-  min-width: 0;
-  gap: 0.22rem;
-  padding: 0.5rem 0.6rem;
-  color: #eff9fd;
-  font:
-    650 0.72rem/1.25 system-ui,
-    sans-serif;
-}
-.repair-notebook-steps > span + span {
-  border-left: 1px solid #8dd7f55c;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
 }
 .repair-notebook-steps b,
-.repair-notebook summary small {
-  color: #95e4fb;
+.repair-notebook-index summary small {
+  color: #a8e4f2;
   font:
-    700 0.72rem/1.2 system-ui,
-    sans-serif;
-  letter-spacing: 0.12em;
+    650 0.72rem/1.2 ui-monospace,
+    monospace;
 }
-.repair-notebook summary small {
-  flex-shrink: 0;
+.repair-notebook-index details {
+  border-bottom: 1px solid #9ad0db4a;
 }
-.repair-notebook details[open] > summary {
-  color: #fff;
+.repair-notebook-index summary {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 1rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  cursor: pointer;
+  color: #ebf9fc;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 650;
+  list-style: none;
+}
+.repair-notebook-index summary::-webkit-details-marker {
+  display: none;
+}
+.repair-notebook-index summary::after {
+  content: "+";
+  color: #a8e4f2;
+  font-size: 1.3rem;
+}
+.repair-notebook-index details[open] summary::after {
+  content: "−";
+}
+.repair-notebook-index details[open] summary {
+  color: #bceefa;
+}
+.repair-notebook-index details p {
+  color: #d0e7e9;
+  margin: 0 1rem 1rem 3rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.repair-notebook-macro {
+  margin: 0;
+  perspective: 1100px;
+}
+.repair-notebook-macro-frame {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 0.9;
+  border: 1px solid #a6d7df80;
+  border-radius: 0.3rem;
+  background: #112229;
+}
+.repair-notebook-macro-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.repair-notebook-macro-frame > span {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  color: #e9ffff;
+  background: #07171ccf;
+  padding: 0.5rem;
+  font:
+    650 0.7rem/1.3 ui-monospace,
+    monospace;
+}
+.repair-notebook-macro figcaption {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.65rem;
+  color: #d0e7e9;
+  font-size: 0.76rem;
+}
+.repair-notebook-macro figcaption strong {
+  font-size: 1rem;
+  color: #f0fcff;
+}
+.repair-notebook a {
+  color: #bceefa;
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
-@media (min-width: 1024px) {
-  .commercial-hero:has(.repair-notebook) [data-ai-entry-slot] {
-    width: 54%;
-  }
-  .repair-notebook-scene {
-    position: absolute;
-    right: 2rem;
-    top: 11%;
-    width: 39%;
-    max-width: 560px;
-  }
-  .repair-notebook-orbit {
-    aspect-ratio: 0.92 / 1;
-    transform: rotateY(-8deg) rotateX(4deg);
-    transform-origin: center;
-  }
-  .repair-notebook-lens {
-    inset: 1rem;
-  }
-  .repair-notebook-orbit::before {
-    position: absolute;
-    inset: 0.5rem;
-    z-index: -1;
-    border: 1px solid #86d4f080;
-    content: "";
-    transform: translate3d(0.9rem, -0.9rem, -18px);
-    pointer-events: none;
-  }
-  .repair-notebook-side {
-    right: -1.4rem;
-    top: 1.5rem;
-    writing-mode: vertical-rl;
-    display: block;
-  }
+.repair-notebook-continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 2rem;
+  padding-block: 1rem;
+  border-block: 1px solid #81c5d34f;
+}
+.repair-notebook-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+}
+.repair-notebook-links a,
+.repair-notebook-cleaning {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.repair-notebook :focus-visible,
+.service-cinematic-cover:has(.repair-notebook-cover-media) :focus-visible {
+  outline: 3px solid #d4fbff;
+  outline-offset: 3px;
+}
+.commercial-hero:has(.repair-notebook-cover-media) #notebook-triagem {
+  scroll-margin-top: 7rem;
+  margin-inline: auto;
+}
+.commercial-hero:has(.repair-notebook-cover-media) #notebook-triagem + div,
+.commercial-hero:has(.repair-notebook-cover-media) #notebook-triagem + div + p {
+  max-width: 48rem;
+  margin-inline: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .repair-notebook-orbit {
-      view-timeline-name: --nb-inspection;
-      view-timeline-axis: block;
+    .service-cinematic-cover:has(.repair-notebook-cover-media) {
+      view-timeline-name: --nb-cover;
     }
-    .repair-notebook-lens img {
-      animation: repair-notebook-photo linear both;
-      animation-timeline: --nb-inspection;
+    .repair-notebook-cover-media img {
+      animation: nb-cover-focus linear both;
+      animation-timeline: --nb-cover;
+      animation-range: exit 0% exit 100%;
+    }
+    .repair-notebook-macro {
+      view-timeline-name: --nb-macro;
+    }
+    .repair-notebook-macro-frame img {
+      animation: nb-macro-focus linear both;
+      animation-timeline: --nb-macro;
       animation-range: entry 0% exit 100%;
     }
-    .repair-notebook-scan {
-      animation: repair-notebook-scan linear both;
-      animation-timeline: --nb-inspection;
-      animation-range: entry 0% exit 100%;
-    }
-    @keyframes repair-notebook-photo {
+    @keyframes nb-cover-focus {
       from {
-        transform: scale(1.015) translateY(-1%);
+        transform: scale(1);
       }
       to {
-        transform: scale(1.13) translateY(2%);
+        transform: scale(1.12) translateY(2%);
       }
     }
-    @keyframes repair-notebook-scan {
+    @keyframes nb-macro-focus {
       from {
-        transform: translateX(15%);
+        transform: scale(1.025) translateY(-1%);
       }
       to {
-        transform: translateX(85%);
+        transform: scale(1.12) translateY(2%);
       }
     }
   }
 }
+@media (max-width: 1023px) {
+  .service-cinematic-cover:has(.repair-notebook-cover-media)
+    .service-cinematic-headline {
+    max-width: 78%;
+  }
+  .repair-notebook-editorial {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.7rem;
+  }
+  .repair-notebook-macro-frame {
+    aspect-ratio: 1.75;
+  }
+}
 @media (max-width: 639px) {
-  body:has(.repair-notebook) [data-consent-banner-shell] {
+  .commercial-hero:has(.repair-notebook-cover-media) > .container {
+    padding-inline: 0.7rem;
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media) {
+    min-height: max(510px, calc(100svh - 265px));
+    padding: 1.1rem;
+    border-radius: 0.75rem 0.75rem 0.15rem 0.15rem;
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media)
+    .service-cinematic-headline {
+    max-width: 100%;
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media) h1 {
+    font-size: clamp(2.25rem, 9.2vw, 3.2rem);
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media) h1 span {
+    font-size: 0.54em;
+  }
+  .repair-notebook-cover-media img {
+    object-position: 51% 55%;
+  }
+  .repair-notebook-cover-media::after {
+    background: linear-gradient(
+      180deg,
+      #021017f5,
+      #06141b80 36%,
+      transparent 54%,
+      #031017ed 80%
+    );
+  }
+  .repair-notebook-cover-coordinate {
+    display: none;
+  }
+  .repair-notebook-cover-media figcaption {
+    bottom: 0.45rem;
+    right: 0.45rem;
+    font-size: 0.6rem;
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media)
+    .service-cinematic-offer {
+    padding-bottom: 0.9rem;
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media)
+    .service-cinematic-offer
+    p {
+    font-size: 0.94rem;
+    line-height: 1.43;
+    margin-bottom: 0.7rem;
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media)
+    .service-cinematic-actions {
+    gap: 0.3rem;
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media)
+    .service-cinematic-actions
+    > a:first-child {
+    width: 100%;
+    min-height: 48px;
+  }
+  .service-cinematic-cover:has(.repair-notebook-cover-media)
+    .service-cinematic-secondary {
+    min-height: 42px;
+    font-size: 0.86rem;
+  }
+  .commercial-hero:has(.repair-notebook-cover-media) .tldr,
+  .repair-notebook {
+    padding-inline: 0.45rem;
+  }
+  .repair-notebook-macro-frame {
+    aspect-ratio: 1.35;
+  }
+  body:has(.repair-notebook-cover-media) [data-consent-banner-shell] {
     width: calc(100vw - 24px) !important;
     max-width: 420px;
     padding: 8px 10px !important;
   }
-  body:has(.repair-notebook) [data-consent-banner-shell] > div {
+  body:has(.repair-notebook-cover-media) [data-consent-banner-shell] > div {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px !important;
   }
-  body:has(.repair-notebook) [data-consent-banner-shell] button {
+  body:has(.repair-notebook-cover-media) [data-consent-banner-shell] button {
     white-space: normal !important;
     padding: 4px 5px !important;
     min-height: 44px !important;
     font-size: 12px !important;
   }
-  html:has(.repair-notebook) {
+  html:has(.repair-notebook-cover-media) {
     scroll-padding-bottom: calc(var(--consent-banner-h, 0px) + 92px);
   }
 }
 @media (min-width: 1024px) {
-  body:has(.repair-notebook) [data-consent-banner-shell] {
+  body:has(.repair-notebook-cover-media) [data-consent-banner-shell] {
     left: auto !important;
     right: 12px !important;
   }
 }
 
-.repair-notebook-links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 1rem;
-  padding-bottom: 0.65rem;
+/* The photo credit never competes with the fixed contact widget. The
+   macro panel has an independent perspective plane, not a fake thermal scan. */
+@media (min-width: 1024px) {
+  .repair-notebook-cover-media figcaption {
+    top: 5.6rem;
+    bottom: auto;
+  }
 }
-.repair-notebook-links a {
-  font-size: 0.9rem;
-  font-weight: 600;
+.service-cinematic-cover:has(.repair-notebook-cover-media) h1 {
+  letter-spacing: -0.05em;
+}
+.repair-notebook-editorial-copy h2 {
+  letter-spacing: -0.035em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .repair-notebook-macro {
+      perspective: 1200px;
+    }
+    .repair-notebook-macro-frame {
+      transform-origin: center;
+      animation: nb-macro-plane linear both;
+      animation-timeline: --nb-macro;
+      animation-range: entry 0% cover 50%;
+    }
+    @keyframes nb-macro-plane {
+      from {
+        transform: rotateY(-7deg) rotateX(3deg) translateZ(-18px);
+      }
+      to {
+        transform: rotateY(0deg) rotateX(0deg) translateZ(0);
+      }
+    }
+  }
 }
 
-/* Keep the local service label and the complete introduction legible. */
-.commercial-hero:has(.repair-notebook) [data-ai-entry-slot] > span:first-child {
-  color: #b4eaff;
-  border-color: #91e6ff55;
-}
-.commercial-hero:has(.repair-notebook)
-  [data-ai-entry-slot]
-  > span:first-child
-  > span {
-  background: #a8ebff;
-}
-.commercial-hero:has(.repair-notebook) .tldr {
-  display: block;
-  -webkit-line-clamp: unset;
-}
-
-/* R6 — notebook editorial rhythm: explicit subtitle, a larger inspection
-   photograph on small screens, and a full-width tablet composition. */
-.commercial-hero:has(.repair-notebook) h1 span {
-  display: block;
-  margin-top: 0.24em;
-  font-size: 0.78em;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
-}
-@media (max-width: 1023px) {
-  .repair-notebook {
-    max-width: 100%;
-  }
-  .repair-notebook-orbit {
-    aspect-ratio: 2.05 / 1;
-  }
-  .repair-notebook-lens img {
-    object-position: 50% 52%;
-  }
-}
 @media (max-width: 639px) {
-  .commercial-hero:has(.repair-notebook) > .container {
-    padding-top: 1.5rem;
-  }
-  .commercial-hero:has(.repair-notebook) .tldr {
-    line-height: 1.55;
-  }
-  .repair-notebook-orbit {
-    aspect-ratio: 1.72 / 1;
-  }
-  .repair-notebook-scene figcaption {
-    gap: 0.15rem 0.6rem;
+  .service-cinematic-cover:has(.repair-notebook-cover-media)
+    .service-cinematic-actions
+    > a:first-child {
+    /* Keep the primary tap area clear of the independent floating contact. */
+    width: calc(100% - 62px);
   }
 }

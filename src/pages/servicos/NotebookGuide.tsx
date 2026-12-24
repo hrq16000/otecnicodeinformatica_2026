@@ -26,85 +26,120 @@ const symptoms = [
     "Anote quando começaram e em quais tarefas aparecem. Se houver arquivos em risco, priorize a preservação dos dados antes de tentar reinstalar o sistema.",
   ],
 ];
+export function NotebookCover() {
+  return (
+    <figure className="repair-notebook-cover-media">
+      <img
+        src="/fotos/cinematic-notebook/process.webp"
+        width={1050}
+        height={700}
+        alt="Fotografia editorial de mãos trabalhando na memória de um notebook aberto"
+        fetchPriority="high"
+      />
+      <span className="repair-notebook-cover-light" aria-hidden="true" />
+      <div className="repair-notebook-cover-coordinate" aria-hidden="true">
+        <span>LAB / 01</span>
+        <span>INSPEÇÃO TÉCNICA</span>
+      </div>
+      <figcaption>
+        Foto editorial ·{" "}
+        <a href="https://www.pexels.com/photo/a-hand-fixing-the-internal-parts-of-a-laptop-10558598/">
+          Elias Gamez / Pexels
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function NotebookGuide() {
   return (
-    <div className="repair-notebook">
-      <figure className="repair-notebook-scene">
-        <div className="repair-notebook-orbit">
-          <div className="repair-notebook-lens">
+    <section
+      className="repair-notebook"
+      aria-labelledby="repair-notebook-title"
+    >
+      <div className="repair-notebook-editorial">
+        <div className="repair-notebook-editorial-copy">
+          <p className="repair-notebook-kicker">02 / da peça ao sintoma</p>
+          <h2 id="repair-notebook-title">Não adivinhe a causa.</h2>
+          <p>
+            O mesmo sintoma pode vir de componentes diferentes. Escolha o que
+            percebeu e conte ao técnico na triagem.
+          </p>
+          <div
+            className="repair-notebook-steps"
+            aria-label="Etapas da avaliação"
+          >
+            <span>
+              <b>01</b> Sintoma
+            </span>
+            <span>
+              <b>02</b> Inspeção
+            </span>
+            <span>
+              <b>03</b> Diagnóstico
+            </span>
+          </div>
+          <div className="repair-notebook-index">
+            {symptoms.map(([title, body], index) => (
+              <details key={title} name="notebook-diagnostico-sintoma">
+                <summary>
+                  <small aria-hidden="true">0{index + 1}</small>
+                  <span>{title}</span>
+                </summary>
+                <p>{body}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <figure className="repair-notebook-macro">
+          <div className="repair-notebook-macro-frame">
             <img
-              src="/fotos/cinematic-notebook/process.webp"
-              width={1050}
-              height={700}
-              alt="Mãos trabalhando na parte interna de um notebook aberto"
+              src="/fotos/cinematic-notebook/heatsink.webp"
+              width={1000}
+              height={680}
+              alt="Módulo de refrigeração de notebook com ventoinha e aletas"
+              loading="lazy"
               decoding="async"
             />
-            <span className="repair-notebook-scan" aria-hidden="true" />
+            <span aria-hidden="true">02 / REFRIGERAÇÃO</span>
           </div>
-          <span className="repair-notebook-corner" aria-hidden="true">
-            01 / INSPEÇÃO
-          </span>
-          <span className="repair-notebook-crosshair" aria-hidden="true">
-            +
-          </span>
-          <span className="repair-notebook-side" aria-hidden="true">
-            DIAGNÓSTICO EM CAMADAS
-          </span>
-        </div>
-        <figcaption>
-          <span>Precisão nos detalhes.</span>
-          <span>
-            Foto editorial:{" "}
-            <a href="https://www.pexels.com/photo/a-hand-fixing-the-internal-parts-of-a-laptop-10558598/">
-              Elias Gamez / Pexels
-            </a>
-          </span>
-        </figcaption>
-      </figure>
-      <div className="repair-notebook-steps" aria-label="Etapas da avaliação">
-        <span>
-          <b>01</b> Sintoma
-        </span>
-        <span>
-          <b>02</b> Inspeção
-        </span>
-        <span>
-          <b>03</b> Diagnóstico
-        </span>
+          <figcaption>
+            <strong>Cada detalhe conta.</strong>
+            <span>
+              Foto editorial ·{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg">
+                Saud
+              </a>
+              {" · "}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                CC BY-SA 4.0
+              </a>
+              {" · recorte e compressão"}
+            </span>
+          </figcaption>
+        </figure>
       </div>
-      <details>
-        <summary>
-          Bateria, tela, calor ou lentidão? Identifique o sintoma
-        </summary>
+      <div className="repair-notebook-continue">
         <div>
-          {symptoms.map(([title, body], index) => (
-            <details key={title}>
-              <summary>
-                <small aria-hidden="true">0{index + 1}</small>
-                {title}
-              </summary>
-              <p>{body}</p>
-            </details>
-          ))}
+          <strong>Quer entender o próximo passo?</strong>
+          <nav
+            className="repair-notebook-links"
+            aria-label="Guias de diagnóstico"
+          >
+            <a href="/problemas/notebook-nao-liga">Notebook não liga</a>
+            <a href="/problemas/notebook-nao-carrega">Notebook não carrega</a>
+            <a href="/problemas/teclado-notebook-nao-funciona">
+              Teclado não funciona
+            </a>
+          </nav>
         </div>
-        <p>
-          Descreva o que observou no atendimento abaixo. O técnico confirma o
-          diagnóstico antes do reparo.
-        </p>
-        <nav
-          className="repair-notebook-links"
-          aria-label="Guias de diagnóstico"
+        <a
+          className="repair-notebook-cleaning"
+          href="/servicos/limpeza-interna-notebook"
         >
-          <a href="/problemas/notebook-nao-liga">Notebook não liga</a>
-          <a href="/problemas/notebook-nao-carrega">Notebook não carrega</a>
-          <a href="/problemas/teclado-notebook-nao-funciona">
-            Teclado não funciona
-          </a>
-        </nav>
-      </details>
-      <a href="/servicos/limpeza-interna-notebook">
-        Limpeza interna do notebook · {config.cleaning.notebook} ↗
-      </a>
-    </div>
+          Limpeza interna do notebook · {config.cleaning.notebook} ↗
+        </a>
+      </div>
+    </section>
   );
 }

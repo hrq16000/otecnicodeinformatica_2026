@@ -1380,3 +1380,94 @@ test("R16: Água Verde stays stable when its brand fonts arrive late", async ({ 
     await context.close();
   }
 });
+
+/** R7 notebook: new cover and thermal gallery remain operable without motion. */
+for (const width of [390, 768, 1440]) {
+  test(`Notebook R7 mantém CTA, índice e inspeção acessíveis em ${width}px`, async ({
+    page,
+    context,
+  }) => {
+    await context.route(
+      /^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/,
+      (request) => request.abort(),
+    );
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const url =
+      "/servicos/manutencao-de-notebook?utm_source=qa&utm_medium=test";
+    expect((await page.goto(url))?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.locator("h1")).toHaveCount(1);
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    await expect(reject).toBeVisible();
+    await reject.click();
+    await expect(reject).toBeHidden();
+    const cover = page.locator(".repair-notebook-cover-media img");
+    await expect(cover).toBeVisible();
+    expect(
+      await cover.evaluate((el) => getComputedStyle(el).animationName),
+    ).toBe("none");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    const symptom = page.locator(".repair-notebook-index summary").first();
+    await symptom.focus();
+    await symptom.press("Enter");
+    await expect(
+      page.locator(".repair-notebook-index details").first(),
+    ).toHaveAttribute("open", "");
+    const cta = page.getByRole("link", {
+      name: "Solicitar diagnóstico",
+      exact: true,
+    });
+    await expect(cta).toHaveAttribute("data-wa-funnel", "required");
+    await cta.click();
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(
+      1,
+    );
+    expect(new URL(page.url()).pathname).toBe(
+      "/servicos/manutencao-de-notebook",
+    );
+  });
+
+  test(`Limpeza Notebook R7 mantém oferta e controle manual em ${width}px`, async ({
+    page,
+    context,
+  }) => {
+    await context.route(
+      /^https?:\/\/(?!localhost(?::|\/)|127\.0\.0\.1(?::|\/))/,
+      (request) => request.abort(),
+    );
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const url =
+      "/servicos/limpeza-interna-notebook?utm_source=qa&utm_medium=test";
+    expect((await page.goto(url))?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.locator("h1")).toHaveCount(1);
+    const reject = page.getByRole("button", { name: /^Recusar$/i });
+    await expect(reject).toBeVisible();
+    await reject.click();
+    await expect(reject).toBeHidden();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    const slider = page.getByRole("slider").first();
+    await slider.focus();
+    await slider.press("Home");
+    await expect(slider).toHaveAttribute("aria-valuetext", "0% de abertura");
+    await slider.press("End");
+    await expect(slider).toHaveAttribute("aria-valuetext", "100% de abertura");
+    const cta = page
+      .locator(".nc-hero--r7")
+      .getByRole("link", { name: "Agendar limpeza de notebook", exact: true });
+    await expect(cta).toHaveAttribute("data-wa-funnel", "required");
+    await cta.click();
+    await expect(page.locator('[role="dialog"][data-triage="1"]')).toHaveCount(
+      1,
+    );
+    expect(new URL(page.url()).pathname).toBe(
+      "/servicos/limpeza-interna-notebook",
+    );
+  });
+}

@@ -233,7 +233,7 @@ export default function NotebookCleaning() {
       />
       <Header />
       <main className="nc-page" id="oti-main-content">
-        <section className="nc-hero">
+        <section className="nc-hero nc-hero--r7">
           <div className="nc-hero-copy">
             <nav
               className="nc-crumb"
@@ -246,6 +246,10 @@ export default function NotebookCleaning() {
               <span aria-hidden="true">/</span>
               <span aria-current="page">{title}</span>
             </nav>
+            <div className="nc-hero-chapter" aria-hidden="true">
+              <span>OTI / SERVIÇO TÉRMICO</span>
+              <span>01 — 03</span>
+            </div>
             <p className="nc-eyebrow">Curitiba e região · no seu endereço</p>
             <h1>
               Limpeza interna de <em>notebook.</em>
@@ -255,12 +259,14 @@ export default function NotebookCleaning() {
               por dentro, sem precisar levar o aparelho à assistência quando a
               visita for viável.
             </p>
-            <p className="nc-offer">
-              <strong>{price}</strong>
-              <span>por notebook</span>
-            </p>
-            <p className="nc-terms">{config.cleaning.terms}</p>
-            {action("inicio", "Agendar limpeza de notebook")}
+            <div className="nc-hero-ticket">
+              <p className="nc-offer">
+                <strong>{price}</strong>
+                <span>por notebook</span>
+              </p>
+              <p className="nc-terms">{config.cleaning.terms}</p>
+              {action("inicio", "Agendar limpeza de notebook")}
+            </div>
           </div>
           <figure className="nc-hero-picture">
             <picture className="nc-macro-frame">
@@ -278,6 +284,10 @@ export default function NotebookCleaning() {
                 fetchPriority="high"
               />
             </picture>
+            <div className="nc-hero-lab-label" aria-hidden="true">
+              <span>01 / MACRO</span>
+              <span>O INTERIOR EM FOCO</span>
+            </div>
             <Credit photo="hero" />
           </figure>
         </section>
