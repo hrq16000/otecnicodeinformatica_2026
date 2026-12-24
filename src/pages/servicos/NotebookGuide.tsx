@@ -29,14 +29,60 @@ const symptoms = [
 export default function NotebookGuide() {
   return (
     <div className="repair-notebook">
+      <figure className="repair-notebook-scene">
+        <div className="repair-notebook-orbit">
+          <div className="repair-notebook-lens">
+            <img
+              src="/fotos/cinematic-notebook/process.webp"
+              width={1050}
+              height={700}
+              alt="Mãos trabalhando na parte interna de um notebook aberto"
+              decoding="async"
+            />
+            <span className="repair-notebook-scan" aria-hidden="true" />
+          </div>
+          <span className="repair-notebook-corner" aria-hidden="true">
+            01 / INSPEÇÃO
+          </span>
+          <span className="repair-notebook-crosshair" aria-hidden="true">
+            +
+          </span>
+          <span className="repair-notebook-side" aria-hidden="true">
+            DIAGNÓSTICO EM CAMADAS
+          </span>
+        </div>
+        <figcaption>
+          <span>Precisão nos detalhes.</span>
+          <span>
+            Foto editorial:{" "}
+            <a href="https://www.pexels.com/photo/a-hand-fixing-the-internal-parts-of-a-laptop-10558598/">
+              Elias Gamez / Pexels
+            </a>
+          </span>
+        </figcaption>
+      </figure>
+      <div className="repair-notebook-steps" aria-label="Etapas da avaliação">
+        <span>
+          <b>01</b> Sintoma
+        </span>
+        <span>
+          <b>02</b> Inspeção
+        </span>
+        <span>
+          <b>03</b> Diagnóstico
+        </span>
+      </div>
       <details>
         <summary>
           Bateria, tela, calor ou lentidão? Identifique o sintoma
         </summary>
         <div>
-          {symptoms.map(([title, body]) => (
+          {symptoms.map(([title, body], index) => (
             <details key={title}>
-              <summary>{title}</summary>
+              <summary>
+                <small aria-hidden="true">0{index + 1}</small>
+                {title}
+              </summary>
               <p>{body}</p>
             </details>
           ))}
