@@ -883,3 +883,97 @@
     object-position: 50% 50%;
   }
 }
+
+/* R4 — gabinete como objeto técnico: planos didáticos, sem simular medição. */
+.dc-crumb {
+  font-family: system-ui, sans-serif;
+  min-height: 24px;
+  align-items: baseline;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.dc-frame-mark {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid #865f43;
+  color: #ffcb8d;
+  font:
+    700 0.72rem/1.4 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dc-board-plane {
+  position: absolute;
+  inset: 12% 15%;
+  border: 1px solid #b9956e;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 15px, #a5835040 15px 16px),
+    repeating-linear-gradient(0deg, #303c35 0 13px, #ae875744 13px 14px);
+  transform: translateZ(-24px);
+  box-shadow: 0 0 0 3px #192522;
+}
+.dc-sink-plane {
+  position: absolute;
+  left: 40%;
+  top: 24%;
+  width: 29%;
+  height: 54%;
+  border: 1px solid #be9570;
+  transform: translateZ(8px) rotateY(-10deg);
+  background: repeating-linear-gradient(90deg, #573a24 0 4px, #d4a370 4px 7px);
+  box-shadow: 8px 7px 0 #3b2519;
+}
+.dc-air-scene[data-flow="1"] .dc-sink-plane {
+  transform: translateZ(36px) rotateY(-10deg);
+  outline: 2px solid #ffc17a;
+}
+.dc-flow-legend {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  border-top: 1px solid #74634f;
+}
+.dc-flow-legend li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #74634f;
+}
+.dc-flow-legend li > span {
+  color: #ffc17a;
+  font:
+    700 0.76rem/1.4 system-ui,
+    sans-serif;
+}
+.dc-flow-legend li[data-active="true"] strong {
+  color: #ffc17a;
+}
+.dc-flow-legend p {
+  margin: 0.3rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dc-sink-plane {
+    transition: transform 0.45s ease;
+  }
+}
+@media (max-width: 640px) {
+  .dc-crumb {
+    gap: 0.25rem 0.5rem;
+    font-size: 0.78rem;
+  }
+  .dc-offer .dc-action {
+    max-width: 100%;
+  }
+  .dc-frame-mark {
+    font-size: 0.63rem;
+  }
+}

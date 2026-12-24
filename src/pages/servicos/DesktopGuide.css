@@ -102,3 +102,15 @@
     scroll-padding-bottom: calc(var(--consent-banner-h, 0px) + 92px);
   }
 }
+
+.repair-computador-note {
+  border-left: 2px solid #ffc285;
+  padding-left: 0.8rem;
+  margin: 0.75rem 0;
+}
+.repair-computador-note strong {
+  color: #ffc285;
+}
+.repair-computador-note p {
+  margin: 0;
+}

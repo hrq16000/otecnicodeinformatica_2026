@@ -247,7 +247,7 @@ export default function DesktopCleaning() {
             <span aria-hidden="true">/</span>
             <a href="/servicos">Serviços</a>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Limpeza de computador</span>
+            <span aria-current="page">{title}</span>
           </nav>
           <div className="dc-heading">
             <p>PC convencional · Curitiba e região</p>
@@ -277,6 +277,10 @@ export default function DesktopCleaning() {
                 fetchPriority="high"
               />
             </picture>
+            <div className="dc-frame-mark" aria-hidden="true">
+              <span>01 / Gabinete</span>
+              <span>Inspeção interna</span>
+            </div>
             <Credit photo="hero" />
           </figure>
           <aside aria-label="Oferta de limpeza" className="dc-offer">
@@ -336,6 +340,8 @@ export default function DesktopCleaning() {
             </div>
             <div className="dc-air-scene" data-flow={flow} aria-hidden="true">
               <div className="dc-air-chassis">
+                <div className="dc-board-plane" />
+                <div className="dc-sink-plane" />
                 <div className="dc-mesh" />
                 <div className="dc-air-front">
                   <span>Entrada</span>
@@ -354,6 +360,17 @@ export default function DesktopCleaning() {
             <p aria-live="polite">
               <strong>{flowNotes[flow][0]}:</strong> {flowNotes[flow][1]}
             </p>
+            <ol className="dc-flow-legend" aria-label="Resumo do caminho do ar">
+              {flowNotes.map(([n, note], i) => (
+                <li key={n} data-active={flow === i}>
+                  <span aria-hidden="true">0{i + 1}</span>
+                  <div>
+                    <strong>{n}</strong>
+                    <p>{note}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
             <p className="dc-caption">
               Esquema didático; não é uma medição térmica nem descreve todos os
               gabinetes.
