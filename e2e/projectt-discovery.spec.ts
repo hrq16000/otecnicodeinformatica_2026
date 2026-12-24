@@ -68,6 +68,41 @@ test.describe("PROJECTT campaign discovery", () => {
     }
   });
 
+  test("Home owns simulator styling without loading legacy campaign CSS", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "chromium",
+      "Focal render dependency contract.",
+    );
+    await page.goto("/?utm_source=qa&utm_medium=qa", {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const legacy = page.locator(
+      'link[rel="stylesheet"][href*="/cinematic-"], link[rel="stylesheet"][href$="/cinematic.css"]',
+    );
+    await expect(legacy).toHaveCount(0);
+    const reject = page.getByRole("button", { name: "Recusar", exact: true });
+    if (await reject.isVisible().catch(() => false)) await reject.click();
+    await page
+      .getByText("Simulador de desempenho — exemplo demonstrativo", {
+        exact: true,
+      })
+      .click();
+    const simulator = page.locator(".oti-simulator");
+    await expect(simulator).toBeVisible();
+    await expect(simulator).toHaveCSS("background-color", "rgb(7, 25, 35)");
+    const slider = page.locator("#oti-sim-level");
+    await slider.focus();
+    await slider.press("End");
+    await expect(slider).toHaveValue("100");
+    await expect(
+      simulator.locator(".oti-simulator__metric").first().locator("strong"),
+    ).toHaveText("60 FPS");
+    await expect(legacy).toHaveCount(0);
+  });
+
   test("desktop Empresas menu exposes the dedicated campaign", async ({
     page,
   }, testInfo) => {
