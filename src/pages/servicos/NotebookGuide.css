@@ -316,3 +316,38 @@
   display: block;
   -webkit-line-clamp: unset;
 }
+
+/* R6 — notebook editorial rhythm: explicit subtitle, a larger inspection
+   photograph on small screens, and a full-width tablet composition. */
+.commercial-hero:has(.repair-notebook) h1 span {
+  display: block;
+  margin-top: 0.24em;
+  font-size: 0.78em;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 1023px) {
+  .repair-notebook {
+    max-width: 100%;
+  }
+  .repair-notebook-orbit {
+    aspect-ratio: 2.05 / 1;
+  }
+  .repair-notebook-lens img {
+    object-position: 50% 52%;
+  }
+}
+@media (max-width: 639px) {
+  .commercial-hero:has(.repair-notebook) > .container {
+    padding-top: 1.5rem;
+  }
+  .commercial-hero:has(.repair-notebook) .tldr {
+    line-height: 1.55;
+  }
+  .repair-notebook-orbit {
+    aspect-ratio: 1.72 / 1;
+  }
+  .repair-notebook-scene figcaption {
+    gap: 0.15rem 0.6rem;
+  }
+}
