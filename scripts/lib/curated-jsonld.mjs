@@ -12,7 +12,7 @@ export function jsonLdEntities(value) {
       errors.push("JSON-LD contém entidade não-objeto");
       return;
     }
-    if (Object.hasOwn(item, "@graph")) {
+    if (Object.prototype.hasOwnProperty.call(item, "@graph")) {
       const graph = item["@graph"];
       // O envelope @context/@id/@graph sozinho não é uma entidade.
       // Propriedades de entidade no envelope continuam sujeitas a @type.
@@ -140,7 +140,7 @@ export function breadcrumbDestinationPath(
 ) {
   if (!listItem || typeof listItem !== "object" || Array.isArray(listItem))
     return null;
-  if (last && !Object.hasOwn(listItem, "item")) {
+  if (last && !Object.prototype.hasOwnProperty.call(listItem, "item")) {
     return canonicalBreadcrumbPath(`${site}${pagePath}`, site, known);
   }
   return canonicalBreadcrumbPath(listItem.item, site, known);

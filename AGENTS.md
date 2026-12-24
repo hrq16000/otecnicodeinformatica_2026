@@ -175,6 +175,7 @@ do sitemap.
 
 ## Adoção visual de referências externas (17/11/2026)
 
+- Norma canônica de direção artística e homologação por SHA: [Cinematic Experience 360°](docs/CINEMATIC-EXPERIENCE-360-NORMA-UNIVERSAL.md), incluindo repertório vivo, assinatura visual própria, movimento comprovado e aceite visual independente dos gates técnicos.
 - **TasteSkill** (https://www.tasteskill.dev/): usar como referência crítica de direção de arte, identidade, hierarquia e layout; preservar a marca e criar composição original.
 - **Transitions.dev** (https://transitions.dev/): adotar microtransições CSS pontuais em menus, filtros, modais e feedback; respeitar teclado, foco, contraste e `prefers-reduced-motion`. Evitar `transition: all`.
 - **React Bits** (https://reactbits.dev/): avaliar componentes React gratuitos individualmente e verificar licença MIT + Commons Clause, dependências e custo de hidratação. Sem instalação em massa ou uso de Pro não licenciado.

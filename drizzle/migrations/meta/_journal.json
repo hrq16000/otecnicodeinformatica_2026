@@ -8,6 +8,20 @@
       "when": 1796514416312,
       "tag": "0000_ordens_custo_margem",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798128839113,
+      "tag": "0001_propostas_empresas",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798128899282,
+      "tag": "0002_propostas_empresas_policies_perf",
+      "breakpoints": true
     }
   ]
 }

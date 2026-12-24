@@ -135,7 +135,7 @@ export function mountWhatsAppModal({
   if (mode === "standalone" && !target) return null;
 
   ensureStyles(doc);
-  const serviceLabel = Object.hasOwn(SERVICES, defaultService)
+  const serviceLabel = Object.prototype.hasOwnProperty.call(SERVICES, defaultService)
     ? SERVICES[defaultService]
     : "";
   const contextualMessage =
@@ -288,13 +288,13 @@ export function mountWhatsAppModal({
   name.value = typeof initialValues.name === "string" ? initialValues.name : "";
   phone.value =
     typeof initialValues.phone === "string" ? initialValues.phone : "";
-  service.value = Object.hasOwn(SERVICES, initialValues.service)
+  service.value = Object.prototype.hasOwnProperty.call(SERVICES, initialValues.service)
     ? initialValues.service
     : "";
-  urgency.value = Object.hasOwn(URGENCIES, initialValues.urgency)
+  urgency.value = Object.prototype.hasOwnProperty.call(URGENCIES, initialValues.urgency)
     ? initialValues.urgency
     : "";
-  modality.value = Object.hasOwn(MODALITIES, initialValues.modality)
+  modality.value = Object.prototype.hasOwnProperty.call(MODALITIES, initialValues.modality)
     ? initialValues.modality
     : "";
   visit.value =

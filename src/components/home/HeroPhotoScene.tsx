@@ -3,6 +3,7 @@ import { ChevronRight, Pause, Play } from "lucide-react";
 import {
   HOME_HERO_DESKTOP_SIZES,
   HOME_HERO_DESKTOP_SRCSET,
+  HOME_HERO_MOBILE_MEDIA,
   HOME_PHOTOGRAPHY,
 } from "./homePhotography";
 import "./hero-photo-scene.css";
@@ -225,14 +226,14 @@ export function HeroPhotoScene() {
         {!fallbackSrc && (
           <>
             <source
-              media="(max-width: 719px)"
+              media={HOME_HERO_MOBILE_MEDIA}
               srcSet={photo.mobileAvif}
               type="image/avif"
               width={640}
               height={264}
             />
             <source
-              media="(max-width: 719px)"
+              media={HOME_HERO_MOBILE_MEDIA}
               srcSet={photo.mobileCompact}
               type="image/webp"
               width={640}
