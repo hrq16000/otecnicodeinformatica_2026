@@ -394,3 +394,48 @@
 .commercial-hero:has(.repair-computador) {
   overflow: clip;
 }
+
+/* R6 — bancada técnica: give every layer room to separate on touch
+   viewports without cropping the cooler or requiring horizontal scroll. */
+.commercial-hero:has(.repair-computador) h1 span {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.8em;
+  line-height: 1.17;
+}
+.repair-computador-stage {
+  background: radial-gradient(ellipse at 45% 48%, #bc835822, transparent 70%);
+}
+.repair-computador-stage::after {
+  position: absolute;
+  inset: 0.4rem;
+  content: "";
+  border-block: 1px solid #a770442e;
+  pointer-events: none;
+}
+@media (max-width: 1023px) {
+  .repair-computador-stage {
+    height: clamp(170px, 26vw, 245px);
+  }
+  .repair-computador-chassis,
+  .repair-computador-board {
+    inset: 23% 9% 10%;
+  }
+  .repair-computador-cooler {
+    top: 30%;
+  }
+}
+@media (max-width: 639px) {
+  .commercial-hero:has(.repair-computador) > .container {
+    padding-top: 1.5rem;
+  }
+  .commercial-hero:has(.repair-computador) .tldr {
+    line-height: 1.55;
+  }
+  .repair-computador-stage {
+    height: 166px;
+  }
+  .repair-computador-plate figcaption {
+    letter-spacing: 0.035em;
+  }
+}
