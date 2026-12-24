@@ -1,0 +1,109 @@
+.repair-notebook {
+  margin-top: 1rem;
+  color: white;
+  max-width: 38rem;
+}
+.repair-notebook summary,
+.repair-notebook a {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.6rem;
+  font-weight: 650;
+  color: #abebff;
+  line-height: 1.3;
+}
+.repair-notebook summary::before {
+  content: "+";
+  font: 1.3rem monospace;
+}
+.repair-notebook details[open] > summary::before {
+  content: "−";
+}
+.repair-notebook details {
+  border-top: 1px solid #ffffff42;
+}
+.repair-notebook details div {
+  padding-inline: 1rem;
+  background: #0004;
+}
+.repair-notebook p {
+  padding: 0.65rem 0;
+  font-size: 0.96rem;
+}
+.repair-notebook a {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.repair-notebook :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.commercial-hero:has(.repair-notebook) {
+  background: #081924;
+  isolation: isolate;
+}
+.commercial-hero:has(.repair-notebook) > div:first-child {
+  background:
+    linear-gradient(transparent 15vw, #081924 36vw),
+    linear-gradient(90deg, #081924 0% 46%, transparent 92%),
+    url(/fotos/cinematic-notebook/process.webp) right top/55% auto no-repeat;
+}
+.commercial-hero:has(.repair-notebook) h1 span {
+  color: #abebff;
+}
+@media (min-width: 1024px) {
+  .commercial-hero:has(.repair-notebook) [data-ai-entry-slot] {
+    width: 54%;
+  }
+}
+@media (max-width: 1023px) {
+  .commercial-hero:has(.repair-notebook) > div:first-child {
+    background:
+      linear-gradient(0deg, #081924 2%, #081924cc 68%, #081924aa),
+      url(/fotos/cinematic-notebook/process.webp) center 40% / cover;
+    height: 320px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .commercial-hero:has(.repair-notebook) > div:first-child {
+      animation: repair-notebook linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes repair-notebook {
+      to {
+        transform: translateY(8%) scale(1.06);
+      }
+    }
+  }
+}
+@media (max-width: 639px) {
+  body:has(.repair-notebook) [data-consent-banner-shell] {
+    width: calc(100vw - 24px) !important;
+    max-width: 420px;
+    padding: 8px 10px !important;
+  }
+  body:has(.repair-notebook) [data-consent-banner-shell] > div {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px !important;
+  }
+  body:has(.repair-notebook) [data-consent-banner-shell] button {
+    white-space: normal !important;
+    padding: 4px 5px !important;
+    min-height: 44px !important;
+    font-size: 12px !important;
+  }
+  html:has(.repair-notebook) {
+    scroll-padding-bottom: calc(var(--consent-banner-h, 0px) + 92px);
+  }
+}
+@media (min-width: 1024px) {
+  body:has(.repair-notebook) [data-consent-banner-shell] {
+    left: auto !important;
+    right: 12px !important;
+  }
+}

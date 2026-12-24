@@ -2,7 +2,7 @@
 Diretório: public/fotos/cinematic-notebook. Fotos editoriais de terceiros, não são caso de cliente ou técnico OTI. Todas as imagens têm recorte/otimização, sem IA. Sem par antes/depois verificado.
 | Arquivo | Fonte/autor/licença | Alt |
 |---|---|---|
-| hero.webp 1000×1150, hero-mobile.webp 640×580, social.jpg 1200×630 | [Alexey Demidov](https://www.pexels.com/photo/opened-laptop-motherboard-close-up-view-32602486/) · [Pexels](https://www.pexels.com/license/), recorte/compressão/composição social | Detalhe real de placa de notebook aberto sobre bancada |
+| hero.webp 1000×1150, hero-mobile.webp 704×336, social.jpg 1200×630 | [Alexey Demidov](https://www.pexels.com/photo/opened-laptop-motherboard-close-up-view-32602486/) · [Pexels](https://www.pexels.com/license/), recorte/compressão/composição social | Detalhe real de placa de notebook aberto sobre bancada |
 | dust.webp 800×960 | [Nodin Cutfeet](https://commons.wikimedia.org/wiki/File:Macbook_Pro_Fan_Dust.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recorte/compressão | Ventoinha de notebook aberta com poeira visível |
 | heatsink.webp 1000×680 | [Saud](https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); derivativo sob CC BY-SA 4.0 | Módulo de refrigeração de notebook com ventoinha e aletas |
 | process.webp 1050×700 | [Elias Gamez](https://www.pexels.com/photo/a-hand-fixing-the-internal-parts-of-a-laptop-10558598/) · Pexels | Mãos trabalhando na parte interna de notebook aberto |
@@ -19,3 +19,9 @@ OG/Twitter social é composição própria, com fotografia licenciada, sem preç
 - Métricas locais dev antes da interação não são gate Lighthouse; CLS observado 0 nas três tomadas. Gates CI do HEAD novo e revisão do Ponto necessários, sem merge/publicação.
 - Cenas verificadas: hero macro frio, foto de ventoinha/dissipador, laboratório térmico com três planos CSS em perspectiva e separação interativa real em eixo Z. Composição mobile reorganizada para manter o objeto visível e oferta acima da camada LGPD. LCP local frio 5.28s a 390px, aquecido 92ms a 768/1440; não confundir ambiente dev com performance de produção.
 - Scorecard visual provisório (observação das capturas anteriores → novas): arte 10→12/15; fotografia 10→10/15; motion 5→10/15; mobile 8→13/15; storytelling 7→8/10; interação 6→8/10; conversão 5→6/10; SEO/GEO 4→4/5; desempenho/acessibilidade 3→3/5. Total 58→74/100. Falta macro própria da pasta, comparativo autorizado, experiência tridimensional de maior fidelidade e homologação funcional/CI/GEO. Sem aceite ≥90.
+
+## OTI-CINEMATIC-EXPERIENCE-360-20261223-R3-R4-PREMIUM-R3 · 24/12
+
+Base 79be6b40330c06830a62536d6bbc3a416b17dfe0. Notebook em grafite com corte didático por scroll e controle manual, refrigeração, interface e remontagem. Recorte mobile 704×336 (27.978 bytes). LCP local dev frio a 390 px 5012 ms, TTFB 4512 ms, descoberta 4524 ms, transferência 28278 bytes e atraso de renderização 472 ms. Mesmas fontes e licenças do manifesto. Foto process.webp também no fundo editorial da manutenção, sem atribuição à OTI. Guia por sintomas e acesso à limpeza preservam o atendimento existente. Metas alt ficam a cargo do gerador social.
+
+Candidato combinado em fixture local, TypeScript aprovado. Limpeza em 390/768/1440 com 15 FAQ, teclado, movimento reduzido, revisão sintética em 390 sem envio. Pendente CI novo, GEO real e homologação visual. Sem par autorizado ou fotografia exclusiva nova. Manter em draft. Reversão por revert do commit desta rodada.

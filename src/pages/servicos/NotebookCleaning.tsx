@@ -157,6 +157,7 @@ function Credit({ photo }: { photo: keyof typeof credits }) {
 
 export default function NotebookCleaning() {
   const [selected, setSelected] = useState<string>("");
+  const [manual, setManual] = useState<number | null>(null);
   const [layer, setLayer] = useState(1);
   const url = SITE_BASE_URL + path;
   useJsonLdSlot(SCHEMA_SLOTS.faq, {
@@ -206,6 +207,13 @@ export default function NotebookCleaning() {
   }
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 640px)"
+        href={root + "/hero-mobile.webp"}
+        fetchPriority="high"
+      />
       <PageSEO
         title={title + " | Curitiba e região"}
         description={description}
@@ -222,14 +230,6 @@ export default function NotebookCleaning() {
           { name: "Serviços", path: "/servicos" },
           { name: title, path },
         ]}
-      />
-      <meta
-        property="og:image:alt"
-        content="Limpeza interna de notebook em Curitiba e região, foto editorial de componentes internos"
-      />
-      <meta
-        name="twitter:image:alt"
-        content="Limpeza interna de notebook em Curitiba e região"
       />
       <Header />
       <main className="nc-page" id="oti-main-content">
@@ -267,6 +267,8 @@ export default function NotebookCleaning() {
               <source
                 media="(max-width: 640px)"
                 srcSet={root + "/hero-mobile.webp"}
+                width={704}
+                height={336}
               />
               <img
                 src={root + "/hero.webp"}
@@ -287,6 +289,52 @@ export default function NotebookCleaning() {
           <a href="#visita">Como funciona</a>
           <a href="#duvidas">Perguntas frequentes</a>
         </nav>
+        <section id="abertura" className="nc-cut">
+          <div>
+            <small>VISTA EM CORTE · ILUSTRAÇÃO DIDÁTICA</small>
+            <h2>Por baixo da tampa.</h2>
+            <p>
+              O ar atravessa um espaço estreito entre a ventoinha e as aletas.
+              Uma camada de fiapos pode bloquear essa passagem mesmo quando a
+              grade por fora parece limpa.
+            </p>
+            <label>
+              Explore o interior
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={manual ?? 100}
+                onChange={(e) => setManual(+e.currentTarget.value)}
+                aria-valuetext={
+                  manual === null ? "Automático" : manual + "% de abertura"
+                }
+              />
+            </label>
+            <button type="button" onClick={() => setManual(null)}>
+              Voltar ao modo automático
+            </button>
+          </div>
+          <div className="nc-stage" aria-hidden="true">
+            <div className="nc-base">
+              <div
+                className="nc-shell"
+                style={
+                  manual === null
+                    ? undefined
+                    : {
+                        animation: "none",
+                        transform: "rotateX(" + manual * 1.12 + "deg)",
+                      }
+                }
+              />
+            </div>
+          </div>
+          <p>
+            Na remontagem, o técnico confere os encaixes, os cabos e o
+            funcionamento da ventilação. A forma de acesso depende do modelo.
+          </p>
+        </section>
         <section id="refrigeracao" className="nc-reveal">
           <figure className="nc-dust nc-motion">
             <img
