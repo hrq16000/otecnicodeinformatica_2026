@@ -257,49 +257,57 @@ export default function DesktopCleaning() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">{title}</span>
           </nav>
-          <div className="dc-heading">
-            <p>PC convencional · Curitiba e região</p>
-            <h1>
-              Limpeza interna
-              <br /> de computador.
-            </h1>
-            <p className="dc-intro">
-              Por dentro do gabinete, poeira, filtros obstruídos e ventilação
-              comprometida merecem cuidado. Atendimento no seu endereço, com
-              troca de pasta térmica.
-            </p>
+          <div className="dc-opening-scene">
+            <div className="dc-heading">
+              <p>PC convencional · Curitiba e região</p>
+              <h1>
+                Limpeza interna
+                <br /> de computador.
+              </h1>
+              <div className="dc-scene-subtitle" aria-hidden="true">
+                <span>01</span> ABRIR <span>02</span> INSPECIONAR{" "}
+                <span>03</span> REFRIGERAR
+              </div>
+              <p className="dc-intro">
+                Por dentro do gabinete, poeira, filtros obstruídos e ventilação
+                comprometida merecem cuidado. Atendimento no seu endereço, com
+                troca de pasta térmica.
+              </p>
+            </div>
+            <figure className="dc-hero-frame">
+              <picture>
+                <source
+                  media="(max-width: 640px)"
+                  srcSet={root + "/opening-mobile.webp"}
+                  width={700}
+                  height={350}
+                />
+                <img
+                  src={root + "/opening.webp"}
+                  width={1280}
+                  height={900}
+                  alt="Detalhe de uma mão soltando o parafuso lateral de um gabinete de computador"
+                  fetchPriority="high"
+                />
+              </picture>
+              <div className="dc-frame-mark" aria-hidden="true">
+                <span>01 / Abertura</span>
+                <span>Inspeção interna</span>
+              </div>
+              <Credit photo="hero" />
+            </figure>
+            <aside aria-label="Oferta de limpeza" className="dc-offer">
+              <div>
+                <p>Limpeza de PC convencional</p>
+                <strong>{price}</strong>
+              </div>
+              <p>{config.cleaning.terms}</p>
+              {action("inicio", "Agendar PC convencional")}
+              <a href="#gamer">
+                Tem um PC Gamer? Veja o serviço especializado ↓
+              </a>
+            </aside>
           </div>
-          <figure className="dc-hero-frame">
-            <picture>
-              <source
-                media="(max-width: 640px)"
-                srcSet={root + "/opening-mobile.webp"}
-                width={700}
-                height={350}
-              />
-              <img
-                src={root + "/opening.webp"}
-                width={1280}
-                height={900}
-                alt="Detalhe de uma mão soltando o parafuso lateral de um gabinete de computador"
-                fetchPriority="high"
-              />
-            </picture>
-            <div className="dc-frame-mark" aria-hidden="true">
-              <span>01 / Abertura</span>
-              <span>Inspeção interna</span>
-            </div>
-            <Credit photo="hero" />
-          </figure>
-          <aside aria-label="Oferta de limpeza" className="dc-offer">
-            <div>
-              <p>Limpeza de PC convencional</p>
-              <strong>{price}</strong>
-            </div>
-            <p>{config.cleaning.terms}</p>
-            {action("inicio", "Agendar PC convencional")}
-            <a href="#gamer">Tem um PC Gamer? Veja o serviço especializado ↓</a>
-          </aside>
         </section>
         <nav className="dc-index" aria-label="Nesta página">
           <a href="#fluxo">Caminho do ar</a>

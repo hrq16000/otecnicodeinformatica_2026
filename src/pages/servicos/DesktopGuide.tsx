@@ -1,3 +1,7 @@
+import {
+  createPortalEntry,
+  portalCta,
+} from "@/components/commercial/portalEntryContext";
 import config from "@/lib/config/commercial";
 import "./DesktopGuide.css";
 const symptoms = [
@@ -26,86 +30,201 @@ const symptoms = [
     "Interrompa o uso e, se for seguro, desconecte a energia. Não repita tentativas de ligar o computador. Solicite avaliação.",
   ],
 ];
+const entry = createPortalEntry({
+  surface: "service",
+  route: "/servicos/manutencao-de-computador",
+  serviceSlug: "manutencao-de-computador",
+  ctaLocation: "manutencao-computador_bancada_cinematic",
+  title: "Manutenção de Computador (Desktop)",
+  intent: "triage",
+});
+
+const inspection = [
+  {
+    label: "Alimentação",
+    title: "O primeiro sinal é a energia.",
+    description:
+      "Fonte, conexões e placa-mãe precisam ser avaliadas em conjunto quando o computador não liga, desliga ou reinicia.",
+    position: "energy",
+  },
+  {
+    label: "Processamento",
+    title: "Calor e estabilidade andam juntos.",
+    description:
+      "Processador, dissipador e ventilação entram na inspeção quando há calor excessivo, ruído ou desligamentos por proteção.",
+    position: "cooling",
+  },
+  {
+    label: "Memória e disco",
+    title: "Lentidão tem mais de uma origem.",
+    description:
+      "Armazenamento, memória e sistema exigem verificações diferentes antes de indicar upgrade ou troca de componente.",
+    position: "memory",
+  },
+  {
+    label: "Vídeo e conexões",
+    title: "Sem imagem não significa placa perdida.",
+    description:
+      "O técnico investiga monitor, conexões, memória e vídeo. O sintoma, sozinho, não confirma a peça afetada.",
+    position: "video",
+  },
+] as const;
+
 export default function DesktopGuide() {
   return (
     <div className="repair-computador">
-      <figure className="repair-computador-plate">
-        <div className="repair-computador-plate-label">
-          <span>DESKTOP / BANCADA</span>
-          <span>ESQUEMA DIDÁTICO</span>
-        </div>
-        <div className="repair-computador-stage" aria-hidden="true">
-          <div className="repair-computador-chassis" />
-          <div className="repair-computador-board">
-            <svg viewBox="0 0 320 164" fill="none">
-              <path d="M8 24H65V50H126V83H200V30H312M8 140H68V108H126V83M126 83V139H218V118H312M200 30V12M218 118V152H312" />
-              <path d="M16 61H35V93H76M232 52H268V81H308M244 81V104H312M16 113H32V145H48" />
-              {[
-                [65, 24],
-                [126, 83],
-                [200, 30],
-                [218, 118],
-                [268, 81],
-              ].map(([cx, cy]) => (
-                <circle key={cx} cx={cx} cy={cy} r="4" />
-              ))}
-            </svg>
-            <div className="repair-computador-chip">
-              <span>CPU</span>
-            </div>
-            <div className="repair-computador-memory" />
-          </div>
-          <div className="repair-computador-cooler">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="repair-computador-scan" />
-        </div>
-        <figcaption>
-          <span>01 / SINTOMA</span>
-          <span>02 / INSPEÇÃO</span>
-          <span>03 / DECISÃO</span>
-        </figcaption>
-        <small>
-          Ilustração não representa medição. Foto de fundo:{" "}
-          <a href="https://www.pexels.com/photo/man-fixing-a-computer-6754846/">
-            Tima Miroshnichenko / Pexels
-          </a>
-          .
-        </small>
-      </figure>
-      <div className="repair-computador-terminal">
-        <span aria-hidden="true">01—06</span>
-        <h2>Roteiro de diagnóstico</h2>
-        <p>Identifique o sintoma, sem adivinhar qual peça falhou.</p>
+      <div className="repair-computador-actions">
+        <a
+          {...portalCta(entry)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="repair-computador-primary"
+        >
+          Iniciar diagnóstico <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#pc-roteiro" className="repair-computador-secondary">
+          Explorar o diagnóstico <span aria-hidden="true">↓</span>
+        </a>
       </div>
-      <details className="repair-computador-symptoms">
-        <summary>O que acontece ao ligar o PC?</summary>
+      <p className="repair-computador-hero-credit">
+        Foto editorial:{" "}
+        <a href="https://www.pexels.com/photo/man-fixing-a-computer-6754846/">
+          Tima Miroshnichenko / Pexels
+        </a>{" "}
+        · <a href="https://www.pexels.com/license/">Licença Pexels</a>
+      </p>
+      <section
+        id="pc-roteiro"
+        aria-labelledby="pc-roteiro-title"
+        className="repair-computador-inspection"
+      >
+        <div className="repair-computador-chapter">
+          <span>01 — BANCADA DE INSPEÇÃO</span>
+          <h2 id="pc-roteiro-title">
+            O problema tem origem.
+            <br />A peça vem depois.
+          </h2>
+          <p>
+            Explore quatro frentes de investigação. A imagem é editorial e as
+            indicações são didáticas, não uma medição nem um diagnóstico do seu
+            equipamento.
+          </p>
+        </div>
+        <figure className="repair-computador-plate">
+          <div className="repair-computador-plate-label">
+            <span>DESKTOP / INSPEÇÃO</span>
+            <span>VISTA DIDÁTICA</span>
+          </div>
+          <div className="repair-computador-stage" aria-hidden="true">
+            <img
+              src="/fotos/cinematic-computador/hero.webp"
+              alt=""
+              width={1280}
+              height={900}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="repair-computador-board" />
+            <svg
+              viewBox="0 0 600 360"
+              preserveAspectRatio="none"
+              fill="none"
+              className="repair-computador-traces"
+            >
+              <path d="M48 86H146V145H250M552 82H446V142H350M52 281H170V222H250M548 274H440V216H350" />
+              <path d="M278 130h44v100h-44z" />
+              <circle cx="146" cy="86" r="4" />
+              <circle cx="446" cy="82" r="4" />
+              <circle cx="170" cy="281" r="4" />
+              <circle cx="440" cy="274" r="4" />
+            </svg>
+            <span className="repair-computador-focus" />
+          </div>
+          <figcaption>
+            <span>01 / SINTOMA</span>
+            <span>02 / INSPEÇÃO</span>
+            <span>03 / DECISÃO</span>
+          </figcaption>
+          <small>
+            Foto editorial:{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:Torre_abierta.jpg">
+              RUDOLFCLAUSELELFO
+            </a>{" "}
+            ·{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+              CC BY-SA 4.0
+            </a>
+            .
+          </small>
+        </figure>
+        <div className="repair-computador-console">
+          <p className="repair-computador-console-label">
+            SELECIONE UMA FRENTE
+          </p>
+          <fieldset className="repair-computador-selector">
+            <legend className="sr-only">
+              Frentes de investigação do computador
+            </legend>
+            {inspection.map((item, i) => (
+              <label key={item.position}>
+                <input
+                  type="radio"
+                  name="pc-frente-investigacao"
+                  value={item.position}
+                  defaultChecked={i === 0}
+                  aria-describedby={"pc-frente-" + item.position}
+                />
+                <span aria-hidden="true">0{i + 1}</span>
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </fieldset>
+          <div className="repair-computador-readout">
+            {inspection.map((item) => (
+              <div
+                key={item.position}
+                id={"pc-frente-" + item.position}
+                data-panel={item.position}
+              >
+                <p>{item.title}</p>
+                <p>{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section
+        className="repair-computador-symptom-section"
+        aria-labelledby="pc-sintomas-title"
+      >
+        <div className="repair-computador-terminal">
+          <span>02 — ROTEIRO POR SINTOMA</span>
+          <h2 id="pc-sintomas-title">O que acontece ao ligar o PC?</h2>
+          <p>Identifique o que observou, sem adivinhar qual peça falhou.</p>
+        </div>
         <div className="repair-computador-options">
-          {symptoms.map(([title, body]) => (
+          {symptoms.map(([title, body], i) => (
             <details key={title} name="pc-diagnostico-sintoma">
-              <summary>{title}</summary>
+              <summary>
+                <span aria-hidden="true">0{i + 1}</span>
+                {title}
+              </summary>
               <p>{body}</p>
             </details>
           ))}
         </div>
-        <p>
-          Descreva o que observou no atendimento abaixo. O técnico confirma o
-          diagnóstico antes do reparo.
-        </p>
-      </details>
-      <div className="repair-computador-note">
-        <strong>Diagnóstico antes de trocar peças</strong>
-        <p>
-          Informe o modelo do gabinete e a última mudança de hardware ou
-          software. Limpeza, substituição de peças e correção do sistema são
-          decisões diferentes.
-        </p>
-      </div>
-      <a href="/servicos/limpeza-interna-computador">
-        Limpeza de PC convencional · {config.cleaning.computador} ↗
-      </a>
+        <div className="repair-computador-note">
+          <strong>Diagnóstico antes de trocar peças</strong>
+          <p>
+            Informe o modelo do gabinete e a última mudança de hardware ou
+            software. Limpeza, substituição de peças e correção do sistema são
+            decisões diferentes. Descreva o que observou no atendimento abaixo.
+          </p>
+          <a href="/servicos/limpeza-interna-computador">
+            Limpeza de PC convencional · {config.cleaning.computador} ↗
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

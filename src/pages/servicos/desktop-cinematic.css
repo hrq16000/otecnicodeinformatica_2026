@@ -992,3 +992,268 @@
     font-size: 0.63rem;
   }
 }
+
+/* R7 — filme de abertura: cabine real como protagonista, título de escala
+   editorial e oferta em placa independente. O preço permanece texto vivo. */
+.dc-page .dc-opening {
+  max-width: none;
+  display: block;
+  padding: 1rem clamp(0.7rem, 2.2vw, 2rem) 1.5rem;
+  background: #161310;
+}
+.dc-opening .dc-crumb {
+  max-width: 1440px;
+  margin: 0 auto 1rem;
+  padding-inline: clamp(0.3rem, 2vw, 1.8rem);
+}
+.dc-opening-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.8fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  min-height: clamp(38rem, 52vw, 45rem);
+  margin: 0 auto;
+  max-width: 1600px;
+  padding: clamp(2rem, 4.5vw, 4.8rem);
+  color: #fff8ed;
+  background: #221912;
+}
+.dc-opening-scene .dc-hero-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: #201911;
+  overflow: hidden;
+  z-index: -1;
+}
+.dc-opening-scene .dc-hero-frame picture,
+.dc-opening-scene .dc-hero-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.dc-opening-scene .dc-hero-frame img {
+  object-fit: cover;
+  object-position: center 48%;
+}
+.dc-opening-scene .dc-hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #15120f 0%, #15120f80 29%, #15120f05 80%),
+    linear-gradient(90deg, #120d09ca 0%, #120d0950 47%, #100d0866 100%);
+  pointer-events: none;
+}
+.dc-opening-scene .dc-hero-frame .dc-frame-mark {
+  position: absolute;
+  bottom: 2.1rem;
+  left: clamp(2rem, 4.5vw, 4.8rem);
+  right: clamp(2rem, 4.5vw, 4.8rem);
+  border-color: #f5cd9d70;
+  z-index: 1;
+}
+.dc-opening-scene .dc-hero-frame figcaption {
+  position: absolute;
+  bottom: 0;
+  left: clamp(2rem, 4.5vw, 4.8rem);
+  z-index: 1;
+  color: #fff8ed;
+  max-width: calc(100% - 4rem);
+}
+.dc-opening-scene .dc-heading {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  max-width: 42rem;
+  align-self: start;
+  margin: 0;
+}
+.dc-opening-scene .dc-heading > p:first-child {
+  display: inline-block;
+  color: #ffd0a1;
+  border-left: 3px solid #ffc17a;
+  background: #211a13dc;
+  padding: 0.45rem 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+}
+.dc-opening-scene .dc-heading h1 {
+  font-size: clamp(3rem, 6.6vw, 6.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  color: #fff;
+  text-shadow: 0 3px 18px #100c0899;
+  max-width: 10ch;
+}
+.dc-scene-subtitle {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  color: #fff0dd;
+  font:
+    700 0.72rem/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.07em;
+  margin: 1.3rem 0;
+}
+.dc-scene-subtitle > span {
+  color: #ffd09c;
+}
+.dc-opening-scene .dc-intro {
+  max-width: 36ch !important;
+  color: #fff;
+  text-shadow: 0 1px 12px #100d08;
+  font-size: clamp(0.95rem, 1.35vw, 1.17rem);
+}
+.dc-opening-scene .dc-offer {
+  grid-column: 2;
+  grid-row: 1/3;
+  z-index: 1;
+  justify-self: stretch;
+  align-self: end;
+  margin-bottom: 2.5rem;
+  background: #19130eee;
+  border: 1px solid #daa472;
+  border-top: 4px solid #ffc17a;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  box-shadow: 0 18px 36px #100b0588;
+  gap: 0.8rem;
+}
+.dc-opening-scene .dc-offer strong {
+  font-size: clamp(3rem, 5.8vw, 5.5rem);
+  color: #ffd3a2;
+}
+.dc-opening-scene .dc-offer p {
+  color: #f6eadc;
+}
+.dc-opening-scene .dc-offer .dc-action {
+  width: 100%;
+  max-width: none;
+}
+.dc-opening-scene .dc-offer > a:not(.dc-action) {
+  color: #ffcb91;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dc-opening-scene .dc-hero-frame img {
+      animation: dc-r7-opening-depth both linear;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes dc-r7-opening-depth {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.08) translateY(2%);
+      }
+    }
+  }
+}
+@media (max-width: 900px) {
+  .dc-opening-scene {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-items: start;
+    min-height: 0;
+    gap: 1.4rem;
+    padding: 2.5rem clamp(1rem, 3vw, 2.4rem) 4.5rem;
+  }
+  .dc-opening-scene .dc-offer {
+    grid-column: 1;
+    grid-row: 2;
+    margin-bottom: 0;
+    max-width: 32rem;
+  }
+  .dc-opening-scene .dc-heading {
+    max-width: 45rem;
+  }
+  .dc-opening-scene .dc-heading h1 {
+    max-width: 12ch;
+  }
+  .dc-opening-scene .dc-hero-frame img {
+    object-position: 43% center;
+  }
+  .dc-opening-scene .dc-hero-frame::after {
+    background:
+      linear-gradient(0deg, #15120f 20%, #15120f50 60%, #15120f10 90%),
+      linear-gradient(90deg, #120d09cf, #120d091c);
+  }
+  .dc-opening-scene .dc-hero-frame figcaption,
+  .dc-opening-scene .dc-hero-frame .dc-frame-mark {
+    left: 1rem;
+    right: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .dc-opening-scene {
+    padding: 1.25rem 0.9rem 3.6rem;
+    gap: 1rem;
+  }
+  .dc-opening-scene .dc-heading h1 {
+    font-size: clamp(2.5rem, 10.2vw, 3.8rem);
+  }
+  .dc-opening-scene .dc-heading h1 br {
+    display: block;
+  }
+  .dc-opening-scene .dc-heading > p:first-child {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.66rem;
+    margin-bottom: 0.75rem;
+  }
+  .dc-scene-subtitle {
+    font-size: 0.63rem;
+    margin: 0.7rem 0;
+    gap: 0.25rem;
+  }
+  .dc-opening-scene .dc-intro {
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .dc-opening-scene .dc-offer {
+    padding: 0.9rem;
+    gap: 0.5rem;
+  }
+  .dc-opening-scene .dc-offer strong {
+    font-size: 3.2rem;
+  }
+  .dc-opening-scene .dc-offer p {
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+  .dc-opening-scene .dc-hero-frame .dc-frame-mark {
+    display: none;
+  }
+  .dc-opening-scene .dc-hero-frame figcaption {
+    color: #fff;
+    left: 0.9rem;
+    max-width: calc(100% - 1.8rem);
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .dc-opening-scene .dc-hero-frame picture {
+    height: min(100%, 410px);
+  }
+  .dc-opening-scene .dc-hero-frame::after {
+    background:
+      linear-gradient(0deg, #15120f 31%, #15120f70 64%, #15120f10 100%),
+      linear-gradient(90deg, #120d09bd, #120d091c);
+  }
+  .dc-opening-scene .dc-offer .dc-action {
+    width: calc(100% - 44px);
+  }
+}
