@@ -1,4 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { utmsFromSearch, type UtmPayload } from "@/lib/trackingPrivacy";
 import { captureUtmsFromUrl } from "@/lib/utmCapture";
 import { ALEM_DA_INFORMATICA } from "@/lib/homeContextos";
 import { HOME_PHOTOGRAPHY } from "./homePhotography";
@@ -167,6 +170,28 @@ function trackHomeNavigation(location: string) {
 
 /** Vitrine SSR independente. A F5 substitui ContextosBento no ponto de composição. */
 export function HomeServicesShowcase() {
+  // Keep a complete native href in SSR and before the pointer/keyboard
+  // activation. Never rewrite the destination during the click itself.
+  const search = useRouterState({
+    select: (state) => state.location.searchStr,
+  });
+  const [sessionUtms, setSessionUtms] = useState<UtmPayload>({});
+  useEffect(() => {
+    const next = captureUtmsFromUrl();
+    // No attribution is the common landing case; avoid an extra render.
+    if (Object.keys(next).length) setSessionUtms(next);
+  }, [search]);
+  const campaignParams = new URLSearchParams();
+  for (const [key, value] of Object.entries({
+    ...utmsFromSearch(search),
+    ...sessionUtms,
+  })) {
+    if (value) campaignParams.set(key, value);
+  }
+  const campaignHref = campaignParams.size
+    ? `/seguranca-eletronica?${campaignParams}`
+    : "/seguranca-eletronica";
+
   return (
     <section className="oti-home-services" aria-labelledby="contextos-h2">
       <div className="container mx-auto">
@@ -249,8 +274,8 @@ export function HomeServicesShowcase() {
           <div>
             <h3 id="home-services-other-title">Outras especialidades</h3>
             <p>
-              Soluções complementares, incluindo segurança eletrônica e
-              controle de acesso, com avaliação e escopo próprios.
+              Soluções complementares, incluindo segurança eletrônica e controle
+              de acesso, com avaliação e escopo próprios.
             </p>
           </div>
           <ul>
@@ -258,22 +283,17 @@ export function HomeServicesShowcase() {
               const location =
                 item.analyticsLocation ?? `home_services_other_${index + 1}`;
               const track = () =>
-                trackHomeNavigation(item.analyticsLocation ?? "alem_da_informatica");
+                trackHomeNavigation(
+                  item.analyticsLocation ?? "alem_da_informatica",
+                );
 
               return (
                 <li key={item.href}>
                   {item.href === "/seguranca-eletronica" ? (
                     <a
-                      href={item.href}
+                      href={campaignHref}
                       data-cta-location={location}
-                      onClick={(event) => {
-                        track();
-                        const destination = new URL(item.href, window.location.origin);
-                        for (const [key, value] of Object.entries(captureUtmsFromUrl())) {
-                          if (value) destination.searchParams.set(key, value);
-                        }
-                        event.currentTarget.href = destination.pathname + destination.search;
-                      }}
+                      onClick={track}
                     >
                       {item.label}
                     </a>
