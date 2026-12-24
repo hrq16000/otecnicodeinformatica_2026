@@ -13,12 +13,26 @@ const symptoms = [
     "Aquece durante o uso",
     "Informe qual tarefa aumenta o ruído e se o ar sai pela lateral. Se o aparelho desliga, evite repetir a tarefa.",
   ],
+  [
+    "Liga, mas o sistema não inicia",
+    "Anote a mensagem exibida e se houve atualização recente. Evite restaurar ou formatar sem confirmar se os arquivos importantes estão salvos.",
+  ],
+  [
+    "Teclado ou touchpad falham",
+    "Informe se a falha atinge algumas teclas ou todo o conjunto. Não pressione com força nem aplique líquidos nos componentes.",
+  ],
+  [
+    "Lentidão e travamentos",
+    "Anote quando começaram e em quais tarefas aparecem. Se houver arquivos em risco, priorize a preservação dos dados antes de tentar reinstalar o sistema.",
+  ],
 ];
 export default function NotebookGuide() {
   return (
     <div className="repair-notebook">
       <details>
-        <summary>Bateria, tela ou calor? Identifique o sintoma</summary>
+        <summary>
+          Bateria, tela, calor ou lentidão? Identifique o sintoma
+        </summary>
         <div>
           {symptoms.map(([title, body]) => (
             <details key={title}>
@@ -31,6 +45,16 @@ export default function NotebookGuide() {
           Descreva o que observou no atendimento abaixo. O técnico confirma o
           diagnóstico antes do reparo.
         </p>
+        <nav
+          className="repair-notebook-links"
+          aria-label="Guias de diagnóstico"
+        >
+          <a href="/problemas/notebook-nao-liga">Notebook não liga</a>
+          <a href="/problemas/notebook-nao-carrega">Notebook não carrega</a>
+          <a href="/problemas/teclado-notebook-nao-funciona">
+            Teclado não funciona
+          </a>
+        </nav>
       </details>
       <a href="/servicos/limpeza-interna-notebook">
         Limpeza interna do notebook · {config.cleaning.notebook} ↗

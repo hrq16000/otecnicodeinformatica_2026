@@ -244,7 +244,7 @@ export default function NotebookCleaning() {
               <span aria-hidden="true">/</span>
               <a href="/servicos">Serviços</a>
               <span aria-hidden="true">/</span>
-              <span aria-current="page">Limpeza de notebook</span>
+              <span aria-current="page">{title}</span>
             </nav>
             <p className="nc-eyebrow">Curitiba e região · no seu endereço</p>
             <h1>
@@ -282,6 +282,7 @@ export default function NotebookCleaning() {
           </figure>
         </section>
         <nav className="nc-index" aria-label="Nesta página">
+          <a href="#abertura">Abertura</a>
           <a href="#refrigeracao">Refrigeração</a>
           <a href="#camadas">Interface térmica</a>
           <a href="#sintomas">Sintomas</a>
@@ -307,13 +308,22 @@ export default function NotebookCleaning() {
                 value={manual ?? 100}
                 onChange={(e) => setManual(+e.currentTarget.value)}
                 aria-valuetext={
-                  manual === null ? "Automático" : manual + "% de abertura"
+                  manual === null ? "Modo automático" : manual + "% de abertura"
                 }
               />
             </label>
             <button type="button" onClick={() => setManual(null)}>
               Voltar ao modo automático
             </button>
+            <p className="nc-cut-state" aria-live="polite">
+              {manual === null
+                ? "Explore por rolagem ou use o controle manual. Sem animações, a vista fica aberta."
+                : manual < 25
+                  ? "Tampa quase fechada: a inspeção começa pelo exterior."
+                  : manual < 75
+                    ? "Acesso progressivo: cabos e fixações variam por modelo."
+                    : "Interior exposto: a inspeção revela o conjunto térmico."}
+            </p>
           </div>
           <div className="nc-stage" aria-hidden="true">
             <div className="nc-base">
@@ -328,8 +338,26 @@ export default function NotebookCleaning() {
                       }
                 }
               />
+              <div className="nc-cut-scan" />
             </div>
           </div>
+          <ol className="nc-cut-sequence" aria-label="Etapas do procedimento">
+            <li>
+              <span>01</span>
+              <strong>Inspeção externa</strong>
+              Aberturas, ruído e estado da carcaça.
+            </li>
+            <li>
+              <span>02</span>
+              <strong>Acesso interno</strong>
+              Ventoinha, aletas e interface térmica.
+            </li>
+            <li>
+              <span>03</span>
+              <strong>Remontagem</strong>
+              Encaixes e observação do funcionamento.
+            </li>
+          </ol>
           <p>
             Na remontagem, o técnico confere os encaixes, os cabos e o
             funcionamento da ventilação. A forma de acesso depende do modelo.

@@ -107,3 +107,14 @@
     right: 12px !important;
   }
 }
+
+.repair-notebook-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  padding-bottom: 0.65rem;
+}
+.repair-notebook-links a {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
