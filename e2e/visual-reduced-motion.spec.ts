@@ -496,12 +496,12 @@ for (const width of [390, 768, 1440]) {
       // No async editorial font may resize the navigation during image decode.
       expect(await breadcrumb.evaluate((nav) => getComputedStyle(nav).fontFamily)).toContain("system-ui");
       const crumbGeometry = await breadcrumb.locator("li").evaluateAll((items) =>
-        items.map((item) => { const r = item.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }),
+        items.map((item) => { const r = item.getBoundingClientRect(); return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: r.width, height: r.height }; }),
       );
-      expect(crumbGeometry.every((geometry) => geometry[3] >= 24)).toBe(true);
+      expect(crumbGeometry.every((geometry) => geometry.height >= 24)).toBe(true);
       await verifyCampaignPhoto(page, width, barrier);
       expect(await breadcrumb.locator("li").evaluateAll((items) =>
-        items.map((item) => { const r = item.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }),
+        items.map((item) => { const r = item.getBoundingClientRect(); return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: r.width, height: r.height }; }),
       )).toEqual(crumbGeometry);
       // Allow buffered layout-shift entries to be delivered after decode/paint.
       await page.waitForTimeout(400);
