@@ -491,7 +491,18 @@ for (const width of [390, 768, 1440]) {
     try {
       await page.goto(campaignPath, { waitUntil: "domcontentloaded" });
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
+      await expect(breadcrumb.getByRole("link", { name: "Serviços" })).toBeVisible();
+      // No async editorial font may resize the navigation during image decode.
+      expect(await breadcrumb.evaluate((nav) => getComputedStyle(nav).fontFamily)).toContain("system-ui");
+      const crumbGeometry = await breadcrumb.locator("li").evaluateAll((items) =>
+        items.map((item) => { const r = item.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }),
+      );
+      expect(crumbGeometry.every((geometry) => geometry[3] >= 24)).toBe(true);
       await verifyCampaignPhoto(page, width, barrier);
+      expect(await breadcrumb.locator("li").evaluateAll((items) =>
+        items.map((item) => { const r = item.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }),
+      )).toEqual(crumbGeometry);
       // Allow buffered layout-shift entries to be delivered after decode/paint.
       await page.waitForTimeout(400);
       const { cls, sources } = await page.evaluate(() => {
