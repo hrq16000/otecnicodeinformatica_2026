@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { parseExplicitLocality, parsePrivateAddress, requestPreciseLocation } from "../geoContext";
-import { resolveEntry } from "./entryExtraction";
+import { requiresManualScopeAssessment, resolveEntry } from "./entryExtraction";
 import { technicalPrompt } from "./entryPrivacy";
 
 describe("F1 parser — localidade determinística", () => {
@@ -212,4 +212,27 @@ it("R3 preserves business environment when the customer only corrects the attend
   const entry = resolveEntry("Backup empresarial do nosso servidor. Atendimento avulso. Preciso esta semana.\nNa verdade, sem pressa.", {});
   expect(entry.technical.business["biz-environment"]).toBe("servidor");
   expect(entry.technical.urgency).toBe("sem-pressa");
+});
+
+describe("OTI — limpeza interna como objetivo explícito, sem diagnóstico automático", () => {
+  it.each([
+    ["Quero agendar limpeza interna de PC convencional com troca de pasta térmica por R$ 169 no meu endereço.", "desktop", "manutencao-de-computador"],
+    ["Quero agendar limpeza interna de notebook com troca de pasta térmica por R$ 189 no meu endereço.", "notebook", "manutencao-de-notebook"],
+  ])("reconhece o CTA %s", (relato, tipo, category) => {
+    const entry = resolveEntry(relato, {});
+    expect(entry.technical).toMatchObject({ equipment: "pc", symptom: "limpeza-interna", purpose: "limpeza-interna", category, fields: { tipo } });
+    expect(entry.technical.fields.liga).toBeUndefined();
+    expect(entry.technical.modality).toBeUndefined();
+    expect(entry.provenance.symptom).toEqual({ source: "explicit", confirmed: false });
+  });
+  it("mantém superaquecimento e defeitos compostos para avaliação", () => {
+    expect(resolveEntry("Meu notebook está superaquecendo", {}).technical.symptom).toBe("outro");
+    const report = "Quero agendar limpeza interna de PC convencional, mas ele não liga";
+    expect(requiresManualScopeAssessment(report)).toBe(true);
+    expect(resolveEntry(report, {}).technical.symptom).not.toBe("limpeza-interna");
+  });
+  it("não presume pedido de limpeza a partir de histórico ou negação", () => {
+    expect(resolveEntry("Meu notebook já passou por limpeza interna e continua com tela azul", {}).technical.symptom).toBe("windows-sistema");
+    expect(resolveEntry("Não quero limpeza interna do notebook", {}).technical.symptom).not.toBe("limpeza-interna");
+  });
 });

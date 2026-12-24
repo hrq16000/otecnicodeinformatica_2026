@@ -5,6 +5,13 @@
 **Branch oficial:** `main`  
 **HEADs de referência R11:** candidata `17accf4f82bec2eff664986a97d437b32cff0f89` · main `29531fa7139449363c78d816612e47e4450ddc82`.
 
+## 23/12/2026 — OTI-COPILOT-TELA-AZUL-FCP-20261223-R1 (FCP não reproduzido)
+
+- **Base:** `origin/main` atualizada e confirmada em `23a6061fc50315aa2952239b3ab71d18bed22716`; o HEAD inicial da worktree era idêntico. Branch exclusiva solicitada `fix/oti-tela-azul-fcp-20261223-r1`; o app aplicou o prefixo configurado e a branch efetiva ficou `hrq16000-a11y-fix/oti-tela-azul-fcp-20261223-r1`.
+- **Diagnóstico da rota `/problemas/tela-azul`:** a evidência histórica fornecida (FCP 2.616 ms, acima de 2.200 ms) não foi reproduzida na base atual. Lighthouse mobile oficial, três execuções equivalentes: FCP 1.285,9 / 1.305,0 / 1.317,1 ms (mediana 1.305,0); LCP igual ao FCP; CLS 0; acessibilidade e SEO 1,0 em todas. O trace local encontrou tarefas longas e TBT de 1.947,5 / 3.817,5 / 3.981,4 ms; a maior tarefa não atribuída começa após o FCP, e o bundle compartilhado `index-*.js` transfere ~256,8 kB, contra ~1,7 kB do módulo da rota. Isso caracteriza uma preocupação separada de main thread, não comprova a causa do FCP histórico. INP não foi medido pelo Lighthouse de laboratório.
+- **Executado e validado:** `npm ci --no-audit --no-fund`; `npm run build`; `npx.cmd --no-install tsc --noEmit`; contratos E2E de CTA (3/3) e SSR conversacional da rota (3/3); verificações com Chrome em 390/768/1440: SSR 200, hidratação, sem overflow horizontal e funil abre/fecha com Escape sem requisição externa; axe com zero violações nas três larguras. CTA/testes navegaram com QA UTMs.
+- **Decisão/bloqueio:** sem alteração de runtime, conteúdo, SEO, schema ou funil; não reduzir thresholds. Registrar os TBTs como diagnóstico separado e reabrir apenas com evidência/protocolo próprio. O trace do job histórico não foi usado nesta frente por pertencer a uma branch excluída do escopo. A criação da PR draft foi recusada pelo app porque a branch efetiva inclui o prefixo automático e não corresponde ao nome exato solicitado; nenhuma PR foi criada e não houve tentativa de contornar a recusa via CLI ou nova renomeação. Sem merge ou publicação; gates completos de publicação não executados.
+
 
 ## 06/12/2026 — OTI-FILA-ZERO-F1-R12 (saneamento, HOLD)
 
@@ -785,3 +792,25 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - PR #759 aberta em draft na branch publicada. No HEAD documental `36fffc52434d4d3f33240bf75017352319810587`, CI, Quality CI, Security, Security recorrente, Lighthouse e SSR diário passaram. Reconfirmar no HEAD após este delta documental.
 - Auditoria ao vivo encontrou 11 PRs abertas e 8 issues abertas. Plano de prioridade, dependências e evidência externa em [PLANO-AUDITORIA-GITHUB-2026-12.md](PLANO-AUDITORIA-GITHUB-2026-12.md).
 - Próximo: revalidar o SHA atual do PR; se todos os gates mantiverem sucesso, integrar #759 e acompanhar o workflow da `main` e a confirmação do SHA servido. Merge não equivale a publicação.
+
+## 23/12/2026 — compatibilidade pontual de Object.hasOwn
+
+- Substituição direta por `Object.prototype.hasOwnProperty.call` nos 14 usos próprios, sem alterar layout, textos, rotas ou regras de negócio.
+- Polyfill mínimo adicionado em `src/router.tsx` antes da criação do router/renderização, pois dependências do pacote ainda usam `Object.hasOwn`; nenhuma dependência foi editada.
+- Verificação automática: build OK. Testes focados: 77/77. Navegador com `Object.hasOwn` nativo removido: Home, formulário, abertura do funil e `/servicos/formatacao-computador/batel` passaram, sem erro de compatibilidade; navegações marcadas com UTMs de QA.
+- `npm run build` concluído com código 0; artefatos automáticos do prebuild foram restaurados para preservar o escopo. Avisos preexistentes de hidratação da Home foram observados e não alterados nesta correção. Nenhuma publicação solicitada ou realizada.
+
+## 24/12/2026 — landing B2B de campanha `/suporte-ti-empresas`
+
+- Decisão do proprietário: `/empresas` existente permanece intacta; a landing de anúncio (suporte de TI só para empresas) fica em endereço separado.
+- Feito: rota `src/routes/suporte-ti-empresas.tsx` (noindex, fora do sitemap), página em `src/components/empresas-lp/EmpresasLanding.tsx`, validação em `src/lib/propostasEmpresas.ts`, gravação em `src/lib/propostasEmpresas.functions.ts` (tabela `propostas_empresas`, leitura só por administradores) e aviso por e-mail ao dono do projeto.
+- Única mudança global: `src/routes/__root.tsx` deixa de montar WhatsApp flutuante, triagem e busca nesse endereço. Nenhuma página existente alterada.
+- Exceção `plano-mensal` registrada em `scripts/trust-claims-allowlist.json` para os dois arquivos da landing (oferta definida pelo proprietário, sem preço publicado); inventário de afirmações regenerado.
+- Validado: 3 testes de validação; navegador 1280 e 390 (sem links para páginas do site além dos avisos legais de cookies, sem WhatsApp); envio de teste gravado, aviso enviado e linha de teste removida; `npm run build` código 0.
+- `npm run verify`: 33/36 gates sem teste passaram após os ajustes; `check:security` e 2 testes dependem de Docker/`git init`, indisponíveis neste ambiente (não verificados aqui). Não publicado.
+
+### 24/12/2026 — preços aprovados na landing B2B
+
+- Escopo limitado a `/suporte-ti-empresas`: Essencial R$ 499/mês (até 5 computadores), Profissional R$ 899/mês (até 10) e Empresarial R$ 1.499/mês (até 20), valores aprovados pelo proprietário.
+- Apenas os cards e a frase diretamente relacionada à definição de preço/escopo foram ajustados; formulário, rotas, demais páginas e regras B2B preservados. Exceção de `plano-mensal` atualizada com os valores aprovados.
+- `npm run check:trust-claims` e `npm run build` passaram. Prévia em 1280 px confirmou os três valores nos cards e ausência de link público de WhatsApp, com navegação marcada por UTMs de QA. Não publicado.

@@ -50,6 +50,30 @@ export interface AssemblyRates {
 /** Retorna null para horário sem tarifa definida ou entrada inválida. */
 export function getAttendanceRate(localMinute: number, isEmergency?: boolean): AttendanceRate | null;
 
+export type ElectronicSecurityId = "camera-wifi-interna" | "camera-wifi-externa" | "kit-2-cameras" | "kit-4-cameras-full-hd" | "kit-8-cameras" | "kit-16-cameras" | "diagnostico-cftv" | "configuracao-acesso-remoto" | "instalacao-camera-interna" | "instalacao-camera-externa" | "revisao-ate-4-cameras" | "revisao-ate-8-cameras" | "revisao-ate-16-cameras";
+
+export interface ElectronicSecurityRate<Id extends ElectronicSecurityId> {
+  readonly id: Id;
+  readonly priceValue: number;
+  readonly priceLabel: string;
+}
+
+export interface ElectronicSecurityRates {
+  readonly cameraWifiInternal: ElectronicSecurityRate<"camera-wifi-interna">;
+  readonly cameraWifiExternal: ElectronicSecurityRate<"camera-wifi-externa">;
+  readonly kit2Cameras: ElectronicSecurityRate<"kit-2-cameras">;
+  readonly kit4CamerasFullHd: ElectronicSecurityRate<"kit-4-cameras-full-hd">;
+  readonly kit8Cameras: ElectronicSecurityRate<"kit-8-cameras">;
+  readonly kit16Cameras: ElectronicSecurityRate<"kit-16-cameras">;
+  readonly cftvDiagnosis: ElectronicSecurityRate<"diagnostico-cftv">;
+  readonly remoteAccessSetup: ElectronicSecurityRate<"configuracao-acesso-remoto">;
+  readonly internalCameraInstallation: ElectronicSecurityRate<"instalacao-camera-interna">;
+  readonly externalCameraInstallation: ElectronicSecurityRate<"instalacao-camera-externa">;
+  readonly reviewUpTo4Cameras: ElectronicSecurityRate<"revisao-ate-4-cameras">;
+  readonly reviewUpTo8Cameras: ElectronicSecurityRate<"revisao-ate-8-cameras">;
+  readonly reviewUpTo16Cameras: ElectronicSecurityRate<"revisao-ate-16-cameras">;
+}
+
 export interface CommercialConfig {
   readonly cleaning: Readonly<{ notebook: string; computador: string; terms: string }>;
   osPrefix: string;
@@ -57,6 +81,7 @@ export interface CommercialConfig {
   currency: string;
   readonly attendanceRates: AttendanceRates;
   readonly assembly: AssemblyRates;
+  readonly electronicSecurity: ElectronicSecurityRates;
   minPriceLabel: string;
   diagnosticoLabel: string;
   remoteSupport: {

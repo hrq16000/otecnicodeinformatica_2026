@@ -256,7 +256,9 @@ function RootComponent() {
   // de slugs legados que renderizam NotFound dentro de um componente.
   const recovering = routeFailed || recoveryActive;
   const privateSurface = /^\/(?:admin(?:[/-]|$)|auth(?:[/-]|$)|login(?:[/-]|$)|checkout(?:[/-]|$)|pagamento(?:[/-]|$)|ordem-de-servico(?:[/-]|$)|status(?:[/-]|$)|painel(?:[/-]|$)|minha-conta(?:[/-]|$)|cadastro(?:[/-]|$)|reset-password(?:[/-]|$))/i.test(pathname);
-  const publicPath = Object.hasOwn(legacyRouteElements, pathname) ? pathname : undefined;
+  const publicPath = Object.prototype.hasOwnProperty.call(legacyRouteElements, pathname) ? pathname : undefined;
+  // Landing B2B de campanha: página isolada, sem WhatsApp, busca ou triagem do site.
+  const isolatedLanding = /^\/suporte-ti-empresas\/?$/.test(pathname);
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.
   const jsonLdCollector = useMemo(() => createJsonLdCollector(), [pathname]);
 
@@ -300,7 +302,7 @@ function RootComponent() {
 
           {/* Instância estável: a 404 é recuperável, não uma falha do motor.
               O shell de erro real mantém links HTML independentes. */}
-          {!privateSurface && !runtimeFailed && (
+          {!privateSurface && !isolatedLanding && !runtimeFailed && (
             <>
               <WhatsAppFunnelOnDemand />
               {/* O funil inline já tem conversão própria; o float cobre o botão
@@ -314,7 +316,7 @@ function RootComponent() {
               </a>
             </>
           )}
-          {!recovering && !privateSurface && (
+          {!recovering && !privateSurface && !isolatedLanding && (
             <>
               <div data-f4-search className="contents"><GlobalSmartSearch /></div>
               <IdleEnhancements />

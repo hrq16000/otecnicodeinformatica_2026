@@ -135,7 +135,12 @@ export const BairroLocalLayout = ({ data }: { data: BairroLocalData }) => {
   useJsonLdSlot(SCHEMA_SLOTS.faq, faqSchema, SLOT_PRIORITY.page);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div
+      className="min-h-screen bg-background"
+      data-stable-local-fonts={
+        data.slug === "agua-verde" ? "agua-verde" : undefined
+      }
+    >
       <PageSEO
         title={data.metaTitle}
         description={data.metaDescription}
