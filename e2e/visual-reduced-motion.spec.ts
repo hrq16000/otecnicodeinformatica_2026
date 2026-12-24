@@ -1338,3 +1338,45 @@ test("R23: backup mobile defers only deep layout and keeps SSR anchors and CTA",
     await context.close();
   }
 });
+
+test("R16: Água Verde stays stable when its brand fonts arrive late", async ({ browser, baseURL }) => {
+  const url = new URL("/bairros/agua-verde?utm_source=qa&utm_medium=e2e&utm_campaign=r16_font_delay", baseURL);
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 900 },
+    reducedMotion: "reduce",
+    serviceWorkers: "block",
+  });
+  const delayed = new Set<string>();
+  try {
+    await context.route("**/*", async (route) => {
+      const request = route.request();
+      const resource = new URL(request.url());
+      if (resource.origin !== url.origin || !["GET", "HEAD"].includes(request.method())) {
+        return route.abort();
+      }
+      if (/^\/fonts\/(?:figtree|outfit)-var\.woff2$/.test(resource.pathname)) {
+        delayed.add(resource.pathname);
+        await new Promise<void>((resolve) => setTimeout(resolve, 1500));
+      }
+      return route.continue();
+    });
+    const page = await context.newPage();
+    await observarLayoutShift(page);
+    expect((await page.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Água Verde");
+    await expect(page.locator('[data-stable-local-fonts="agua-verde"]')).toHaveCount(1);
+    await expect(page.locator("section.commercial-hero p.mt-4")).toBeVisible();
+    expect(await page.getByRole("heading", { level: 1 }).evaluate((heading) => getComputedStyle(heading).fontFamily)).toContain("Outfit Stable");
+    await page.evaluate(() => document.fonts.ready);
+    expect([...delayed].sort()).toEqual(["/fonts/figtree-var.woff2", "/fonts/outfit-var.woff2"]);
+    await page.waitForTimeout(500);
+    const { cls, sources } = await page.evaluate(() => {
+      const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+      return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+    });
+    expect(cls, `Água Verde late-font CLS sources: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
+  } finally {
+    await context.close();
+  }
+});
