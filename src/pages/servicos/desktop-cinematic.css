@@ -791,3 +791,95 @@
     scroll-padding-bottom: calc(var(--consent-banner-h, 0px) + 92px);
   }
 }
+.dc-air-scene {
+  background:
+    radial-gradient(ellipse at 16% 50%, #673617, transparent 56%),
+    linear-gradient(110deg, #23221f, #0d0e0f);
+  view-timeline-name: --duct;
+}
+.dc-mesh {
+  position: absolute;
+  inset: 0 79% 0 0;
+  transform: translateZ(46px) rotateY(47deg);
+  border: 3px solid #cf9258;
+  background: radial-gradient(#1e1510 1px, transparent 2px) 0 0/6px 6px;
+  box-shadow: 0 0 25px #fca85440;
+  pointer-events: none;
+}
+.dc-air-scene[data-flow="3"] .dc-mesh {
+  background:
+    radial-gradient(#ead4b4 1px, transparent 3px) 0 0/7px 9px,
+    radial-gradient(#b29472, #634839);
+  transform: translateZ(6px) rotateY(58deg);
+}
+.dc-air-scene[data-flow="3"] .dc-air-tunnel i {
+  width: 22%;
+  opacity: 0.52;
+  animation: none;
+}
+.dc-air-scene[data-flow="3"] .dc-air-front span {
+  position: relative;
+  z-index: 2;
+}
+@keyframes dc-pass {
+  from {
+    background-position: 80px 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes dc-inspect {
+  from {
+    transform: rotateX(12deg) rotateY(-44deg) translateZ(22px);
+  }
+  to {
+    transform: rotateX(4deg) rotateY(-12deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dc-mesh {
+    transition: transform 0.5s;
+  }
+  .dc-air-tunnel i {
+    background: linear-gradient(90deg, #bc7138, #ffe4b6, #bc7138) 0 0/80px 100%;
+    animation: dc-pass 1.4s linear 3 reverse;
+  }
+  @supports (animation-timeline: view()) {
+    .dc-air-scene[data-flow="0"] .dc-air-chassis {
+      animation: dc-inspect linear both;
+      animation-timeline: --duct;
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+.dc-opening {
+  background:
+    radial-gradient(ellipse at 14% 78%, #54311f, transparent 52%), #151413;
+  color: #fff6ea;
+  --dc-hot: #ffbc83;
+}
+.dc-hero-frame {
+  background: #211e1a;
+  border-color: #865f43;
+}
+.dc-heading h1 {
+  font-weight: 750;
+  letter-spacing: -0.055em;
+}
+.dc-offer {
+  background: transparent;
+  border-color: #ee9956;
+}
+.dc-opening :focus-visible,
+.dc-flow :focus-visible {
+  outline-color: #ffcb8d !important;
+}
+@media (max-width: 640px) {
+  .dc-hero-frame {
+    width: 100%;
+  }
+  .dc-hero-frame img {
+    object-position: 50% 50%;
+  }
+}

@@ -2,7 +2,7 @@
 Diretório: public/fotos/cinematic-computador. Fotos editoriais de terceiros, não são caso de cliente ou técnico OTI. Sem IA.
 | Arquivos | Fonte/autor/licença | Alt |
 |---|---|---|
-| hero.webp 1280×900, hero-mobile.webp 700×600, social.jpg 1200×630 | [RUDOLFCLAUSELELFO](https://commons.wikimedia.org/wiki/File:Torre_abierta.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), recorte/compressão; derivados inclusive social sob CC BY-SA 4.0 | Gabinete convencional aberto, placa-mãe e cooler, sem iluminação gamer |
+| hero.webp 1280×900, hero-mobile.webp 700×350, social.jpg 1200×630 | [RUDOLFCLAUSELELFO](https://commons.wikimedia.org/wiki/File:Torre_abierta.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), recorte/compressão; derivados inclusive social sob CC BY-SA 4.0 | Gabinete convencional aberto, placa-mãe e cooler, sem iluminação gamer |
 | dust.webp 1200×680 | [Luciamarflo](https://commons.wikimedia.org/wiki/File:Dust_Hardware_of_a_Desktop_Computer.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recorte/compressão | Poeira em placas e componentes internos de computador |
 | paste.webp 780×720 | [Ashley Pomeroy](https://commons.wikimedia.org/wiki/File:Thermal_Paste_9648.jpg) · CC BY 4.0; recorte/compressão | Base de cooler com material térmico pré-aplicado |
 | process.webp 1050×700 | [Tima Miroshnichenko](https://www.pexels.com/photo/man-fixing-a-computer-6754846/) · [Pexels](https://www.pexels.com/license/), recorte/compressão | Profissional em bancada examinando componentes de computador (foto editorial) |
@@ -19,3 +19,9 @@ Imagem social original, sem preço gravado. Crédito e licença incluídos no si
 - Métricas locais dev antes da interação não são gate Lighthouse; CLS observado 0 nas três tomadas. Gates CI do HEAD novo e revisão do Ponto necessários, sem merge/publicação.
 - Cenas verificadas: gabinete real + oferta em composição industrial, foto interna e corte de fluxo didático (entrada, dissipação, saída), macro real da pasta e sequência de manutenção. Perspectiva com planos CSS e controles interativos, sem misturar imagens Gamer. LCP local aquecido 136/80/96ms a 390/768/1440; não confundir ambiente dev com gate Lighthouse.
 - Scorecard visual provisório (observação das capturas anteriores → novas): arte 9→12/15; fotografia 8→8/15; motion 5→10/15; mobile 8→13/15; storytelling 7→8/10; interação 6→8/10; conversão 5→6/10; SEO/GEO 4→4/5; desempenho/acessibilidade 3→3/5. Total 55→72/100. Falta foto premium própria de gabinete/filtros/procedimento, comparativo autorizado e homologação funcional/CI/GEO. Sem aceite ≥90.
+
+## OTI-CINEMATIC-EXPERIENCE-360-20261223-R3-R4-PREMIUM-R3 · 24/12
+
+Base fd1b503cf976b90af766346bb4b5beef0fde8353. PC convencional em cobre e preto, entrada, dissipação, saída e filtro obstruído. Recorte mobile 700×350 (35.608 bytes). Gate anterior da Home 3479 > 3437 ms, sem alteração na Home ou no baseline. Mesmas fontes e licenças do manifesto. Foto process.webp também no fundo editorial da manutenção, sem atribuição à OTI. Guia por sintomas e acesso à limpeza preservam o atendimento existente. Metas alt ficam a cargo do gerador social.
+
+Candidato combinado em fixture local, TypeScript aprovado. Limpeza em 390/768/1440 com 15 FAQ, teclado, movimento reduzido, revisão sintética em 390 sem envio. Pendente CI novo, GEO real e homologação visual. Sem par autorizado ou fotografia exclusiva nova. Manter em draft. Reversão por revert do commit desta rodada.

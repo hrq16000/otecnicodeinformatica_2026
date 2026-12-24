@@ -1,0 +1,104 @@
+.repair-computador {
+  margin-top: 1rem;
+  color: white;
+  max-width: 38rem;
+}
+.repair-computador summary,
+.repair-computador a {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.6rem;
+  font-weight: 650;
+  color: #ffc285;
+  line-height: 1.3;
+}
+.repair-computador summary::before {
+  content: "+";
+  font: 1.3rem monospace;
+}
+.repair-computador details[open] > summary::before {
+  content: "−";
+}
+.repair-computador details {
+  border-top: 1px solid #ffffff42;
+}
+.repair-computador details div {
+  padding-inline: 1rem;
+  background: #0004;
+}
+.repair-computador p {
+  padding: 0.65rem 0;
+  font-size: 0.96rem;
+}
+.repair-computador a {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.repair-computador :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.commercial-hero:has(.repair-computador) {
+  background: #191410;
+  isolation: isolate;
+}
+.commercial-hero:has(.repair-computador) > div:first-child {
+  background:
+    linear-gradient(transparent 15vw, #191410 36vw),
+    linear-gradient(270deg, #191410 0% 46%, transparent 92%),
+    url(/fotos/cinematic-computador/process.webp) left top/55% auto no-repeat;
+}
+.commercial-hero:has(.repair-computador) h1 span {
+  color: #ffc285;
+}
+@media (min-width: 1024px) {
+  .commercial-hero:has(.repair-computador) [data-ai-entry-slot] {
+    width: 54%;
+    margin-left: auto;
+  }
+}
+@media (max-width: 1023px) {
+  .commercial-hero:has(.repair-computador) > div:first-child {
+    background:
+      linear-gradient(0deg, #191410 2%, #191410cc 68%, #191410aa),
+      url(/fotos/cinematic-computador/process.webp) center 40% / cover;
+    height: 320px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .commercial-hero:has(.repair-computador) > div:first-child {
+      animation: repair-computador linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes repair-computador {
+      to {
+        transform: translateY(8%) scale(1.06);
+      }
+    }
+  }
+}
+@media (max-width: 639px) {
+  body:has(.repair-computador) [data-consent-banner-shell] {
+    width: calc(100vw - 24px) !important;
+    max-width: 420px;
+    padding: 8px 10px !important;
+  }
+  body:has(.repair-computador) [data-consent-banner-shell] > div {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px !important;
+  }
+  body:has(.repair-computador) [data-consent-banner-shell] button {
+    white-space: normal !important;
+    padding: 4px 5px !important;
+    min-height: 44px !important;
+    font-size: 12px !important;
+  }
+  html:has(.repair-computador) {
+    scroll-padding-bottom: calc(var(--consent-banner-h, 0px) + 92px);
+  }
+}

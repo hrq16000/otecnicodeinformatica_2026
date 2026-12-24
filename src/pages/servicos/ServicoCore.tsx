@@ -18,6 +18,7 @@ import { SERVICOS_LOCAL } from "@/lib/servicosLocal";
 import { visualDoServico } from "@/lib/servicoVisual3q";
 import { visualEmpresarial } from "@/lib/servicoVisual3r";
 import { siteConfig } from "@/lib/siteConfig";
+import DesktopGuide from "./DesktopGuide";
 import { commercialConfig } from "@/lib/config/commercial";
 
 // SSR keeps the real, complete markup of the selected service. On the client,
@@ -262,6 +263,7 @@ const ServicoCore = ({
         ...blocos3t,
         ...blocos3u,
         ...blocos4a,
+        ...(slug === "manutencao-de-computador" ? { clarezaHero: <DesktopGuide /> } : {}),
         extra: serviceEntry ? (
           <>
             {serviceEntry}

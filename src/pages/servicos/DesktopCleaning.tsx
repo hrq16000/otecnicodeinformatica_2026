@@ -16,7 +16,7 @@ const title = "Limpeza interna de computador em domicílio";
 const description =
   "Limpeza de PC convencional por " +
   price +
-  " em Curitiba e região, com troca de pasta térmica do processador no seu endereço. Gamer tem orçamento próprio; confirme o deslocamento.";
+  " em Curitiba e região, com troca de pasta térmica da CPU. Confirme deslocamento. PC Gamer sob orçamento.";
 const symptoms = [
   [
     "O gabinete acumula pó na frente",
@@ -156,6 +156,10 @@ const flowNotes = [
     "Saída de ar",
     "O caminho da ventilação varia conforme o gabinete. O técnico verifica ventoinhas, filtros e obstáculos acessíveis.",
   ],
+  [
+    "Filtro obstruído",
+    "A poeira na malha restringe a entrada. Se o ruído continua com a passagem livre, a origem pode ser um rolamento desgastado ou um cabo encostando nas pás. Limpeza e troca de ventoinha são decisões diferentes.",
+  ],
 ];
 
 export default function DesktopCleaning() {
@@ -211,6 +215,13 @@ export default function DesktopCleaning() {
   }
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        media="(max-width: 640px)"
+        href={root + "/hero-mobile.webp"}
+        fetchPriority="high"
+      />
       <PageSEO
         title={title + " | Curitiba e região"}
         description={description}
@@ -227,14 +238,6 @@ export default function DesktopCleaning() {
           { name: "Serviços", path: "/servicos" },
           { name: title, path },
         ]}
-      />
-      <meta
-        property="og:image:alt"
-        content="Limpeza interna de computador convencional em Curitiba e região, gabinete aberto"
-      />
-      <meta
-        name="twitter:image:alt"
-        content="Limpeza interna de computador convencional em Curitiba e região"
       />
       <Header />
       <main className="dc-page" id="oti-main-content">
@@ -263,6 +266,8 @@ export default function DesktopCleaning() {
               <source
                 media="(max-width: 640px)"
                 srcSet={root + "/hero-mobile.webp"}
+                width={700}
+                height={350}
               />
               <img
                 src={root + "/hero.webp"}
@@ -331,6 +336,7 @@ export default function DesktopCleaning() {
             </div>
             <div className="dc-air-scene" data-flow={flow} aria-hidden="true">
               <div className="dc-air-chassis">
+                <div className="dc-mesh" />
                 <div className="dc-air-front">
                   <span>Entrada</span>
                 </div>
