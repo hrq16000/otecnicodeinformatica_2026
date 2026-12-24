@@ -4,9 +4,9 @@ import { z } from "zod";
 export const EMPRESAS_LP_PATH = "/suporte-ti-empresas";
 
 export const PLANOS_EMPRESA = [
-  { id: "essencial", nome: "Essencial", porte: "até 5 computadores" },
-  { id: "profissional", nome: "Profissional", porte: "até 10 computadores" },
-  { id: "empresarial", nome: "Empresarial", porte: "até 20 computadores" },
+  { id: "essencial", nome: "Essencial", porte: "até 5 computadores", preco: "R$ 499/mês" },
+  { id: "profissional", nome: "Profissional", porte: "até 10 computadores", preco: "R$ 899/mês" },
+  { id: "empresarial", nome: "Empresarial", porte: "até 20 computadores", preco: "R$ 1.499/mês" },
 ] as const;
 
 export type PlanoEmpresaId = (typeof PLANOS_EMPRESA)[number]["id"];

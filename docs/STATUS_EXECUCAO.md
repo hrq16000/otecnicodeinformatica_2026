@@ -808,3 +808,9 @@ Checkpoint `OTI-DIAGNOSTICO-360-R6-20261206` · issue #695 · base main `20a5f9d
 - Exceção `plano-mensal` registrada em `scripts/trust-claims-allowlist.json` para os dois arquivos da landing (oferta definida pelo proprietário, sem preço publicado); inventário de afirmações regenerado.
 - Validado: 3 testes de validação; navegador 1280 e 390 (sem links para páginas do site além dos avisos legais de cookies, sem WhatsApp); envio de teste gravado, aviso enviado e linha de teste removida; `npm run build` código 0.
 - `npm run verify`: 33/36 gates sem teste passaram após os ajustes; `check:security` e 2 testes dependem de Docker/`git init`, indisponíveis neste ambiente (não verificados aqui). Não publicado.
+
+### 24/12/2026 — preços aprovados na landing B2B
+
+- Escopo limitado a `/suporte-ti-empresas`: Essencial R$ 499/mês (até 5 computadores), Profissional R$ 899/mês (até 10) e Empresarial R$ 1.499/mês (até 20), valores aprovados pelo proprietário.
+- Apenas os cards e a frase diretamente relacionada à definição de preço/escopo foram ajustados; formulário, rotas, demais páginas e regras B2B preservados. Exceção de `plano-mensal` atualizada com os valores aprovados.
+- `npm run check:trust-claims` e `npm run build` passaram. Prévia em 1280 px confirmou os três valores nos cards e ausência de link público de WhatsApp, com navegação marcada por UTMs de QA. Não publicado.

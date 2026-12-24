@@ -365,15 +365,16 @@ export function EmpresasLanding() {
           <div className="container">
             <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">Planos por porte da empresa</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">
-              O valor é definido na proposta, depois do diagnóstico da estrutura da sua empresa.
+              O escopo é definido na proposta, depois do diagnóstico da estrutura da sua empresa.
             </p>
             <ul className="mt-10 grid gap-6 md:grid-cols-3">
               {PLANOS_EMPRESA.map((p) => (
                 <li key={p.id} className="flex flex-col rounded-2xl border border-border bg-card p-7 text-card-foreground">
                   <h3 className="font-heading text-xl font-semibold">{p.nome}</h3>
                   <p className="mt-1 text-lg text-accent">{p.porte}</p>
-                  <p className="mt-4 flex-1 text-sm text-muted-foreground">
-                    Suporte mensal para empresas com {p.porte}. Valor sob proposta.
+                  <p className="mt-4 font-heading text-2xl font-semibold text-card-foreground">{p.preco}</p>
+                  <p className="mt-2 flex-1 text-sm text-muted-foreground">
+                    Suporte mensal para empresas com {p.porte}.
                   </p>
                   <a
                     href="#proposta"
