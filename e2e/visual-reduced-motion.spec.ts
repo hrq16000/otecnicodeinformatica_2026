@@ -861,7 +861,9 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   });
   expect(cls, `Água Verde CLS sources: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
   // The route-scoped exclusion must not remove styling used by the Home.
-  // A correct URL and stylesheet can coexist with a failed route error boundary.
+  // Active Home now owns its own simulator CSS; the shared legacy sheet
+  // must be absent on Home, yet available on the campaign which still uses it.
+  // A correct URL alone can coexist with a failed route error boundary.
   const pageErrors: string[] = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("console", message => {
@@ -872,7 +874,8 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   await page.getByRole("navigation", { name: "Breadcrumb", exact: true })
     .getByRole("link", { name: "Início", exact: true }).click();
   await expect(page).toHaveURL(new URL("/", url.origin).href);
-  await expect(page.locator(cinematic)).toHaveCount(1);
+  await expect(page.locator(cinematic)).toHaveCount(0);
+  await expect(page.locator(".oti-simulator")).toHaveCSS("background-color", "rgb(7, 25, 35)");
   await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Assistência técnica de informática");
   await expect(page.locator('script[data-schema-key="breadcrumb"]')).toHaveCount(0);
@@ -898,7 +901,14 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
   await expect(page.locator('script[data-schema-key="breadcrumb"]')).toHaveCount(0);
   await expect(page.locator('script[data-schema-key="web-page"]')).toHaveCount(1);
+  await expect(page.locator(cinematic)).toHaveCount(0);
+  await expect(page.locator(".oti-simulator")).toHaveCSS("background-color", "rgb(7, 25, 35)");
   expect(pageErrors).toEqual([]);
+
+  // Exercise a route that still depends on the legacy campaign rules.
+  expect((await page.goto("/oferta-suporte-curitiba", { waitUntil: "load" }))?.status()).toBe(200);
+  await expect(page.locator(cinematic)).toHaveCount(1);
+  await expect(page.locator(".oti-campaign-hero")).toBeVisible();
 });
 
 // Route-owned content must remain visible without the Fizz reveal runtime.
@@ -1234,7 +1244,8 @@ test("R17: Tela Azul paints SSR text independently of noncritical photo and cine
   await page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "Início", exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
-  await expect(page.locator(cinematic)).toHaveCount(1);
+  await expect(page.locator(cinematic)).toHaveCount(0);
+  await expect(page.locator(".oti-simulator")).toHaveCSS("background-color", "rgb(7, 25, 35)");
 });
 
 // Replay the actual campaign SSR up to the end of the float icon, before its
