@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { ServicoLandingLayout } from "@/components/servico/ServicoLandingLayout";
+import { ServicoLandingLayout, type ServicoLandingData } from "@/components/servico/ServicoLandingLayout";
 import { VISUAL_3S_SERVICO_SLUGS } from "@/lib/visualEmpresarial3s";
 import { visual3T } from "@/lib/visualEmpresarial3t";
 import { blocos3T, cta3T } from "@/lib/blocos3t";
@@ -55,9 +55,11 @@ const SuporteEmpresarialBlocos = suporteSsr?.SuporteEmpresarialBlocos
 const ServicoCore = ({
   slug,
   serviceEntry,
+  pageOverrides,
 }: {
   slug: keyof typeof SERVICOS_CORE;
   serviceEntry?: ReactNode;
+  pageOverrides?: Partial<Pick<ServicoLandingData, 'metaTitle' | 'metaDescription' | 'serviceName' | 'serviceDescription' | 'h1' | 'h1Accent' | 'intro' | 'faqs' | 'customHero' | 'beforeContent' | 'imagens' | 'relacionados' | 'ogImage' | 'dateModified'>>;
 }) => {
   const base = SERVICOS_CORE[slug];
   if (!base) return null;
@@ -262,6 +264,7 @@ const ServicoCore = ({
         ...blocos3t,
         ...blocos3u,
         ...blocos4a,
+        ...pageOverrides,
         extra: serviceEntry ? (
           <>
             {serviceEntry}

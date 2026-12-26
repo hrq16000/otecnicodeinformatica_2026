@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { legacyRouteElements } from "@/legacyRouteElements";
-
-const RouteComponent = legacyRouteElements["/servicos/pc-gamer"];
+import GamerExperiencePage from "@/pages/servicos/GamerExperience";
+import { JsonLdSsrSink } from "@/lib/jsonLdSsr";
 
 export const Route = createFileRoute("/servicos_/pc-gamer")({
-  component: RouteComponent,
+  component: () => <><GamerExperiencePage /><JsonLdSsrSink /></>,
 });
