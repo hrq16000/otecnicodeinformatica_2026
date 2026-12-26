@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { SafeJsonLd } from "@/components/SafeJsonLd";
+import { CftvCatalog } from "@/components/CftvCatalog";
+import { kit4, cftvMeta, cftvServiceSchema, cftvTerms } from "../../config/cftv-catalog.mjs";
 import { PageSEO } from "@/components/PageSEO";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -31,18 +34,17 @@ import {
 } from "lucide-react";
 
 const WHATSAPP_NUMBER = WA_NUMBER;
-const WHATSAPP_CFTV_MESSAGE = "Olá! Tenho interesse no Kit 4 Câmeras Intelbras com instalação. Gostaria de mais informações.";
+const WHATSAPP_CFTV_MESSAGE = "Olá! Gostaria de um orçamento para o kit 4 câmeras Full HD, com equipamentos e condições de instalação a confirmar.";
+const metadata = cftvMeta("Curitiba e Região");
 
 const CFTVPage = () => {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_CFTV_MESSAGE)}`;
 
   useEffect(() => {
-    document.title = "Kit 4 Câmeras de Segurança Intelbras | Instalação Profissional em Curitiba e Região | R$ 1.350";
+    document.title = metadata.title;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) {
-      meta.setAttribute("content",
-        "Kit 4 Câmeras Intelbras com instalação profissional inclusa e acesso remoto pelo celular. R$ 1.350 completo. Atendemos Curitiba, São José dos Pinhais, Itapoá e Guaratuba. Desde 1998. WhatsApp."
-      );
+      meta.setAttribute("content", metadata.description);
     }
     trackPageView("/cftv", "CFTV");
   }, []);
@@ -53,23 +55,8 @@ const CFTVPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageSEO title="Kit 4 Câmeras de Segurança Intelbras | Instalação Profissional em Curitiba e Região | R$ 1.350" description="Kit 4 Câmeras Intelbras com instalação profissional inclusa e acesso remoto pelo celular. R$ 1.350 completo. Atendemos Curitiba, São José dos Pinhais, Itapoá e Guaratuba. Desde 1998. WhatsApp." path="/cftv" noindex breadcrumbs={[{ name: "Início", path: "/" }, { name: "CFTV", path: "/cftv" }]} />
-      {/* JSON-LD */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": "Kit 4 Câmeras de Segurança Intelbras com Instalação",
-        "description": "Kit completo com 4 câmeras Intelbras, DVR, HD, cabos e instalação profissional inclusa. Acesso remoto pelo celular.",
-        "brand": { "@type": "Brand", "name": "Intelbras" },
-        "offers": {
-          "@type": "Offer",
-          "price": "1350.00",
-          "priceCurrency": "BRL",
-          "availability": "https://schema.org/InStock",
-          "seller": { "@type": "Organization", "name": "O Técnico de Informática" }
-        }
-        // aggregateRating removido: sem reviews reais verificadas para este produto.
-      })}} />
+      <PageSEO title={metadata.title} description={metadata.description} path="/cftv" noindex breadcrumbs={[{ name: "Início", path: "/" }, { name: "CFTV", path: "/cftv" }]} />
+      <SafeJsonLd schema={cftvServiceSchema("Curitiba e Região", true)} />
 
       <Header />
 
@@ -89,41 +76,41 @@ const CFTVPage = () => {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-6">
-                Sua Família e Patrimônio Protegidos <span className="text-accent">24 Horas por Dia</span>
+                Câmeras para seu imóvel <span className="text-accent">com acesso remoto</span>
               </h1>
 
               <p className="text-lg md:text-xl text-white/90 mb-4 max-w-2xl">
-                Kit 4 Câmeras Intelbras com <strong>instalação profissional inclusa</strong> e acesso remoto pelo celular. Tudo por um investimento único.
+                Kit 4 câmeras Full HD com <strong>instalação profissional sob avaliação</strong> e acesso remoto pelo celular. O escopo será confirmado antes da contratação.
               </p>
 
-              <div className="flex items-baseline gap-3 mb-8">
-                <span className="text-4xl md:text-5xl font-bold text-accent">R$ 1.350</span>
-                <span className="text-white/70 text-lg">pacote completo</span>
+              <div className="flex flex-wrap items-baseline gap-3 mb-8">
+                <span className="text-white/70 text-lg">a partir de</span>
+                <span className="text-4xl md:text-5xl font-bold text-accent">{kit4.priceLabel}</span>
               </div>
 
+              <p className="text-white/90 text-sm mb-4">{cftvTerms}</p>
               <div className="flex flex-col sm:flex-row gap-4">
+                <Button variant="heroCta" size="xl" asChild>
+                  <a href="#catalogo-cftv"><Eye className="h-6 w-6" />Ver todos os kits e serviços</a>
+                </Button>
                 <Button variant="heroWhatsapp" size="xl" asChild>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => handleCTAClick("hero")}>
                     <MessageCircle className="h-6 w-6" />
                     Quero Proteger Meu Imóvel
                   </a>
                 </Button>
-                <Button variant="heroCta" size="xl" asChild>
-                  <a href="#oferta">
-                    <Eye className="h-6 w-6" />
-                    Ver Detalhes do Kit
-                  </a>
-                </Button>
               </div>
 
               <div className="flex flex-wrap gap-6 mt-8 text-white/80 text-sm">
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-accent" /> Instalação conforme a disponibilidade da agenda</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-accent" /> Garantia de 1 ano</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-accent" /> Garantia conforme orçamento</span>
                 <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-accent" /> Sem mensalidade</span>
               </div>
             </div>
           </div>
         </section>
+
+        <CftvCatalog />
 
         {/* DOR / PROBLEMAS */}
         <section className="py-12 md:py-20 bg-muted/50">
@@ -133,7 +120,7 @@ const CFTVPage = () => {
                 Você Ainda Deixa Seu Imóvel <span className="text-destructive">Desprotegido?</span>
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                A cada 5 minutos, um imóvel sem monitoramento é alvo de tentativa de invasão no Brasil.
+                Câmeras ajudam a registrar movimentação, sem substituir medidas de segurança ou vigilância humana.
               </p>
             </div>
 
@@ -160,21 +147,21 @@ const CFTVPage = () => {
           <div className="container mx-auto">
             <div className="text-center mb-6">
               <h2 className="text-2xl md:text-3xl font-heading font-bold text-primary mb-4">
-                Kit Completo de Segurança <span className="text-accent">Intelbras</span>
+                Kit 4 câmeras <span className="text-accent">Full HD</span>
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Tudo o que você precisa para monitorar seu imóvel 24h, de qualquer lugar do mundo.
+                Gravação contínua e acesso remoto conforme equipamentos e conexão. Não inclui vigilância humana.
               </p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-6">
               {[
-                { icon: Camera, title: "4 Câmeras HD Intelbras", desc: "Câmeras de alta definição da marca amplamente utilizada no Brasil. Imagem nítida em qualquer condição." },
-                { icon: Moon, title: "Visão Noturna Infravermelho", desc: "Enxergue tudo mesmo no escuro total. As câmeras captam imagens de alta qualidade em até 30 metros." },
-                { icon: HardDrive, title: "DVR + HD para Gravação 24h", desc: "Gravador digital com HD incluso. Armazena dias de gravação contínua com acesso ao histórico." },
+                { icon: Camera, title: "4 câmeras Full HD", desc: "Modelo e resolução a informar no orçamento." },
+                { icon: Moon, title: "Visão Noturna Infravermelho", desc: "Alcance e qualidade dependem do modelo e do ambiente." },
+                { icon: HardDrive, title: "DVR + HD para Gravação 24h", desc: "Capacidade, retenção e equipamento a confirmar." },
                 { icon: Smartphone, title: "Acesso Remoto pelo Celular", desc: "Veja suas câmeras ao vivo de qualquer lugar pelo app no celular. Android e iPhone." },
-                { icon: Zap, title: "Instalação Profissional Inclusa", desc: "Técnicos especializados fazem toda a instalação, fiação e configuração. Você não precisa se preocupar." },
-                { icon: Shield, title: "Garantia de 1 Ano", desc: "Garantia completa no equipamento e na mão de obra. Suporte técnico sempre que precisar." },
+                { icon: Zap, title: "Instalação Profissional sob avaliação", desc: "Técnicos especializados fazem toda a instalação, fiação e configuração. Você não precisa se preocupar." },
+                { icon: Shield, title: "Garantia conforme orçamento", desc: "Condições de garantia informadas por escrito conforme escopo." },
               ].map((item, i) => (
                 <div key={i} className="bg-muted/30 rounded-xl p-6 border border-primary/5 hover:border-accent/30 transition-all hover:shadow-md">
                   <div className="bg-accent/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
@@ -188,21 +175,21 @@ const CFTVPage = () => {
 
             {/* PREÇO DESTAQUE */}
             <div className="max-w-2xl mx-auto bg-gradient-to-br from-primary to-primary/90 rounded-2xl p-8 md:p-10 text-center shadow-xl">
-              <p className="text-white/80 text-sm uppercase tracking-wider mb-2">Investimento Único</p>
+              <p className="text-white/80 text-sm uppercase tracking-wider mb-2">Valor inicial de referência</p>
               <div className="flex items-baseline justify-center gap-2 mb-2">
-                <span className="text-5xl md:text-6xl font-bold text-accent">R$ 1.350</span>
+                <span className="text-5xl md:text-6xl font-bold text-accent">{kit4.priceLabel}</span>
               </div>
-              <p className="text-white/70 mb-6">Kit completo + Instalação + Configuração remota</p>
+              <p className="text-white/70 mb-6">{cftvTerms}</p>
 
               <ul className="space-y-3 text-left max-w-md mx-auto mb-8">
                 {[
-                  "4 Câmeras HD Intelbras",
+                  "4 câmeras Full HD",
                   "DVR 4 canais + HD de gravação",
                   "Cabos, conectores e fonte",
-                  "Instalação profissional completa",
+                  "Instalação profissional conforme orçamento",
                   "Configuração do app no celular",
                   "Garantia de 1 ano",
-                  "Sem mensalidade — é seu para sempre",
+                  "Condições de serviços recorrentes informadas no orçamento",
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/90">
                     <CheckCircle2 className="h-5 w-5 text-accent flex-shrink-0" />
@@ -214,11 +201,11 @@ const CFTVPage = () => {
               <Button variant="heroWhatsapp" size="xl" className="w-full sm:w-auto" asChild>
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => handleCTAClick("oferta")}>
                   <MessageCircle className="h-6 w-6" />
-                  Garantir Meu Kit Agora
+                  Solicitar orçamento do kit
                 </a>
               </Button>
 
-              <p className="text-white/80 text-xs mt-4">* Vagas limitadas por semana. Instalação sujeita a agenda.</p>
+              <p className="text-white/80 text-xs mt-4">* Instalação sujeita a agenda e orçamento.</p>
             </div>
           </div>
         </section>
@@ -359,7 +346,7 @@ const CFTVPage = () => {
               Não Espere Acontecer Para Agir
             </h2>
             <p className="text-white/80 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
-              Proteja quem você ama e o que é seu. Kit completo Intelbras com instalação por <strong className="text-accent">R$ 1.350</strong>.
+              Kit 4 câmeras Full HD a partir de <strong className="text-accent">{kit4.priceLabel}</strong>.
             </p>
             <Button variant="heroWhatsapp" size="xl" className="" asChild>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => handleCTAClick("cta_final")}>
@@ -367,7 +354,7 @@ const CFTVPage = () => {
                 Quero Garantir Meu Atendimento Agora
               </a>
             </Button>
-            <p className="text-white/80 text-sm mt-4">Vagas limitadas por semana • Instalação sujeita a agenda</p>
+            <p className="text-white/80 text-sm mt-4">Instalação sujeita a agenda e orçamento</p>
           </div>
         </section>
       </main>
@@ -382,10 +369,10 @@ const CFTVPage = () => {
 
 /* ============ FAQ ============ */
 const faqs = [
-  { q: "Precisa pagar mensalidade?", a: "Não! O kit é 100% seu. Você paga uma única vez e tem monitoramento para sempre, sem mensalidades ou taxas recorrentes. O acesso remoto pelo celular também é gratuito." },
-  { q: "Tem garantia?", a: "Sim. Todos os equipamentos possuem garantia de 1 ano do fabricante (Intelbras). A instalação também tem garantia de mão de obra por 1 ano." },
-  { q: "Demora para instalar?", a: "A instalação padrão leva de 2 a 4 horas, dependendo da estrutura do imóvel. Agendamos o melhor dia e horário para você." },
-  { q: "Funciona à noite?", a: "Sim! As câmeras possuem infravermelho que permite visão noturna de até 30 metros, mesmo em escuridão total." },
+  { q: "Precisa pagar mensalidade?", a: "Não! O kit é 100% seu. Gravação local e acesso remoto dependem do equipamento e da conexão. Serviços ou assinaturas de terceiros, quando necessários, são informados no orçamento." },
+  { q: "Tem garantia?", a: "As condições de garantia dos equipamentos e da instalação serão apresentadas por escrito conforme o orçamento." },
+  { q: "Demora para instalar?", a: "O prazo depende da infraestrutura e dos pontos previstos; a agenda é confirmada no orçamento." },
+  { q: "Funciona à noite?", a: "Depende do modelo, do alcance de infravermelho e da iluminação do ambiente." },
   { q: "Consigo ver pelo celular de qualquer lugar?", a: "Sim! Após a instalação, configuramos o aplicativo no seu celular (Android ou iPhone) para que você assista ao vivo e acesse gravações de qualquer lugar do mundo com internet." },
 ];
 
@@ -431,56 +418,34 @@ const ArticleSection = () => (
     <div className="container mx-auto max-w-3xl">
       <article>
         <h2 className="text-2xl md:text-3xl font-heading font-bold text-primary mb-6">
-          Por Que o Índice de Roubos Cai Drasticamente em Imóveis com Câmeras Visíveis?
+          O papel das câmeras visíveis na segurança do imóvel
         </h2>
 
         <div className="prose prose-sm max-w-none text-foreground/80 space-y-4">
           <p>
-            Dados do <strong>Anuário Brasileiro de Segurança Pública</strong> mostram que imóveis 
-            com sistemas de videomonitoramento visíveis registram até <strong>67% menos tentativas de 
-            invasão</strong> em comparação com propriedades sem câmeras. Esse número, que se repete 
-            em estudos internacionais, revela um padrão claro: a visibilidade do equipamento funciona 
-            como a primeira barreira de proteção.
-          </p>
-          <p>
-            Pesquisadores da Universidade de Cambridge identificaram que criminosos fazem uma avaliação 
-            rápida de risco antes de agir. A presença de câmeras altera diretamente esse cálculo, 
-            tornando o imóvel um alvo de <strong>alto risco</strong> — e, portanto, descartado na maioria dos casos.
-          </p>
-          <p>
-            No Paraná, o cenário é particularmente relevante. Curitiba e região metropolitana registraram 
-            aumento de <strong>12% nos furtos a residências</strong> em áreas sem monitoramento eletrônico 
-            nos últimos dois anos, segundo levantamento da Secretaria de Segurança Pública do Estado.
+            Câmeras visíveis ajudam a registrar eventos e podem desestimular ocorrências. O resultado depende da cobertura, iluminação, retenção e medidas complementares. Não há garantia de prevenção de furtos.
           </p>
 
-          <h3 className="text-lg font-heading font-bold text-primary mt-6">O efeito deterrente</h3>
+          <h3 className="text-lg font-heading font-bold text-primary mt-6">Visibilidade e registro</h3>
           <p>
-            Especialistas chamam esse fenômeno de <em>"efeito deterrente"</em>: o criminoso desiste ao 
-            perceber que será identificado e que as imagens podem ser usadas como prova judicial. Câmeras 
-            com visão noturna e gravação contínua potencializam esse efeito, pois eliminam qualquer janela 
-            de atuação "invisível".
+            A gravação pode auxiliar a reconstrução de eventos, desde que o sistema esteja funcionando corretamente e cubra a área necessária.
           </p>
 
           <h3 className="text-lg font-heading font-bold text-primary mt-6">O monitoramento remoto como aliado</h3>
           <p>
-            A evolução tecnológica permitiu que proprietários acessem as câmeras em tempo real pelo celular, 
-            de qualquer lugar do mundo. Isso significa que, mesmo em viagens ou durante o horário comercial, 
-            o imóvel está sob vigilância constante. Casos em que moradores acionaram a Polícia Militar ao 
-            vivo, observando invasores pelas câmeras remotas, já são rotina em boletins de ocorrência.
+            O acesso remoto permite consultar imagens quando equipamentos, aplicativo e internet estiverem disponíveis. Não significa vigilância humana contínua.
           </p>
 
           <h3 className="text-lg font-heading font-bold text-primary mt-6">O investimento que se paga</h3>
           <p>
-            Um kit de 4 câmeras profissionais com instalação inclusa custa, em média, menos do que o 
-            prejuízo de um único furto residencial. Quando se considera que o equipamento funciona 24 horas 
-            por dia, 365 dias por ano, sem mensalidade, o retorno sobre o investimento é inquestionável.
+            O orçamento depende do número de pontos, infraestrutura, equipamentos e instalação. Avalie também manutenção e armazenamento.
           </p>
 
           <div className="bg-accent/10 border border-accent/20 rounded-xl p-5 mt-6">
             <p className="text-foreground font-semibold text-sm">
               💡 A O Técnico de Informática realiza instalação profissional de kits Intelbras em 
-              Curitiba, São José dos Pinhais e Região Metropolitana. Kit completo a partir de R$ 1.350 
-              com garantia de 1 ano.
+              Curitiba, São José dos Pinhais e Região Metropolitana. Kit 4 câmeras Full HD a partir de {kit4.priceLabel}, sujeito a orçamento, 
+              com garantia conforme orçamento.
             </p>
           </div>
         </div>
