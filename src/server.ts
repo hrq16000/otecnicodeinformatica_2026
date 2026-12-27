@@ -5,6 +5,7 @@ import { renderErrorPage } from "./lib/error-page";
 import { resolveRedirect } from "./lib/redirectMatrix";
 import { createRetryableLoader } from "./lib/retryable-loader";
 import { compressPublicHomeResponse } from "./lib/home-response-compression";
+import { prioritizePublicHomeHero } from "./lib/home-hero-preload";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -82,7 +83,8 @@ export default {
       if (aliasRedirect) return aliasRedirect;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return compressPublicHomeResponse(request, await normalizeCatastrophicSsrResponse(response, request));
+      const normalized = await normalizeCatastrophicSsrResponse(response, request);
+      return compressPublicHomeResponse(request, prioritizePublicHomeHero(request, normalized));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(request), {

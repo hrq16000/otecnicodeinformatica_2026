@@ -36,6 +36,11 @@ jobs:
       - name: Relatório pós-deploy (rich results + NAP)
         run: npm run report:post-deploy
 
+      - name: Sinalizar GSC indisponível
+        if: ${{ always() && env.HAS_GSC_CREDENTIALS != 'true' }}
+        run: |
+          echo "::warning::GSC sem credenciais opcionais: cobertura e posição desconhecidas; guardas HTTP, sitemap e indexabilidade continuam ativos."
+
       - name: Monitoramento de indexação (GSC)
         if: ${{ env.HAS_GSC_CREDENTIALS == 'true' }}
         env:

@@ -39,11 +39,12 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
       <nav
         aria-label="Breadcrumb"
         className="bg-muted/50 border-b border-border"
+        style={{ fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif" }}
       >
         <div className="container mx-auto px-4 py-3">
           <ol className="flex flex-wrap items-center gap-1 text-sm">
             {allItems.map((item, index) => (
-              <li key={index} className="flex min-w-0 max-w-full items-center">
+              <li key={index} className="flex min-h-6 min-w-0 max-w-full items-center">
                 {index > 0 && (
                   <ChevronRight className="mx-1 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 )}
@@ -53,7 +54,7 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
                     className="flex min-h-6 min-w-0 items-center gap-1 rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                   >
                     {index === 0 && <Home className="h-4 w-4 shrink-0" aria-hidden="true" />}
-                    <span className="min-w-0 [overflow-wrap:anywhere]">{item.label}</span>
+                    <span className="min-w-0 [overflow-wrap:break-word]">{item.label}</span>
                   </Link>
                 ) : (
                   <span
@@ -61,7 +62,7 @@ const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
                     className="flex min-h-6 min-w-0 items-center gap-1 font-medium text-foreground"
                   >
                     {index === 0 && <Home className="h-4 w-4 shrink-0" aria-hidden="true" />}
-                    <span className="min-w-0 [overflow-wrap:anywhere]">{item.label}</span>
+                    <span className="min-w-0 [overflow-wrap:break-word]">{item.label}</span>
                   </span>
                 )}
               </li>

@@ -80,7 +80,7 @@ validar(
 );
 validar(
   c.assembly.conventional.priceValue === 199 &&
-    c.assembly.gamer.priceValue === 349,
+    c.assembly.gamer.priceValue === 389,
   "Valores de montagem divergentes",
 );
 validar(

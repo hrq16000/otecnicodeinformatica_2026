@@ -533,3 +533,77 @@
   padding-block: 1rem;
   background: transparent;
 }
+
+/* Home active: the original simulator rules are colocated with this route's
+   stylesheet. The legacy campaign sheet stays on other routes and snapshots. */
+.oti-simulator {
+  background: #071923;
+  color: #e7f6f2;
+  border-block: 1px solid #34535a;
+}
+.oti-simulator__grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  max-width: 75rem;
+  margin: auto;
+}
+.oti-simulator__grid p:not(.oti-tech-kicker) {
+  color: #c8dbd9;
+}
+.oti-tech-kicker {
+  color: #a6efdb;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.oti-simulator__range {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  accent-color: #a6efdb;
+  cursor: pointer;
+}
+.oti-simulator__range:focus-visible {
+  outline: 3px solid #f0d39e;
+  outline-offset: 3px;
+}
+.oti-simulator__metrics {
+  display: grid;
+  gap: 0.75rem;
+}
+.oti-simulator__metric {
+  min-width: 0;
+  border: 1px solid #385f64;
+  background: #102c37;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.oti-simulator__metric dt {
+  color: #c3e6e0;
+}
+.oti-simulator__track {
+  margin-top: 0.65rem;
+  height: 0.35rem;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #34525d;
+}
+.oti-simulator__track div {
+  height: 100%;
+  border-radius: 99px;
+  background: #91e9ce;
+  transform-origin: left;
+}
+@media (min-width: 768px) {
+  .oti-simulator__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oti-simulator__track div {
+    transition: transform var(--motion-duration-normal, 220ms)
+      var(--motion-ease-standard, ease);
+  }
+}

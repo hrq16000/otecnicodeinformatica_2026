@@ -33,7 +33,7 @@ describe("precosConfig — política comercial canônica", () => {
     expect(MODALIDADES[1].unidade).toContain("20 minutos");
     expect(MODALIDADES[1].unidade).toContain("10h às 17h");
     expect(VALOR_MONTAGEM_PC_CONVENCIONAL_LABEL).toBe("R$ 199");
-    expect(VALOR_MONTAGEM_PC_GAMER_LABEL).toBe("R$ 349");
+    expect(VALOR_MONTAGEM_PC_GAMER_LABEL).toBe("R$ 389");
   });
 
   it("só cobra o remoto quando houver resolução no limite anunciado", () => {

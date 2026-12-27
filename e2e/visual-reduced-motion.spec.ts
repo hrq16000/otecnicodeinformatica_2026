@@ -491,7 +491,18 @@ for (const width of [390, 768, 1440]) {
     try {
       await page.goto(campaignPath, { waitUntil: "domcontentloaded" });
       await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+      const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
+      await expect(breadcrumb.getByRole("link", { name: "Serviços" })).toBeVisible();
+      // No async editorial font may resize the navigation during image decode.
+      expect(await breadcrumb.evaluate((nav) => getComputedStyle(nav).fontFamily)).toContain("system-ui");
+      const crumbGeometry = await breadcrumb.locator("li").evaluateAll((items) =>
+        items.map((item) => { const r = item.getBoundingClientRect(); return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: r.width, height: r.height }; }),
+      );
+      expect(crumbGeometry.every((geometry) => geometry.height >= 24)).toBe(true);
       await verifyCampaignPhoto(page, width, barrier);
+      expect(await breadcrumb.locator("li").evaluateAll((items) =>
+        items.map((item) => { const r = item.getBoundingClientRect(); return { x: r.x + window.scrollX, y: r.y + window.scrollY, width: r.width, height: r.height }; }),
+      )).toEqual(crumbGeometry);
       // Allow buffered layout-shift entries to be delivered after decode/paint.
       await page.waitForTimeout(400);
       const { cls, sources } = await page.evaluate(() => {
@@ -850,7 +861,9 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   });
   expect(cls, `Água Verde CLS sources: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
   // The route-scoped exclusion must not remove styling used by the Home.
-  // A correct URL and stylesheet can coexist with a failed route error boundary.
+  // Active Home now owns its own simulator CSS; the shared legacy sheet
+  // must be absent on Home, yet available on the campaign which still uses it.
+  // A correct URL alone can coexist with a failed route error boundary.
   const pageErrors: string[] = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("console", message => {
@@ -861,7 +874,8 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   await page.getByRole("navigation", { name: "Breadcrumb", exact: true })
     .getByRole("link", { name: "Início", exact: true }).click();
   await expect(page).toHaveURL(new URL("/", url.origin).href);
-  await expect(page.locator(cinematic)).toHaveCount(1);
+  await expect(page.locator(cinematic)).toHaveCount(0);
+  await expect(page.locator(".oti-simulator")).toHaveCSS("background-color", "rgb(7, 25, 35)");
   await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Assistência técnica de informática");
   await expect(page.locator('script[data-schema-key="breadcrumb"]')).toHaveCount(0);
@@ -887,7 +901,14 @@ test("R16: Água Verde retains its hero and JSON-LD before and after hydration o
   await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
   await expect(page.locator('script[data-schema-key="breadcrumb"]')).toHaveCount(0);
   await expect(page.locator('script[data-schema-key="web-page"]')).toHaveCount(1);
+  await expect(page.locator(cinematic)).toHaveCount(0);
+  await expect(page.locator(".oti-simulator")).toHaveCSS("background-color", "rgb(7, 25, 35)");
   expect(pageErrors).toEqual([]);
+
+  // Exercise a route that still depends on the legacy campaign rules.
+  expect((await page.goto("/oferta-suporte-curitiba", { waitUntil: "load" }))?.status()).toBe(200);
+  await expect(page.locator(cinematic)).toHaveCount(1);
+  await expect(page.locator(".oti-campaign-hero")).toBeVisible();
 });
 
 // Route-owned content must remain visible without the Fizz reveal runtime.
@@ -1223,7 +1244,8 @@ test("R17: Tela Azul paints SSR text independently of noncritical photo and cine
   await page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "Início", exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("[data-home-local-first=active]")).toBeVisible();
-  await expect(page.locator(cinematic)).toHaveCount(1);
+  await expect(page.locator(cinematic)).toHaveCount(0);
+  await expect(page.locator(".oti-simulator")).toHaveCSS("background-color", "rgb(7, 25, 35)");
 });
 
 // Replay the actual campaign SSR up to the end of the float icon, before its
@@ -1323,6 +1345,48 @@ test("R23: backup mobile defers only deep layout and keeps SSR anchors and CTA",
     await expect(page.locator("#fluxo-backup h2")).toBeInViewport();
     await expect(page.locator("#fluxo-backup li")).toHaveCount(8);
     await expect(sticky).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
+
+test("R16: Água Verde stays stable when its brand fonts arrive late", async ({ browser, baseURL }) => {
+  const url = new URL("/bairros/agua-verde?utm_source=qa&utm_medium=e2e&utm_campaign=r16_font_delay", baseURL);
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 900 },
+    reducedMotion: "reduce",
+    serviceWorkers: "block",
+  });
+  const delayed = new Set<string>();
+  try {
+    await context.route("**/*", async (route) => {
+      const request = route.request();
+      const resource = new URL(request.url());
+      if (resource.origin !== url.origin || !["GET", "HEAD"].includes(request.method())) {
+        return route.abort();
+      }
+      if (/^\/fonts\/(?:figtree|outfit)-var\.woff2$/.test(resource.pathname)) {
+        delayed.add(resource.pathname);
+        await new Promise<void>((resolve) => setTimeout(resolve, 1500));
+      }
+      return route.continue();
+    });
+    const page = await context.newPage();
+    await observarLayoutShift(page);
+    expect((await page.goto(url.href, { waitUntil: "load" }))?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Água Verde");
+    await expect(page.locator('[data-stable-local-fonts="agua-verde"]')).toHaveCount(1);
+    await expect(page.locator("section.commercial-hero p.mt-4")).toBeVisible();
+    expect(await page.getByRole("heading", { level: 1 }).evaluate((heading) => getComputedStyle(heading).fontFamily)).toContain("Outfit Stable");
+    await page.evaluate(() => document.fonts.ready);
+    expect([...delayed].sort()).toEqual(["/fonts/figtree-var.woff2", "/fonts/outfit-var.woff2"]);
+    await page.waitForTimeout(500);
+    const { cls, sources } = await page.evaluate(() => {
+      const qa = window as unknown as { __CLS__: number; __CLS_SOURCES__: unknown[] };
+      return { cls: qa.__CLS__, sources: qa.__CLS_SOURCES__ };
+    });
+    expect(cls, `Água Verde late-font CLS sources: ${JSON.stringify(sources)}`).toBeLessThanOrEqual(CLS_MAX);
   } finally {
     await context.close();
   }

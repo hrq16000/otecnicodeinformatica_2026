@@ -25,8 +25,8 @@ export const Route = createFileRoute("/servicos_/$servico_/$cidade")({
         import("@/lib/servicoCidadeData"),
       ]);
     const bairro =
-      Object.hasOwn(SERVICOS_GERADOS, params.servico) &&
-      Object.hasOwn(BAIRROS_INDEXAVEIS, params.cidade);
+      Object.prototype.hasOwnProperty.call(SERVICOS_GERADOS, params.servico) &&
+      Object.prototype.hasOwnProperty.call(BAIRROS_INDEXAVEIS, params.cidade);
     const cidade = getServico(params.servico) && getCidade(params.cidade);
     if (!bairro && !cidade) throw notFound();
   },

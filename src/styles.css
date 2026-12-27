@@ -35,6 +35,34 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Água Verde: preserve the branded face when available at first paint, but do
+ * not replace the fallback late. Slow font delivery reproduced the exact
+ * header/hero line shifts seen in the R16 mobile visual regression. */
+@font-face {
+  font-family: "Figtree Stable";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: url("/fonts/figtree-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit Stable";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: optional;
+  src: url("/fonts/outfit-var.woff2") format("woff2");
+}
+[data-stable-local-fonts="agua-verde"] {
+  font-family: "Figtree Stable", system-ui, sans-serif;
+}
+[data-stable-local-fonts="agua-verde"]
+  :is(h1, h2, h3, h4, h5, h6, .font-heading) {
+  font-family: "Outfit Stable", system-ui, sans-serif;
+}
+[data-stable-local-fonts="agua-verde"] .font-sans {
+  font-family: "Figtree Stable", system-ui, sans-serif;
+}
+
 @property --border-angle {
   syntax: "<angle>";
   initial-value: 0deg;

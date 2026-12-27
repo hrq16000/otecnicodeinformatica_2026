@@ -40,7 +40,7 @@ export const Route = createFileRoute("/blog_/$slug")({
       import("@/data/blogProgrammaticPosts"),
     ]);
     const posts = { ...blogPostsContentBase, ...blogSupplementalPosts, ...programmaticPosts };
-    const post = Object.hasOwn(posts, params.slug) ? posts[params.slug] : null;
+    const post = Object.prototype.hasOwnProperty.call(posts, params.slug) ? posts[params.slug] : null;
     if (!post) throw notFound();
     const [{ isEditorialApproved }, { getEditorialCover }] = await Promise.all([
       import("@/lib/blogEditorialRegistry"),

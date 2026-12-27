@@ -166,10 +166,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       // CSS editorial pequeno e escopado: a triagem da campanha precisa da
       // mesma geometria no SSR, antes de baixar/hidratar os chunks de rota.
-      // Tela Azul and Água Verde never render a cinematic surface. Keep
-      // their first paint independent of this request; other heads retain it.
+      // The active Home owns its hero geometry in hero-entry.css and the
+      // simulator styles in home-local-first.css. Do not load the legacy
+      // campaign sheet there (nor Tela Azul/Água Verde); other heads retain it.
       ...(matches.some(
         (match: { routeId: string }) =>
+          match.routeId === "/" ||
           match.routeId === "/problemas_/tela-azul" ||
           match.routeId === "/bairros_/agua-verde",
       )
@@ -256,7 +258,9 @@ function RootComponent() {
   // de slugs legados que renderizam NotFound dentro de um componente.
   const recovering = routeFailed || recoveryActive;
   const privateSurface = /^\/(?:admin(?:[/-]|$)|auth(?:[/-]|$)|login(?:[/-]|$)|checkout(?:[/-]|$)|pagamento(?:[/-]|$)|ordem-de-servico(?:[/-]|$)|status(?:[/-]|$)|painel(?:[/-]|$)|minha-conta(?:[/-]|$)|cadastro(?:[/-]|$)|reset-password(?:[/-]|$))/i.test(pathname);
-  const publicPath = Object.hasOwn(legacyRouteElements, pathname) ? pathname : undefined;
+  const publicPath = Object.prototype.hasOwnProperty.call(legacyRouteElements, pathname) ? pathname : undefined;
+  // Landing B2B de campanha: página isolada, sem WhatsApp, busca ou triagem do site.
+  const isolatedLanding = /^\/suporte-ti-empresas\/?$/.test(pathname);
   // Coletor por renderização (SSR); no cliente os slots seguem via efeito.
   const jsonLdCollector = useMemo(() => createJsonLdCollector(), [pathname]);
 
@@ -300,7 +304,7 @@ function RootComponent() {
 
           {/* Instância estável: a 404 é recuperável, não uma falha do motor.
               O shell de erro real mantém links HTML independentes. */}
-          {!privateSurface && !runtimeFailed && (
+          {!privateSurface && !isolatedLanding && !runtimeFailed && (
             <>
               <WhatsAppFunnelOnDemand />
               {/* O funil inline já tem conversão própria; o float cobre o botão
@@ -314,7 +318,7 @@ function RootComponent() {
               </a>
             </>
           )}
-          {!recovering && !privateSurface && (
+          {!recovering && !privateSurface && !isolatedLanding && (
             <>
               <div data-f4-search className="contents"><GlobalSmartSearch /></div>
               <IdleEnhancements />

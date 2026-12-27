@@ -109,6 +109,8 @@ export const HOME_PHOTOGRAPHY = {
 // Account for the cover crop: 768 px covers the 640/720px 1x slots; retain
 // 960 px for wider slots and the original 1280 px for higher DPR. Share the exact
 // responsive contract between the SSR preload and picture to avoid duplicates.
+export const HOME_HERO_MOBILE_MEDIA = "(max-width: 719px)";
+
 export const HOME_HERO_DESKTOP_SRCSET =
   `${HOME_PHOTOGRAPHY.hero.desktopCompact} 768w, ${HOME_PHOTOGRAPHY.hero.desktop} 960w, ${HOME_PHOTOGRAPHY.hero.src} 1280w`;
 export const HOME_HERO_DESKTOP_SIZES =

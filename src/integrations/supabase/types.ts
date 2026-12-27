@@ -1062,6 +1062,61 @@ export type Database = {
         }
         Relationships: []
       }
+      propostas_empresas: {
+        Row: {
+          cidade: string
+          created_at: string
+          email: string
+          empresa: string
+          id: string
+          mensagem: string | null
+          nome: string
+          num_computadores: number
+          plano: string | null
+          status: string
+          suspeita_bot: boolean
+          telefone: string
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cidade: string
+          created_at?: string
+          email: string
+          empresa: string
+          id?: string
+          mensagem?: string | null
+          nome: string
+          num_computadores: number
+          plano?: string | null
+          status?: string
+          suspeita_bot?: boolean
+          telefone: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          cidade?: string
+          created_at?: string
+          email?: string
+          empresa?: string
+          id?: string
+          mensagem?: string | null
+          nome?: string
+          num_computadores?: number
+          plano?: string | null
+          status?: string
+          suspeita_bot?: boolean
+          telefone?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
       qa_exclusion_justifications: {
         Row: {
           author_id: string | null

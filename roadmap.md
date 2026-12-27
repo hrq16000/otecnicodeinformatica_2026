@@ -40,3 +40,8 @@
 - [x] Evidência direta anterior: domínio oficial https://otecnicodeinformatica.com.br/ respondeu e exibiu bloco editorial; /problemas/notebook-nao-liga abriu modal e sugeriu Água Verde, Curitiba por digitação sem acento, seleção via teclado e fechamento preservaram origem; /blog/windows-reparo-automatico-em-loop confirmou CTA contextual e localidade preservada. Sem envio de lead ou WhatsApp. [Registro de QA/publicação](https://github.com/hrq16000/otecnicodeinformatica_2026/pull/474#issuecomment-7267408826).
 - [ ] Fechamento formal: SHA de produção ainda não comprovado independentemente no Lovable; meta app-version observada anteriormente `dev @ 2026-11-29T23:22:49.820Z`, histórico do editor reportou build falho apesar da página pública atualizada. Confirmar revisão publicada/READY equivalente e executar smoke dirigido, sem repetir publicação ou consumir fila. Não declarar Gate final integralmente aprovado só pela página pública.
 - [ ] Manter rollback anterior disponível, preservar gates e identidade exclusiva deste projeto. M1–M6 somente após gate visual. Este é um checkpoint documental; não altera runtime nem autoriza deploy adicional.
+
+## Landing B2B de anúncio (24/12/2026)
+
+- [x] `/suporte-ti-empresas` criada, isolada do menu/rodapé/WhatsApp, com formulário de proposta gravando em `propostas_empresas` e aviso por e-mail; build e envio de teste confirmados.
+- [ ] Publicar e apontar o anúncio para o novo endereço (aguarda o proprietário).

@@ -45,7 +45,7 @@ function vitestInventory() {
     const projeto = t.projectName || t.project || "unit";
     const arquivo = rel(resolve(ROOT, t.file ?? t.filepath ?? ""));
     arquivos.add(arquivo);
-    if (projeto === "unit" && Object.hasOwn(aquisicao, arquivo))
+    if (projeto === "unit" && Object.prototype.hasOwnProperty.call(aquisicao, arquivo))
       aquisicao[arquivo] += 1;
     const p = porProjeto.get(projeto) ?? { arquivos: new Set(), testes: 0 };
     p.arquivos.add(arquivo);

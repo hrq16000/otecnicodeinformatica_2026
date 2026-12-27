@@ -155,6 +155,21 @@
       "file": "src/components/admin/FunnelAcoesBairro.tsx",
       "rule": "sla",
       "why": "Painel administrativo interno (noindex, login): 'SLA' é meta interna de primeiro contato em 24 h, não promessa pública."
+    },
+    {
+      "file": "src/components/empresas-lp/EmpresasLanding.tsx",
+      "rule": "plano-mensal",
+      "why": "Oferta B2B definida pelo proprietário em 24/12/2026 para /suporte-ti-empresas; preços mensais aprovados pelo proprietário em 24/12/2026: Essencial R$ 499, Profissional R$ 899 e Empresarial R$ 1.499."
+    },
+    {
+      "file": "src/routes/suporte-ti-empresas.tsx",
+      "rule": "plano-mensal",
+      "why": "Oferta B2B definida pelo proprietário em 24/12/2026 para /suporte-ti-empresas; preços mensais aprovados pelo proprietário em 24/12/2026: Essencial R$ 499, Profissional R$ 899 e Empresarial R$ 1.499."
+    },
+    {
+      "file": "src/lib/propostasEmpresas.ts",
+      "rule": "plano-mensal",
+      "why": "Oferta B2B definida pelo proprietário em 24/12/2026 para /suporte-ti-empresas; preços mensais aprovados pelo proprietário em 24/12/2026: Essencial R$ 499, Profissional R$ 899 e Empresarial R$ 1.499."
     }
   ],
   "_scope": "Conteúdo editorial (blog, páginas de problema, marcas) descreve terceiros e legislação — fora do escopo do gate de claims institucionais."
