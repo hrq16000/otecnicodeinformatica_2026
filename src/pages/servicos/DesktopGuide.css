@@ -543,3 +543,92 @@
     font-size: 0.82rem;
   }
 }
+
+/* R8: preserve the cinematic composition; keep the full consent control and
+   move its desktop placement out of the first action's hit target. */
+@media (min-width: 1000px) {
+  body:has(.repair-computador) [data-consent-banner-shell] {
+    left: auto !important;
+    right: 12px !important;
+  }
+}
+.repair-computador-symptom-cta {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 1rem 1rem;
+  padding: 0.6rem 0.8rem;
+  color: #20160d;
+  background: var(--rc-copper);
+  font-weight: 750;
+  gap: 0.6rem;
+}
+.repair-computador-decision {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  border-top: 1px solid #8d6648;
+  padding: clamp(2rem, 5vw, 4rem) 0;
+}
+.repair-computador-decision figure {
+  margin: 0;
+}
+.repair-computador-decision img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #8d6648;
+}
+.repair-computador-decision figcaption {
+  color: #d7cec0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin-top: 0.6rem;
+}
+.repair-computador-decision-kicker {
+  color: var(--rc-copper);
+  font:
+    700 0.76rem/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+}
+.repair-computador-decision h2 {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0.85rem 0 1.3rem;
+}
+.repair-computador-decision p,
+.repair-computador-decision dd {
+  color: var(--rc-muted);
+  line-height: 1.6;
+}
+.repair-computador-decision dl {
+  margin: 1.5rem 0;
+}
+.repair-computador-decision dl > div {
+  border-top: 1px solid #79583b;
+  padding: 1rem 0;
+}
+.repair-computador-decision dt {
+  color: #ffc285;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.repair-computador-decision dd {
+  margin: 0;
+}
+.repair-computador-decision a {
+  color: var(--rc-copper);
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .repair-computador-decision {
+    grid-template-columns: 1fr;
+  }
+  .repair-computador-decision img {
+    aspect-ratio: 5/3;
+  }
+}

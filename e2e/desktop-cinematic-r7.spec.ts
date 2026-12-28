@@ -19,6 +19,20 @@ test("Desktop R7 native inspection preserves SSR and keyboard accessibility", as
     "href",
     "https://otecnicodeinformatica.com.br/servicos/manutencao-de-computador",
   );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /manutencao-social\.jpg/,
+  );
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveCount(1);
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+    "content",
+    /fotografia editorial/,
+  );
+  await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute(
+    "content",
+    "image/jpeg",
+  );
+  await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveCount(1);
   const group = page.getByRole("group", {
     name: "Frentes de investigação do computador",
   });
@@ -35,6 +49,15 @@ test("Desktop R7 native inspection preserves SSR and keyboard accessibility", as
   await summary.focus();
   await summary.press("Enter");
   await expect(summary.locator("..")).toHaveAttribute("open", "");
+  const contextual = page.getByRole("link", {
+    name: "Iniciar atendimento: Sem energia",
+    exact: true,
+  });
+  await expect(contextual).toHaveAttribute("data-wa-funnel", "required");
+  await expect(contextual).toHaveAttribute("data-wa-message", /Sem energia/);
+  await expect(
+    page.getByRole("heading", { name: "Cuidar, reparar ou evoluir?" }),
+  ).toBeVisible();
   await expect(page.locator(".repair-computador-primary")).toHaveAttribute(
     "data-wa-funnel",
     "required",

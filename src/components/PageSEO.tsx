@@ -26,6 +26,7 @@ interface PageSEOProps {
   description: string;
   path?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   primaryImage?: PageSEOPrimaryImage;
   ogType?: "website" | "article" | "profile" | "product";
   noindex?: boolean;
@@ -43,6 +44,7 @@ export const PageSEO = ({
   description,
   path = "",
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt,
   primaryImage,
   ogType = "website",
   noindex = false,
@@ -121,10 +123,12 @@ export const PageSEO = ({
       <meta property="og:image:secure_url" content={versionedOg} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
+      {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={versionedOg} />
+      {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
     </>
   );
 };

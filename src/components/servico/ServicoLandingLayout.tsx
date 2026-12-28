@@ -55,6 +55,13 @@ export interface ServicoLandingData {
   /** SEO */
   metaTitle: string;
   metaDescription: string;
+  /** Imagem editorial exclusiva da rota, opcional e sem efeito nas demais. */
+  socialImage?: {
+    contentUrl: string;
+    width: number;
+    height: number;
+    caption: string;
+  };
   /** Schema.org Service name + descrição */
   serviceName: string;
   serviceDescription: string;
@@ -251,6 +258,8 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
       <PageSEO
         title={data.metaTitle}
         description={data.metaDescription}
+        ogImage={data.socialImage?.contentUrl}
+        ogImageAlt={data.socialImage?.caption}
         path={`/servicos/${data.path}`}
         breadcrumbs={[
           { name: "Início", path: "/" },
@@ -265,6 +274,7 @@ export const ServicoLandingLayout = ({ data }: { data: ServicoLandingData }) => 
         priceFrom={offerPrice}
         faqs={data.faqs}
         dateModified={data.dateModified}
+        primaryImage={data.socialImage}
       />
       <Header />
       <Breadcrumbs

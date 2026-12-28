@@ -211,6 +211,24 @@ export default function DesktopGuide() {
                 {title}
               </summary>
               <p>{body}</p>
+              <a
+                {...portalCta(
+                  createPortalEntry({
+                    surface: "service",
+                    route: "/servicos/manutencao-de-computador",
+                    serviceSlug: "manutencao-de-computador",
+                    ctaLocation: `manutencao-computador_sintoma_${i + 1}`,
+                    title: "Manutenção de Computador (Desktop)",
+                    intent: "triage",
+                    intentLabel: `Relatar sintoma observado: ${title}`,
+                  }),
+                )}
+                className="repair-computador-symptom-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Iniciar atendimento: {title} <span aria-hidden="true">↗</span>
+              </a>
             </details>
           ))}
         </div>
@@ -223,6 +241,66 @@ export default function DesktopGuide() {
           </p>
           <a href="/servicos/limpeza-interna-computador">
             Limpeza de PC convencional · {config.cleaning.computador} ↗
+          </a>
+        </div>
+      </section>
+      <section
+        className="repair-computador-decision"
+        aria-labelledby="pc-decisao-title"
+      >
+        <figure>
+          <img
+            src="/fotos/cinematic-computador/cooling-detail.webp"
+            alt="Detalhe fotográfico de dissipador e ventilação interna de um computador"
+            width={800}
+            height={1000}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Foto editorial:{" "}
+            <a href="https://www.pexels.com/photo/close-up-of-computer-hardware-components-inside-pc-31854234/">
+              Anete Lusina / Pexels
+            </a>{" "}
+            · <a href="https://www.pexels.com/license/">Licença Pexels</a>
+          </figcaption>
+        </figure>
+        <div>
+          <span className="repair-computador-decision-kicker">
+            03 — DECISÃO TÉCNICA
+          </span>
+          <h2 id="pc-decisao-title">Cuidar, reparar ou evoluir?</h2>
+          <p>
+            Uma intervenção precisa resolver a necessidade do computador, não só
+            trocar componentes.
+          </p>
+          <dl>
+            <div>
+              <dt>Limpeza preventiva</dt>
+              <dd>
+                Quando a inspeção indica poeira e fluxo de ar prejudicado,
+                consulte a limpeza interna, com troca de pasta térmica prevista
+                na oferta específica.
+              </dd>
+            </div>
+            <div>
+              <dt>Reparo</dt>
+              <dd>
+                Falha de alimentação, vídeo ou instabilidade exige diagnóstico.
+                Antes de autorizar uma peça, entenda a causa e o orçamento.
+              </dd>
+            </div>
+            <div>
+              <dt>Upgrade</dt>
+              <dd>
+                Se a máquina funciona, mas não acompanha seu uso, avalie
+                armazenamento, memória e compatibilidade antes de comprar
+                componentes.
+              </dd>
+            </div>
+          </dl>
+          <a href="/servicos/upgrade-ssd-ram">
+            Conhecer upgrade de SSD e memória ↗
           </a>
         </div>
       </section>
