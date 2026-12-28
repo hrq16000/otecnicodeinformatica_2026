@@ -1449,6 +1449,17 @@ for (const width of [390, 768, 1440]) {
       "content",
       /manutencao-social\.jpg/,
     );
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+      "content",
+      /fotografia editorial de inspeção técnica/,
+    );
+    await expect(page.locator('meta[property="og:image:type"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute(
+      "content",
+      "image/jpeg",
+    );
+    await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveCount(1);
     const contextual = page.getByRole("link", {
       name: "Iniciar atendimento: Não carrega",
       exact: true,

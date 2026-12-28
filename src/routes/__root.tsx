@@ -159,8 +159,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "format-detection", content: "telephone=no" },
       { name: "msapplication-TileColor", content: "#0b2733" },
       { name: "application-name", content: "O Técnico de Informática" },
-      { property: "og:image:alt", content: "O Técnico de Informática" },
-      { property: "og:image:type", content: "image/png" },
+      // The notebook maintenance page owns its editorial image and alt via
+      // PageSEO. Keep the generic fallback only on the other routes.
+      ...(matches.some(
+        (match: { routeId: string }) =>
+          match.routeId === "/servicos_/manutencao-de-notebook",
+      )
+        ? [{ property: "og:image:type", content: "image/jpeg" }]
+        : [
+            { property: "og:image:alt", content: "O Técnico de Informática" },
+            { property: "og:image:type", content: "image/png" },
+          ]),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
