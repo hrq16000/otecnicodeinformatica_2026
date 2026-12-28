@@ -22,6 +22,12 @@ interface ServiceLandingSchemaProps {
   faqs: ServiceFaq[];
   /** ISO date opcional; default = build time. Atualizar quando reescrever a página. */
   dateModified?: string;
+  primaryImage?: {
+    contentUrl: string;
+    width: number;
+    height: number;
+    caption: string;
+  };
 }
 
 export const ServiceLandingSchema = ({
@@ -32,6 +38,7 @@ export const ServiceLandingSchema = ({
   category = "Assistência Técnica de Informática",
   faqs,
   dateModified,
+  primaryImage,
 }: ServiceLandingSchemaProps) => {
   const schemas = useMemo(() => {
     const url = `${BASE_URL}${path}`;
@@ -95,7 +102,9 @@ export const ServiceLandingSchema = ({
       isPartOf: { "@id": `${BASE_URL}/#website` },
       about: { "@id": `${BASE_URL}/#organization` },
       dateModified: modified,
-      primaryImageOfPage: { "@type": "ImageObject", url: `${BASE_URL}/og-image.png` },
+      primaryImageOfPage: primaryImage
+        ? { "@type": "ImageObject", url: primaryImage.contentUrl, ...primaryImage }
+        : { "@type": "ImageObject", url: `${BASE_URL}/og-image.png` },
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: ["h1", ".tldr", "[data-speakable]"],
@@ -104,7 +113,7 @@ export const ServiceLandingSchema = ({
     };
 
     return { serviceSchema, faqSchema, webPageSchema };
-  }, [serviceName, description, path, priceFrom, category, faqs, dateModified]);
+  }, [serviceName, description, path, priceFrom, category, faqs, dateModified, primaryImage]);
 
   useJsonLdSlot(SCHEMA_SLOTS.service, schemas.serviceSchema, SLOT_PRIORITY.page);
   useJsonLdSlot(SCHEMA_SLOTS.faq, schemas.faqSchema, SLOT_PRIORITY.page);
