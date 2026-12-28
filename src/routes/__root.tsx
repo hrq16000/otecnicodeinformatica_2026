@@ -159,11 +159,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "format-detection", content: "telephone=no" },
       { name: "msapplication-TileColor", content: "#0b2733" },
       { name: "application-name", content: "O Técnico de Informática" },
-      // The notebook maintenance page owns its editorial image and alt via
-      // PageSEO. Keep the generic fallback only on the other routes.
+      // Ambas as manutenções cinematográficas possuem alt editorial via PageSEO.
+      // O fallback permanece idêntico nas demais rotas.
       ...(matches.some(
         (match: { routeId: string }) =>
-          match.routeId === "/servicos_/manutencao-de-notebook",
+          match.routeId === "/servicos_/manutencao-de-notebook" ||
+          match.routeId === "/servicos_/manutencao-de-computador",
       )
         ? [{ property: "og:image:type", content: "image/jpeg" }]
         : [

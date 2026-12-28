@@ -19,6 +19,7 @@ import { SERVICOS_LOCAL } from "@/lib/servicosLocal";
 import { visualDoServico } from "@/lib/servicoVisual3q";
 import { visualEmpresarial } from "@/lib/servicoVisual3r";
 import { siteConfig, SITE_BASE_URL } from "@/lib/siteConfig";
+import DesktopGuide from "./DesktopGuide";
 import { commercialConfig } from "@/lib/config/commercial";
 
 // SSR keeps the real, complete markup of the selected service. On the client,
@@ -274,6 +275,17 @@ const ServicoCore = ({
         ...blocos3t,
         ...blocos3u,
         ...blocos4a,
+        ...(slug === "manutencao-de-computador"
+          ? {
+              clarezaHero: <DesktopGuide />,
+              socialImage: {
+                contentUrl: `${SITE_BASE_URL}/fotos/cinematic-computador/manutencao-social.jpg`,
+                width: 1200,
+                height: 630,
+                caption: "Manutenção de computador em Curitiba: fotografia editorial de inspeção técnica antes de decidir o reparo.",
+              },
+            }
+          : {}),
         extra: serviceEntry ? (
           <>
             {serviceEntry}
