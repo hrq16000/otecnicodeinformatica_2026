@@ -1,3 +1,4 @@
+import NotebookGuide, { NotebookCover } from "./NotebookGuide";
 import { lazy, Suspense, type ReactNode } from "react";
 import { ServicoLandingLayout } from "@/components/servico/ServicoLandingLayout";
 import { VISUAL_3S_SERVICO_SLUGS } from "@/lib/visualEmpresarial3s";
@@ -115,6 +116,17 @@ const ServicoCore = ({
   const piloto =
     slug === "manutencao-de-notebook"
       ? {
+          clarezaHero: <NotebookGuide />,
+          heroArtwork: <NotebookCover />,
+          socialImage: {
+            contentUrl: `${SITE_BASE_URL}/fotos/cinematic-notebook/manutencao-social.jpg`,
+            width: 1200,
+            height: 630,
+            caption:
+              "Manutenção e conserto de notebook: fotografia editorial de inspeção técnica com diagnóstico antes do reparo.",
+          },
+          heroArtworkSummary:
+            "Tela, bateria, aquecimento ou desempenho. Entenda a causa antes de decidir o reparo. Atendimento em Curitiba e região.",
           resumo: [
             { label: "Atendimento", value: "Domicílio, coleta e entrega ou remoto" },
             { label: "Região", value: "Curitiba e Região Metropolitana" },
