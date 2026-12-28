@@ -1,31 +1,79 @@
 import config from "@/lib/config/commercial";
+import {
+  createPortalEntry,
+  portalCta,
+} from "@/components/commercial/portalEntryContext";
 import "./NotebookGuide.css";
 const symptoms = [
-  [
-    "Não carrega",
-    "O indicador acende com o carregador conectado? Informe o modelo e se a falha ocorre também na tomada.",
-  ],
-  [
-    "Tela escura",
-    "Descreva se há luz no teclado ou som de inicialização. Uma tela apagada pode ter origem no painel, no cabo ou na alimentação.",
-  ],
-  [
-    "Aquece durante o uso",
-    "Informe qual tarefa aumenta o ruído e se o ar sai pela lateral. Se o aparelho desliga, evite repetir a tarefa.",
-  ],
-  [
-    "Liga, mas o sistema não inicia",
-    "Anote a mensagem exibida e se houve atualização recente. Evite restaurar ou formatar sem confirmar se os arquivos importantes estão salvos.",
-  ],
-  [
-    "Teclado ou touchpad falham",
-    "Informe se a falha atinge algumas teclas ou todo o conjunto. Não pressione com força nem aplique líquidos nos componentes.",
-  ],
-  [
-    "Lentidão e travamentos",
-    "Anote quando começaram e em quais tarefas aparecem. Se houver arquivos em risco, priorize a preservação dos dados antes de tentar reinstalar o sistema.",
-  ],
-];
+  {
+    id: "carga",
+    title: "Não carrega",
+    note: "O indicador acende com o carregador conectado? Informe o modelo e se a falha ocorre também na tomada.",
+    preserve: "Não force conectores nem use um carregador incompatível.",
+    inspect: "Entrada de energia, carregador, bateria e circuito de carga.",
+  },
+  {
+    id: "tela",
+    title: "Tela escura",
+    note: "Descreva se há luz no teclado ou som de inicialização. Uma tela apagada pode ter origem no painel, no cabo ou na alimentação.",
+    preserve: "Não pressione o painel nem desmonte a tampa.",
+    inspect: "Saída de vídeo, painel, cabo e alimentação, conforme o modelo.",
+  },
+  {
+    id: "calor",
+    title: "Aquece durante o uso",
+    note: "Informe qual tarefa aumenta o ruído e se o ar sai pela lateral. Se o aparelho desliga, evite repetir a tarefa.",
+    preserve:
+      "Interrompa a carga se houver desligamento, cheiro estranho ou calor anormal.",
+    inspect:
+      "Ventoinha, dissipador, entradas de ar e condições da interface térmica.",
+  },
+  {
+    id: "inicializacao",
+    title: "Liga, mas o sistema não inicia",
+    note: "Anote a mensagem exibida e se houve atualização recente. Evite restaurar ou formatar sem confirmar se os arquivos importantes estão salvos.",
+    preserve:
+      "Priorize os arquivos; não repita reinicializações se houver sinais de falha do armazenamento.",
+    inspect:
+      "Inicialização, integridade do armazenamento e sistema operacional.",
+  },
+  {
+    id: "teclado",
+    title: "Teclado ou touchpad falham",
+    note: "Informe se a falha atinge algumas teclas ou todo o conjunto. Não pressione com força nem aplique líquidos nos componentes.",
+    preserve:
+      "Não retire teclas ou tente abrir a carcaça sem avaliar o modelo.",
+    inspect: "Teclado, touchpad, cabos e configuração do sistema.",
+  },
+  {
+    id: "desempenho",
+    title: "Lentidão e travamentos",
+    note: "Anote quando começaram e em quais tarefas aparecem. Se houver arquivos em risco, priorize a preservação dos dados antes de tentar reinstalar o sistema.",
+    preserve:
+      "Não compre memória ou SSD sem verificar o gargalo e a compatibilidade.",
+    inspect: "Armazenamento, memória, processos, temperatura e estabilidade.",
+  },
+  {
+    id: "liquido",
+    title: "Líquido ou cheiro de queimado",
+    note: "Informe o que aconteceu e se o notebook estava ligado. Se for seguro, desligue e desconecte o carregador.",
+    preserve:
+      "Não religue para testar, não carregue e não use secador. Se houver fumaça ou risco elétrico, mantenha distância.",
+    inspect:
+      "Inspeção técnica de segurança e extensão do dano antes de energizar.",
+  },
+] as const;
+
+const symptomEntry = (symptom: (typeof symptoms)[number]) =>
+  createPortalEntry({
+    surface: "service",
+    route: "/servicos/manutencao-de-notebook",
+    ctaLocation: `manutencao-notebook_sintoma_${symptom.id}`,
+    title: "Manutenção de notebook",
+    serviceSlug: "manutencao-de-notebook",
+    intent: "triage",
+    intentLabel: `relatar o sintoma selecionado: ${symptom.title}`,
+  });
 export function NotebookCover() {
   return (
     <figure className="repair-notebook-cover-media">
@@ -62,8 +110,10 @@ export default function NotebookGuide() {
           <p className="repair-notebook-kicker">02 / da peça ao sintoma</p>
           <h2 id="repair-notebook-title">Não adivinhe a causa.</h2>
           <p>
-            O mesmo sintoma pode vir de componentes diferentes. Escolha o que
-            percebeu e conte ao técnico na triagem.
+            Sintomas iguais podem ter origens diferentes. Abra a ficha que
+            descreve o seu caso: o que observar, o que evitar e o que a
+            avaliação pode investigar. Não é um laudo nem um diagnóstico
+            automático.
           </p>
           <div
             className="repair-notebook-steps"
@@ -80,13 +130,42 @@ export default function NotebookGuide() {
             </span>
           </div>
           <div className="repair-notebook-index">
-            {symptoms.map(([title, body], index) => (
-              <details key={title} name="notebook-diagnostico-sintoma">
+            {symptoms.map((symptom, index) => (
+              <details key={symptom.id} name="notebook-diagnostico-sintoma">
                 <summary>
                   <small aria-hidden="true">0{index + 1}</small>
-                  <span>{title}</span>
+                  <span>{symptom.title}</span>
                 </summary>
-                <p>{body}</p>
+                <div className="repair-notebook-record">
+                  <p className="repair-notebook-record-tag">
+                    Ficha de inspeção / {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <dl>
+                    <div>
+                      <dt>Registre antes</dt>
+                      <dd>{symptom.note}</dd>
+                    </div>
+                    <div>
+                      <dt>Evite</dt>
+                      <dd>{symptom.preserve}</dd>
+                    </div>
+                    <div>
+                      <dt>O que pode ser avaliado</dt>
+                      <dd>{symptom.inspect}</dd>
+                    </div>
+                  </dl>
+                  <a
+                    {...portalCta(symptomEntry(symptom))}
+                    className="repair-notebook-record-cta"
+                    aria-label={`Iniciar atendimento: ${symptom.title}`}
+                  >
+                    Iniciar atendimento <span aria-hidden="true">↗</span>
+                  </a>
+                  <p className="repair-notebook-record-note">
+                    A escolha entra como contexto da triagem. Nenhum pedido é
+                    enviado nesta etapa.
+                  </p>
+                </div>
               </details>
             ))}
           </div>

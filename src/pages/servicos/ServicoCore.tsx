@@ -18,7 +18,7 @@ import { SERVICOS_CORE } from "@/lib/servicosCore";
 import { SERVICOS_LOCAL } from "@/lib/servicosLocal";
 import { visualDoServico } from "@/lib/servicoVisual3q";
 import { visualEmpresarial } from "@/lib/servicoVisual3r";
-import { siteConfig } from "@/lib/siteConfig";
+import { siteConfig, SITE_BASE_URL } from "@/lib/siteConfig";
 import { commercialConfig } from "@/lib/config/commercial";
 
 // SSR keeps the real, complete markup of the selected service. On the client,
@@ -117,6 +117,13 @@ const ServicoCore = ({
       ? {
           clarezaHero: <NotebookGuide />,
           heroArtwork: <NotebookCover />,
+          socialImage: {
+            contentUrl: `${SITE_BASE_URL}/fotos/cinematic-notebook/manutencao-social.jpg`,
+            width: 1200,
+            height: 630,
+            caption:
+              "Manutenção e conserto de notebook: fotografia editorial de inspeção técnica com diagnóstico antes do reparo.",
+          },
           heroArtworkSummary:
             "Tela, bateria, aquecimento ou desempenho. Entenda a causa antes de decidir o reparo. Atendimento em Curitiba e região.",
           resumo: [

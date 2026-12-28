@@ -550,3 +550,91 @@
     width: calc(100% - 62px);
   }
 }
+
+/* R8 — ficha técnica aberta, informação contextual e ação no mesmo capítulo. */
+.repair-notebook-record {
+  position: relative;
+  margin: 0 0 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #94d4e07d;
+  border-left: 3px solid #bceefa;
+  background: linear-gradient(145deg, #122f37, #0b2029 75%);
+  box-shadow: 0 12px 30px #020c1350;
+  color: #eafaff;
+}
+.repair-notebook-index .repair-notebook-record-tag {
+  color: #bceefa;
+  letter-spacing: 0.11em;
+  font:
+    650 0.7rem/1.4 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  margin: 0 0 0.9rem;
+}
+.repair-notebook-record dl {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0 0 1rem;
+}
+.repair-notebook-record dl > div {
+  border-bottom: 1px solid #a8dce439;
+  padding-bottom: 0.65rem;
+}
+.repair-notebook-record dt {
+  color: #c5f5ff;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+}
+.repair-notebook-record dd {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0.25rem 0 0;
+  color: #e4f4f6;
+}
+.repair-notebook a.repair-notebook-record-cta {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.66rem 1rem;
+  background: #c3f2fb;
+  color: #0a222c;
+  font-weight: 750;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  max-width: 100%;
+}
+.repair-notebook-index .repair-notebook-record-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.78rem;
+  color: #cce1e7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repair-notebook-index details[open] .repair-notebook-record {
+    animation: nb-record-reveal 280ms ease-out both;
+  }
+  @keyframes nb-record-reveal {
+    from {
+      opacity: 0.4;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Tablet needs its own composition: the desktop-height cover let the fixed
+   consent banner consume the first CTA. Leave the left action clear. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .service-cinematic-cover:has(.repair-notebook-cover-media) {
+    min-height: clamp(500px, calc(100svh - 350px), 650px);
+  }
+  body:has(.repair-notebook-cover-media) [data-consent-banner-shell] {
+    left: auto !important;
+    right: 12px !important;
+  }
+}

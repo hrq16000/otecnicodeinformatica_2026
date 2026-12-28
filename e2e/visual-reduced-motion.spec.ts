@@ -1411,6 +1411,13 @@ for (const width of [390, 768, 1440]) {
     await expect(page.locator("h1")).toHaveCount(1);
     const reject = page.getByRole("button", { name: /^Recusar$/i });
     await expect(reject).toBeVisible();
+    const firstAction = page.locator(".service-cinematic-actions a").first();
+    await expect(firstAction).toBeVisible();
+    expect(await firstAction.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return r.bottom <= innerHeight && el.contains(hit);
+    })).toBe(true);
     await reject.click();
     await expect(reject).toBeHidden();
     const cover = page.locator(".repair-notebook-cover-media img");
@@ -1427,6 +1434,27 @@ for (const width of [390, 768, 1440]) {
     await expect(
       page.locator(".repair-notebook-index details").first(),
     ).toHaveAttribute("open", "");
+    await expect(page.locator(".repair-notebook-index details")).toHaveCount(7);
+    await expect(page.locator(".repair-notebook-record").first()).toContainText(
+      "Registre antes",
+    );
+    await expect(page.locator(".repair-notebook-record").first()).toContainText(
+      "O que pode ser avaliado",
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /manutencao-social\.jpg/,
+    );
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+      "content",
+      /manutencao-social\.jpg/,
+    );
+    const contextual = page.getByRole("link", {
+      name: "Iniciar atendimento: Não carrega",
+      exact: true,
+    });
+    await expect(contextual).toHaveAttribute("data-wa-funnel", "required");
+    await expect(contextual).toHaveAttribute("data-wa-message", /Não carrega/);
     const cta = page.getByRole("link", {
       name: "Solicitar diagnóstico",
       exact: true,
