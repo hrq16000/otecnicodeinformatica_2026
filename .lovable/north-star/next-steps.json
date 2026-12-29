@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "run_id": "01a2c2ee-5de1-7004-b9f6-915a631029c2",
+  "refreshed_at": "2026-12-29T17:55:46.759649957Z",
+  "nudged_at": "2026-12-29T17:31:49.207Z",
+  "title": "Próximos passos: computadores funcionando de novo",
+  "period": "22 a 29 de dezembro de 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 159
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "fix-blog-loading-error",
+      "lane": "polish",
+      "title": "Corrija o erro que aparece ao abrir os artigos do blog",
+      "status": "open",
+      "why": "42 das 55 visitas aos artigos do blog tiveram um erro ao carregar a página nos últimos 7 dias.",
+      "problem": "Quem lê os artigos do blog pode não conseguir pedir atendimento",
+      "cause": "A provável causa é o erro ao carregar o artigo: o botão de pedir atendimento pelo WhatsApp espera a página terminar de carregar e pode não abrir.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Chamados marcados como atendidos a cada semana",
+        "window_days": 14
+      },
+      "cta": "Corrigir erro no blog",
+      "change": "Faça os artigos do blog carregarem sem erro, para o botão do WhatsApp abrir o pedido no 1º toque.",
+      "message": "Quero corrigir o erro que aparece ao abrir os artigos do blog: 42 das 55 visitas aos artigos tiveram esse erro na última semana, e o botão de pedir atendimento pode não abrir por causa dele. Passo fix-blog-loading-error em .lovable/north-star/next-steps.json.",
+      "context": "Visitas de 2026-12-22 a 2026-12-29 (159 visitas, 1 automatizada fora da conta): 'Minified React error #418' (HTML do servidor diferente do renderizado no navegador) em 42 de 55 visitas a páginas /blog/*; nenhuma ocorrência fora do blog. Os botões de pedido no cabeçalho e no rodapé (EditorialFunnelButton, atributo data-wa-editorial-ready) e o script de fila pré-hidratação em src/routes/__root.tsx dependem de a página terminar de hidratar; confirmar no código se o erro deixa o botão sem abrir o pedido. Achado menor: 1 visita com 'TypeError: Cannot destructure property installLeadTapTracking of undefined' (import dinâmico em src/lib/clientInit.ts). Nenhum marco do app (project.whatsapp_opened etc.) registrado nas 3 últimas semanas. Conferir com o build de produção e testar 3 artigos no celular depois."
+    },
+    {
+      "id": "google-business-profile",
+      "lane": "reach",
+      "title": "Crie o Perfil da Empresa no Google para Curitiba",
+      "status": "open",
+      "why": "Só 3 das 159 visitas dos últimos 7 dias vieram do Google.",
+      "problem": "Quem procura técnico no Google Maps em Curitiba não acha a empresa",
+      "cause": "A empresa não aparece no Google Maps, onde os concorrentes mostram centenas de avaliações, então quem busca técnico perto de casa chama outro.",
+      "kind": "change",
+      "source": "connector-picks",
+      "connector": "google_business_profile",
+      "target": {
+        "metric": "Chamados marcados como atendidos a cada semana",
+        "window_days": 30
+      },
+      "cta": "Conectar Perfil no Google",
+      "change": "Crie e verifique o perfil como empresa que atende por área em Curitiba, com horários e o site.",
+      "message": "Conecte o Perfil da Empresa no Google para gerenciar a localização da assistência, verificar o perfil, atualizar horários e responder avaliações. Só 3 das 159 visitas da última semana vieram do Google e a empresa não aparece no Maps. Passo google-business-profile em .lovable/north-star/next-steps.json.",
+      "journey_step": "Chegou ao site",
+      "context": "Plano de marketing (2026-11-16), ação 1 ainda 'to do': criar o perfil como empresa de área de atendimento em Curitiba e corrigir um perfil antigo errado ligado ao domínio; concorrentes têm de 239 a 612 avaliações. Memória do projeto: sem balcão nem endereço público, atendimento em campo; contato só pelo WhatsApp, sem número visível. Nunca inventar avaliações. Ação 6 do plano (Search Console) já está conectada."
+    },
+    {
+      "id": "deep-security-scan",
+      "lane": "launch",
+      "title": "Faça uma verificação de segurança completa",
+      "status": "open",
+      "problem": "O site nunca passou por uma verificação de segurança completa",
+      "cause": "O site guarda os pedidos de atendimento dos visitantes e tem uma área de administração, e nenhuma verificação completa foi feita até hoje.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Rodar verificação",
+      "change": "Rode a verificação completa de segurança e corrija o que ela apontar, para proteger os pedidos.",
+      "message": "Quero rodar uma verificação de segurança completa no site, que guarda os pedidos de atendimento e nunca foi verificado. Passo deep-security-scan em .lovable/north-star/next-steps.json.",
+      "context": "Fatos do projeto em 2026-12-29: última verificação de segurança completa: nunca. O app grava os pedidos do formulário de atendimento e tem painel de administração com login."
+    }
+  ]
+}
