@@ -229,6 +229,21 @@ test.describe("PROJECTT security campaign", () => {
 
   test("a failed funnel chunk keeps the campaign available, including the recovery action", async ({ page }) => {
     let aborted = 0;
+    const preloadEvents: Array<{ message: string; prevented: boolean }> = [];
+    // Observe real browser-generated Vite payload and cancellation result,
+    // independently of implementation and before the root is registered.
+    await page.exposeFunction("recordProjecttPreloadFailure", (message: string, prevented: boolean) => {
+      preloadEvents.push({ message, prevented });
+    });
+    await page.addInitScript(() => {
+      window.addEventListener("vite:preloadError", event => {
+        const payload = (event as Event & { payload?: unknown }).payload;
+        const message = payload instanceof Error ? payload.message : String(payload);
+        setTimeout(() => {
+          void (window as unknown as { recordProjecttPreloadFailure: (message: string, prevented: boolean) => Promise<void> }).recordProjecttPreloadFailure(message, event.defaultPrevented);
+        }, 0);
+      });
+    });
     await page.route(/\/(?:assets\/ProjecttFunnel-[^/]+\.js|src\/components\/ProjecttFunnel\.tsx)(?:\?.*)?$/, (route) => {
       aborted += 1;
       return route.abort();
@@ -242,6 +257,9 @@ test.describe("PROJECTT security campaign", () => {
     await opener.evaluate((element: HTMLAnchorElement) => element.click());
     const notice = page.locator('[data-projectt-funnel-notice="1"]');
     await expect.poll(() => aborted).toBeGreaterThan(0);
+    await expect.poll(() => preloadEvents.some(event =>
+      /\/assets\/ProjecttFunnel-[^/\s]+\.js(?:\?|$)|\/src\/components\/ProjecttFunnel\.tsx(?:\?|$)/.test(event.message) && !event.prevented,
+    )).toBe(true);
     await expect(notice.getByRole("alert")).toContainText("Nenhuma solicitação foi enviada");
     await expect(notice.getByRole("button", { name: "Recarregar página" })).toBeVisible();
     await expect(page.locator("#projectt-campaign h1")).toBeVisible();

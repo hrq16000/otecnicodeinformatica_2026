@@ -83,6 +83,13 @@ Como a rota é deliberadamente `noindex`, não se aplica a ela a pontuação agr
 - Falha mobile: clique real em Fechar aviso foi interceptado repetidamente pelo banner de consentimento. O aviso agora respeita a variável canônica `--consent-banner-h` e safe-area, com altura máxima/scroll; não oculta, aceita nem altera consentimento.
 - Testes: prova unitária de ordenação capture/root e escopo; E2E confirma abort efetivo, documento original/UTM preservados, cookie visível e sem sobreposição, cancelamento sem reabrir e import compartilhado, SSR sem JS com CTA e canal oficial. Preservados os oito CTAs, funil, fluxo de revisão, UTMs, conteúdos, política e roteamento. CI do novo HEAD pendente; nenhuma solicitação comercial enviada, sem merge/publicação.
 
+### Homologação R3 — contrato explícito no recovery raiz
+
+- [E2E R2](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/53024699477/job/164187838430), HEAD `cb385951fb22dfb2979d07ec825e38bc0d4fffb4`: 250 aprovados, 4 pulados e 2 falhas desktop/mobile no abort real (aviso ausente). Cenários de consentimento e SSR sem JS passaram. Build gerou `ProjecttFunnel-vwJLFePN.js`.
+- Reprodução isolada em Chromium Playwright: import nativo de `/assets/ProjecttFunnel-vwJLFePN.js` abortado por interceptação de rede, evento criado conforme helper Vite 8.3.8. Payload real: `Failed to fetch dynamically imported module: http://example.test/assets/ProjecttFunnel-vwJLFePN.js`. Ordem observada no alvo window: listener global registrado primeiro, depois listener capture registrado depois. O teste jsdom R2 não refletiu a ordenação real. 
+- Agora o listener raiz consulta diretamente o contrato de propriedade enquanto o import PROJECTT está pendente. Apenas falha inequivocamente identificada pelo URL desse módulo é delegada; não cancela a rejeição nativa. Outros casos (inclusive após liberação) conservam o recovery anterior, sem alterações nos demais listeners ou outros imports. A liberação é idempotente.
+- O E2E mantém a falha de rede real e comprova payload observado, evento não cancelado, documento original, foco, aviso e recarga explícita. CI R3 pendente; sem merge, publicação, envio ou alteração comercial.
+
 ## Estado de publicação
 
 A implementação original foi integrada à `main` pela PR #746. A descoberta interna descrita acima é entregue em uma PR de continuidade. A integração de código não comprova publicação: a URL pública e o SHA efetivamente servido precisam ser confirmados separadamente.

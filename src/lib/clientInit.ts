@@ -1,3 +1,4 @@
+import { isLocallyOwnedProjecttPreloadError } from "../pages/projectt/preloadScope";
 import pwaRegisterUrl from "../../assets/js/pwa-register.js?url&no-inline";
 import tokensUrl from "../a11y/design-tokens.css?url";
 import accessibilityUrl from "../a11y/accessibility.css?url";
@@ -118,6 +119,9 @@ export function runClientInit() {
     try { sessionStorage.removeItem(RELOAD_KEY); } catch { /* noop */ }
   });
   window.addEventListener("vite:preloadError", (e: Event) => {
+    // A pending optional PROJECTT import intentionally handles its own rejection.
+    // Check ownership here, not in a second listener on the same event target.
+    if (isLocallyOwnedProjecttPreloadError(e)) return;
     e.preventDefault?.();
     handleChunkError("Failed to fetch dynamically imported module");
   });

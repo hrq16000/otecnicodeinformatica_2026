@@ -4,7 +4,7 @@ import { PageSEO } from "@/components/PageSEO";
 import { useOverlayObstructed } from "@/components/ConsentBanner";
 import brandConfig from "@/lib/config/brand";
 import campaignMarkup from "./projectt/markup.html?raw";
-import { claimProjecttFunnelPreloadError } from "./projectt/preloadScope";
+import { beginProjecttFunnelPreload } from "./projectt/preloadScope";
 
 type FunnelIntent = { location: string; message: string };
 type ProjecttFunnelComponent = typeof import("@/components/ProjecttFunnel").ProjecttFunnel;
@@ -15,19 +15,16 @@ let pendingProjecttFunnel: Promise<ProjecttFunnelComponent> | undefined;
 function loadProjecttFunnel() {
   if (pendingProjecttFunnel) return pendingProjecttFunnel;
 
-  // Vite dispatches this event before rejecting a failed dynamic import.
-  // The root app normally takes ownership and reloads stale chunks. This
-  // optional, recoverable module has its own notice; claim only its exact
-  // URL while it is in flight. Other preload failures still reach the root
-  // recovery handler. Don't preventDefault: Vite must reject the promise.
-  window.addEventListener("vite:preloadError", claimProjecttFunnelPreloadError, true);
+  // The root handler delegates this exact optional chunk while in flight.
+  // Vite must reject normally so the local notice can recover without reload.
+  const release = beginProjecttFunnelPreload();
   pendingProjecttFunnel = import("@/components/ProjecttFunnel")
     .then(({ ProjecttFunnel }) => ProjecttFunnel)
     .catch((error: unknown) => {
       pendingProjecttFunnel = undefined;
       throw error;
     })
-    .finally(() => window.removeEventListener("vite:preloadError", claimProjecttFunnelPreloadError, true));
+    .finally(release);
   return pendingProjecttFunnel;
 }
 const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
