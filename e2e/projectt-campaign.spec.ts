@@ -179,6 +179,114 @@ test.describe("PROJECTT security campaign", () => {
     }
   });
 
+  test("prewarms only on CTA intent and allows cancel during a slow module download", async ({ page }) => {
+    const chunk = /\/(?:assets\/ProjecttFunnel-[^/]+\.js|src\/components\/ProjecttFunnel\.tsx)(?:\?.*)?$/;
+    let requestCount = 0;
+    let release!: () => void;
+    const slowDownload = new Promise<void>((resolve) => { release = resolve; });
+    await page.route(chunk, async (route) => {
+      ++requestCount;
+      await slowDownload;
+      await route.continue();
+    });
+    try {
+      await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("#projectt-campaign.js")).toBeAttached();
+      expect(requestCount).toBe(0);
+      const opener = page.locator('a[data-cta-location="hero"][data-projectt-open="true"]');
+      await opener.focus();
+      await expect.poll(() => requestCount).toBe(1);
+      await expect(page.locator('[data-projectt-funnel="1"]')).toHaveCount(0);
+      await opener.press("Enter");
+      const notice = page.locator('[data-projectt-funnel-notice="1"]');
+      await expect(notice.getByRole("status")).toContainText("Preparando sua avaliação");
+      // A fresh visitor has not made a consent decision. The pending notice
+      // remains operable above the non-modal consent banner without hiding it.
+      const cookies = page.getByRole("dialog", { name: "Aviso de privacidade e cookies" });
+      await expect(cookies).toBeVisible();
+      await expect.poll(async () => {
+        const [noticeBox, cookieBox] = await Promise.all([notice.boundingBox(), cookies.boundingBox()]);
+        return Boolean(noticeBox && cookieBox && noticeBox.y + noticeBox.height <= cookieBox.y);
+      }).toBe(true);
+      await notice.getByRole("button", { name: "Fechar aviso" }).click();
+      await expect(cookies).toBeVisible();
+      await expect(notice).toHaveCount(0);
+      await expect(opener).toBeFocused();
+      const response = page.waitForResponse(chunk);
+      release();
+      expect((await response).ok()).toBe(true);
+      await expect(page.locator('[data-projectt-funnel="1"]')).toHaveCount(0);
+      await opener.press("Enter");
+      const dialog = page.locator('[data-projectt-funnel="1"]');
+      await expect(dialog.getByRole("heading", { name: "Qual é o seu empreendimento?" })).toBeVisible();
+      expect(requestCount).toBe(1);
+      await expect(page).toHaveURL(/\/seguranca-eletronica\?utm_source=qa&utm_medium=qa$/);
+      await dialog.getByRole("button", { name: "Fechar solicitação" }).click();
+    } finally {
+      release();
+    }
+  });
+
+  test("a failed funnel chunk keeps the campaign available, including the recovery action", async ({ page }) => {
+    let aborted = 0;
+    const preloadEvents: Array<{ message: string; prevented: boolean }> = [];
+    // Observe real browser-generated Vite payload and cancellation result,
+    // independently of implementation and before the root is registered.
+    await page.exposeFunction("recordProjecttPreloadFailure", (message: string, prevented: boolean) => {
+      preloadEvents.push({ message, prevented });
+    });
+    await page.addInitScript(() => {
+      window.addEventListener("vite:preloadError", event => {
+        const payload = (event as Event & { payload?: unknown }).payload;
+        const message = payload instanceof Error ? payload.message : String(payload);
+        setTimeout(() => {
+          void (window as unknown as { recordProjecttPreloadFailure: (message: string, prevented: boolean) => Promise<void> }).recordProjecttPreloadFailure(message, event.defaultPrevented);
+        }, 0);
+      });
+    });
+    await page.route(/\/(?:assets\/ProjecttFunnel-[^/]+\.js|src\/components\/ProjecttFunnel\.tsx)(?:\?.*)?$/, (route) => {
+      aborted += 1;
+      return route.abort();
+    });
+    await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#projectt-campaign.js")).toBeAttached();
+    // Wait for the global client initialization signal as well as the route.
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "1");
+    const documentOrigin = await page.evaluate(() => performance.timeOrigin);
+    const opener = page.locator('a[data-cta-location="hero"][data-projectt-open="true"]');
+    await opener.evaluate((element: HTMLAnchorElement) => element.click());
+    const notice = page.locator('[data-projectt-funnel-notice="1"]');
+    await expect.poll(() => aborted).toBeGreaterThan(0);
+    await expect.poll(() => preloadEvents.some(event =>
+      /\/assets\/ProjecttFunnel-[^/\s]+\.js(?:\?|$)|\/src\/components\/ProjecttFunnel\.tsx(?:\?|$)/.test(event.message) && !event.prevented,
+    )).toBe(true);
+    await expect(notice.getByRole("alert")).toContainText("Nenhuma solicitação foi enviada");
+    await expect(notice.getByRole("button", { name: "Recarregar página" })).toBeVisible();
+    await expect(page.locator("#projectt-campaign h1")).toBeVisible();
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
+    await notice.getByRole("button", { name: "Fechar aviso" }).click();
+    await expect(notice).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    await expect(page.locator('[data-projectt-funnel="1"]')).toHaveCount(0);
+    await expect(page).toHaveURL(/\/seguranca-eletronica\?utm_source=qa&utm_medium=qa$/);
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
+  });
+
+  test.describe("SSR without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+    test("preserves the native CTA and official no-JavaScript support link", async ({ page }) => {
+      await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("#projectt-campaign h1")).toBeVisible();
+      const fallback = page.getByRole("link", { name: "canal oficial de atendimento" });
+      await expect(fallback).toBeVisible();
+      await expect(fallback).toHaveAttribute("href", "/contato");
+      const opener = page.locator('a[data-cta-location="hero"][data-projectt-open="true"]');
+      await expect(opener).toHaveAttribute("href", "#avaliacao");
+      await expect(page.locator("#avaliacao")).toBeAttached();
+      await expect(page.locator('[data-projectt-funnel-notice="1"], [data-projectt-funnel="1"]')).toHaveCount(0);
+    });
+  });
+
   test("keeps reveal content visible when reduced motion is requested", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/seguranca-eletronica?utm_source=qa&utm_medium=qa", { waitUntil: "domcontentloaded" });

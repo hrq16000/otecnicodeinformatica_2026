@@ -67,6 +67,29 @@ Como a rota é deliberadamente `noindex`, não se aplica a ela a pontuação agr
 - `src/lib/funnel/triageMachine.test.ts`: campos PROJECTT, validação contextual, termos, resumo e mensagem sem preços de suporte.
 - Quality CI, TypeScript, Vitest, E2E, Lighthouse, budgets e segurança permanecem gates obrigatórios antes da integração.
 
+## Continuidade — abertura resiliente do funil (31/12/2026)
+
+- Diagnóstico do código: o download do componente só começava na ativação do CTA e o overlay de Suspense bloqueava a página enquanto carregava, sem saída no caso de falha de chunk.
+- Candidata: antecipação limitada ao foco/ponteiro sobre um dos oito CTAs; a mesma promessa é reutilizada no clique, sem abrir a avaliação, registrar dados ou alterar a atribuição. Download não é iniciado automaticamente na entrada.
+- Durante carregamento lento, aviso não bloqueante pode ser fechado; a resolução tardia não abre a avaliação cancelada. Falha de chunk informa que nada foi enviado e oferece recarga preservando a URL. Ao fechar o aviso ou a avaliação, foco retorna ao CTA original.
+- Testes Playwright com download suspenso e abortado (UTMs QA): verificar prewarm por intenção, cancelamento, reutilização, tratamento de falha, foco e abertura normal. Não realizar registro comercial ou WhatsApp.
+- Escopo exclusivo PROJECTT: sem mudança de marca, oferta, CFTV, preço, rota, noindex, mídia, integrações, infraestrutura ou campanha de anúncios. Verificação do domínio público anterior à candidata confirmou a landing existente; performance e comportamento da candidata dependem dos gates CI/preview. Nenhuma publicação inferida.
+- F-S2 CFTV segue isolada na PR #773: requer confirmação comercial e homologação dos gates. F-S1 #765 já integrada.
+
+### Homologação R2 — recuperação local e convivência com o consentimento
+
+- Base integrada `f4171db85be359e20defe2a807fcb1c543f060e5`, candidata inicial conciliada `2c5235b6d639fde2694bb76e5ca0842ac1e1d47f`. [E2E funcional](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/53021679754/job/164177447115): 247 aprovados, 4 pulados, 3 falhas dos novos cenários, em desktop e mobile.
+- Falha de chunk: o import dinâmico emite `vite:preloadError`; o recovery global de chunks recusava a falha e recarregava a rota antes da rejeição local, confirmado pelo log de navegação. A rota reivindica em capture somente erro com URL de seu próprio módulo PROJECTT durante o import; não chama `preventDefault` e mantém a rejeição para o aviso local. Listener removido ao finalizar import. Eventos de outros módulos, sem identificação inequívoca ou fora dessa janela continuam sob o recovery global.
+- Falha mobile: clique real em Fechar aviso foi interceptado repetidamente pelo banner de consentimento. O aviso agora respeita a variável canônica `--consent-banner-h` e safe-area, com altura máxima/scroll; não oculta, aceita nem altera consentimento.
+- Testes: prova unitária de ordenação capture/root e escopo; E2E confirma abort efetivo, documento original/UTM preservados, cookie visível e sem sobreposição, cancelamento sem reabrir e import compartilhado, SSR sem JS com CTA e canal oficial. Preservados os oito CTAs, funil, fluxo de revisão, UTMs, conteúdos, política e roteamento. CI do novo HEAD pendente; nenhuma solicitação comercial enviada, sem merge/publicação.
+
+### Homologação R3 — contrato explícito no recovery raiz
+
+- [E2E R2](https://github.com/hrq16000/otecnicodeinformatica_2026/actions/runs/53024699477/job/164187838430), HEAD `cb385951fb22dfb2979d07ec825e38bc0d4fffb4`: 250 aprovados, 4 pulados e 2 falhas desktop/mobile no abort real (aviso ausente). Cenários de consentimento e SSR sem JS passaram. Build gerou `ProjecttFunnel-vwJLFePN.js`.
+- Reprodução isolada em Chromium Playwright: import nativo de `/assets/ProjecttFunnel-vwJLFePN.js` abortado por interceptação de rede, evento criado conforme helper Vite 8.3.8. Payload real: `Failed to fetch dynamically imported module: http://example.test/assets/ProjecttFunnel-vwJLFePN.js`. Ordem observada no alvo window: listener global registrado primeiro, depois listener capture registrado depois. O teste jsdom R2 não refletiu a ordenação real. 
+- Agora o listener raiz consulta diretamente o contrato de propriedade enquanto o import PROJECTT está pendente. Apenas falha inequivocamente identificada pelo URL desse módulo é delegada; não cancela a rejeição nativa. Outros casos (inclusive após liberação) conservam o recovery anterior, sem alterações nos demais listeners ou outros imports. A liberação é idempotente.
+- O E2E mantém a falha de rede real e comprova payload observado, evento não cancelado, documento original, foco, aviso e recarga explícita. CI R3 pendente; sem merge, publicação, envio ou alteração comercial.
+
 ## Estado de publicação
 
 A implementação original foi integrada à `main` pela PR #746. A descoberta interna descrita acima é entregue em uma PR de continuidade. A integração de código não comprova publicação: a URL pública e o SHA efetivamente servido precisam ser confirmados separadamente.
