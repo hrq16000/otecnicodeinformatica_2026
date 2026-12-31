@@ -67,6 +67,15 @@ Como a rota é deliberadamente `noindex`, não se aplica a ela a pontuação agr
 - `src/lib/funnel/triageMachine.test.ts`: campos PROJECTT, validação contextual, termos, resumo e mensagem sem preços de suporte.
 - Quality CI, TypeScript, Vitest, E2E, Lighthouse, budgets e segurança permanecem gates obrigatórios antes da integração.
 
+## Continuidade — abertura resiliente do funil (31/12/2026)
+
+- Diagnóstico do código: o download do componente só começava na ativação do CTA e o overlay de Suspense bloqueava a página enquanto carregava, sem saída no caso de falha de chunk.
+- Candidata: antecipação limitada ao foco/ponteiro sobre um dos oito CTAs; a mesma promessa é reutilizada no clique, sem abrir a avaliação, registrar dados ou alterar a atribuição. Download não é iniciado automaticamente na entrada.
+- Durante carregamento lento, aviso não bloqueante pode ser fechado; a resolução tardia não abre a avaliação cancelada. Falha de chunk informa que nada foi enviado e oferece recarga preservando a URL. Ao fechar o aviso ou a avaliação, foco retorna ao CTA original.
+- Testes Playwright com download suspenso e abortado (UTMs QA): verificar prewarm por intenção, cancelamento, reutilização, tratamento de falha, foco e abertura normal. Não realizar registro comercial ou WhatsApp.
+- Escopo exclusivo PROJECTT: sem mudança de marca, oferta, CFTV, preço, rota, noindex, mídia, integrações, infraestrutura ou campanha de anúncios. Verificação do domínio público anterior à candidata confirmou a landing existente; performance e comportamento da candidata dependem dos gates CI/preview. Nenhuma publicação inferida.
+- F-S2 CFTV segue isolada na PR #773: requer confirmação comercial e homologação dos gates. F-S1 #765 já integrada.
+
 ## Estado de publicação
 
 A implementação original foi integrada à `main` pela PR #746. A descoberta interna descrita acima é entregue em uma PR de continuidade. A integração de código não comprova publicação: a URL pública e o SHA efetivamente servido precisam ser confirmados separadamente.

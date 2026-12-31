@@ -1,14 +1,24 @@
 import cinematicCss from "./projectt/cinematic.css?inline";
-import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { PageSEO } from "@/components/PageSEO";
 import { useOverlayObstructed } from "@/components/ConsentBanner";
 import brandConfig from "@/lib/config/brand";
 import campaignMarkup from "./projectt/markup.html?raw";
 
 type FunnelIntent = { location: string; message: string };
-const DeferredProjecttFunnel = lazy(() =>
-  import("@/components/ProjecttFunnel").then(({ ProjecttFunnel }) => ({ default: ProjecttFunnel })),
-);
+type ProjecttFunnelComponent = typeof import("@/components/ProjecttFunnel").ProjecttFunnel;
+let pendingProjecttFunnel: Promise<ProjecttFunnelComponent> | undefined;
+
+// No eager client download: only explicit intent or a CTA activation starts it.
+// Reuse a prewarm already in flight, but don't retain a rejected promise.
+function loadProjecttFunnel() {
+  return pendingProjecttFunnel ??= import("@/components/ProjecttFunnel")
+    .then(({ ProjecttFunnel }) => ProjecttFunnel)
+    .catch((error: unknown) => {
+      pendingProjecttFunnel = undefined;
+      throw error;
+    });
+}
 const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
 const campaignMarkupWithBrand = campaignMarkup
   // Include the opening button styles in the first SSR paint, before hydration.
@@ -27,11 +37,33 @@ const ALLOWED_LOCATIONS = new Set(["header", "hero", "service_residents", "servi
 export default function ProjecttSecurityCampaign() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [funnelIntent, setFunnelIntent] = useState<FunnelIntent | null>(null);
-  const [funnelMounted, setFunnelMounted] = useState(false);
+  const [Funnel, setFunnel] = useState<ProjecttFunnelComponent | null>(null);
+  const [funnelLoadFailed, setFunnelLoadFailed] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
   const blocked = useOverlayObstructed();
   const blockedRef = useRef(blocked);
   blockedRef.current = blocked || Boolean(funnelIntent);
+
+  const closeFunnel = useCallback(() => {
+    const opener = openerRef.current;
+    openerRef.current = null;
+    setFunnelIntent(null);
+    setFunnelLoadFailed(false);
+    window.requestAnimationFrame(() => opener?.focus({ preventScroll: true }));
+  }, []);
+
+  // The visitor may cancel while downloading. A late resolution must never
+  // reopen the evaluation dialog or start a lead submission.
+  useEffect(() => {
+    if (!funnelIntent || Funnel) return;
+    let active = true;
+    setFunnelLoadFailed(false);
+    void loadProjecttFunnel().then(
+      (component) => { if (active) setFunnel(() => component); },
+      () => { if (active) setFunnelLoadFailed(true); },
+    );
+    return () => { active = false; };
+  }, [funnelIntent, Funnel]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -230,7 +262,6 @@ export default function ProjecttSecurityCampaign() {
         event.stopPropagation();
         openerRef.current = cta;
         const location = ALLOWED_LOCATIONS.has(cta.dataset.ctaLocation || "") ? cta.dataset.ctaLocation! : "other";
-        setFunnelMounted(true);
         setFunnelIntent({ location, message: (cta.dataset.waMessage || DEFAULT_MESSAGE).trim().slice(0, 500) });
         return;
       }
@@ -275,6 +306,15 @@ export default function ProjecttSecurityCampaign() {
       tabs[next]?.focus();
       if (tabs[next]) activateTab(tabs[next]);
     };
+    const prewarm = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest('a[data-projectt-open="true"]')) return;
+      // Prefetch errors during pointer/focus intent are silent; an explicit
+      // activation owns the visible error state. Don't submit or track a lead.
+      void loadProjecttFunnel().catch(() => undefined);
+    };
+    root.addEventListener("pointerover", prewarm, { passive: true, signal });
+    root.addEventListener("focusin", prewarm, { signal });
     root.addEventListener("click", onClick, { signal });
     root.addEventListener("keydown", onKeyDown, { signal });
     const stage = root.querySelector<HTMLElement>(".stage");
@@ -365,7 +405,6 @@ export default function ProjecttSecurityCampaign() {
     event.stopPropagation();
     openerRef.current = cta;
     const location = ALLOWED_LOCATIONS.has(cta.dataset.ctaLocation || "") ? cta.dataset.ctaLocation! : "other";
-    setFunnelMounted(true);
     setFunnelIntent({ location, message: (cta.dataset.waMessage || DEFAULT_MESSAGE).trim().slice(0, 500) });
   };
 
@@ -377,15 +416,22 @@ export default function ProjecttSecurityCampaign() {
         ogImage="https://otecnicodeinformatica.com.br/campaigns/projectt/assets/projectt-social.png" />
       <div id="projectt-campaign" ref={rootRef} data-projectt-campaign="true" onClickCapture={handleCampaignCtaCapture}
         dangerouslySetInnerHTML={campaignHtml} />
-      {funnelMounted && (
-        <Suspense fallback={<div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/70 p-4"><p role="status" className="rounded-xl bg-[#081426] px-5 py-4 text-sm text-white">Preparando sua avaliação…</p></div>}>
-          <DeferredProjecttFunnel intent={funnelIntent} onClose={() => {
-          const opener = openerRef.current;
-          openerRef.current = null;
-          setFunnelIntent(null);
-          window.requestAnimationFrame(() => opener?.focus({ preventScroll: true }));
-        }} />
-        </Suspense>
+      {Funnel && <Funnel intent={funnelIntent} onClose={closeFunnel} />}
+      {funnelIntent && !Funnel && (
+        <aside data-projectt-funnel-notice="1" aria-label="Carregamento da avaliação"
+          className="fixed bottom-4 left-4 right-4 z-[130] rounded-xl border border-slate-600 bg-[#081426] p-4 text-sm text-white shadow-2xl sm:left-auto sm:max-w-sm">
+          <p role={funnelLoadFailed ? "alert" : "status"}>{funnelLoadFailed
+            ? "Não foi possível abrir a avaliação. Nenhuma solicitação foi enviada."
+            : "Preparando sua avaliação…"}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {funnelLoadFailed && (
+              <button type="button" className="min-h-11 rounded-md bg-white px-3 text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                onClick={() => window.location.reload()}>Recarregar página</button>
+            )}
+            <button type="button" className="min-h-11 rounded-md border border-slate-400 px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              onClick={closeFunnel}>Fechar aviso</button>
+          </div>
+        </aside>
       )}
     </>
   );
