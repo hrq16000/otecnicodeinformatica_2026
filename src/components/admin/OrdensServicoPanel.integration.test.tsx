@@ -226,7 +226,8 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     fireEvent.click(screen.getByRole("button",{name:"Salvar previsão de conclusão"}));
     await waitFor(()=>expect(receipts).toHaveLength(1));
     expect(appliedTokens).toEqual([initial.updated_at]);
-    expect(row).toMatchObject({previsao_conclusao:"2027-01-02",valor_cobrado:200,custo_real:50});
+    expect(row).toMatchObject({previsao_conclusao:new Date("2027-01-02T12:00:00").toISOString(),valor_cobrado:200,custo_real:50});
+    expect((deadline as HTMLInputElement).value).toBe("2027-01-02");
     expect(updatePatches).toHaveLength(1);
     expect(updatePatches[0]).not.toHaveProperty("valor_cobrado");
     expect(updatePatches[0]).not.toHaveProperty("custo_real");
