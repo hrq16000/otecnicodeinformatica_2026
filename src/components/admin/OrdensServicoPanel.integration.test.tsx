@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { act, render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { act, render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import { webcrypto, randomUUID } from "node:crypto";
 import type { ReactNode } from "react";
 
@@ -127,7 +127,7 @@ beforeEach(() => {
   mocks.from.mockReset().mockImplementation(mockTable);
   mocks.rpc.mockReset().mockResolvedValue({ data: true, error: null });
 });
-afterEach(()=>{cleanup();vi.unstubAllGlobals()});
+afterEach(()=>{cleanup();vi.unstubAllGlobals();vi.restoreAllMocks()});
 
 describe("recibo persistido da ordem administrativa (sem rede)", () => {
   it("concilia custo e valor com rascunho, autorização e recibos CAS, sem autosave",async()=>{
@@ -187,12 +187,15 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     expect(screen.queryByText("OS-QA-SINTETICA")).toBeNull();
   });
   it("preserva a operação antiga quando uma mutação financeira recebe erro definitivo, sem repetir a escrita",async()=>{
+    // The fixture dates are historical. Pin the panel's 30-day clock inside
+    // that period without faking timers or weakening the date-window filter.
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-01T12:00:00Z"));
     row={...row,valor_cobrado:200,custo_real:50,neighborhood_slug:"Batel"};
     financialWriteError={code:"PGRST204",message:"Could not find the custo_real column"};
     render(<OrdensServicoPanel />);
     await screen.findByText("OS-QA-SINTETICA");
     fireEvent.click(screen.getByRole("button",{name:"Por bairro"}));
-    expect(screen.getByRole("cell",{name:"Batel"})).toBeTruthy();
+    expect(within(screen.getByRole("region",{name:"Custo e lucro"})).getByRole("cell",{name:"Batel"})).toBeTruthy();
     const cost=screen.getByLabelText("Custo real (R$)");
     fireEvent.change(cost,{target:{value:"75"}});
     fireEvent.click(screen.getByRole("button",{name:"Salvar custo real (r$)"}));
@@ -206,6 +209,27 @@ describe("recibo persistido da ordem administrativa (sem rede)", () => {
     await waitFor(()=>expect(receipts).toHaveLength(1));
     expect(updatePatches).toHaveLength(2);
     expect(selectedFields.map(c=>c.includes("valor_cobrado"))).toEqual([true,false]);
+  });
+  it("exclui OS antigas das métricas de 30 dias sem impedir operações autorizadas",async()=>{
+    // The same November fixture is outside the default window at year end.
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-31T12:00:00Z"));
+    row={...row,valor_cobrado:200,custo_real:50,neighborhood_slug:"Batel"};
+    render(<OrdensServicoPanel />);
+    await screen.findByText("OS-QA-SINTETICA");
+    const financial=within(screen.getByRole("region",{name:"Custo e lucro"}));
+    fireEvent.click(financial.getByRole("button",{name:"Por bairro"}));
+    expect(financial.queryByRole("cell",{name:"Batel"})).toBeNull();
+    expect(financial.getByText(/0 de 0 ordem\(ns\) criadas no período/)).toBeTruthy();
+    expect(financial.getByText("Nenhuma ordem com custo e valor registrados ainda.")).toBeTruthy();
+    const deadline=screen.getByLabelText("Previsão de conclusão");
+    fireEvent.change(deadline,{target:{value:"2027-01-02"}});
+    fireEvent.click(screen.getByRole("button",{name:"Salvar previsão de conclusão"}));
+    await waitFor(()=>expect(receipts).toHaveLength(1));
+    expect(appliedTokens).toEqual([initial.updated_at]);
+    expect(row).toMatchObject({previsao_conclusao:"2027-01-02",valor_cobrado:200,custo_real:50});
+    expect(updatePatches).toHaveLength(1);
+    expect(updatePatches[0]).not.toHaveProperty("valor_cobrado");
+    expect(updatePatches[0]).not.toHaveProperty("custo_real");
   });
   it("não libera dados parciais nem esconde negativa do fallback",async()=>{
     delete row.custo_real;
