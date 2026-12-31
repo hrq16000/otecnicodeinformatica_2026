@@ -4,6 +4,7 @@ import { PageSEO } from "@/components/PageSEO";
 import { useOverlayObstructed } from "@/components/ConsentBanner";
 import brandConfig from "@/lib/config/brand";
 import campaignMarkup from "./projectt/markup.html?raw";
+import { claimProjecttFunnelPreloadError } from "./projectt/preloadScope";
 
 type FunnelIntent = { location: string; message: string };
 type ProjecttFunnelComponent = typeof import("@/components/ProjecttFunnel").ProjecttFunnel;
@@ -12,12 +13,22 @@ let pendingProjecttFunnel: Promise<ProjecttFunnelComponent> | undefined;
 // No eager client download: only explicit intent or a CTA activation starts it.
 // Reuse a prewarm already in flight, but don't retain a rejected promise.
 function loadProjecttFunnel() {
-  return pendingProjecttFunnel ??= import("@/components/ProjecttFunnel")
+  if (pendingProjecttFunnel) return pendingProjecttFunnel;
+
+  // Vite dispatches this event before rejecting a failed dynamic import.
+  // The root app normally takes ownership and reloads stale chunks. This
+  // optional, recoverable module has its own notice; claim only its exact
+  // URL while it is in flight. Other preload failures still reach the root
+  // recovery handler. Don't preventDefault: Vite must reject the promise.
+  window.addEventListener("vite:preloadError", claimProjecttFunnelPreloadError, true);
+  pendingProjecttFunnel = import("@/components/ProjecttFunnel")
     .then(({ ProjecttFunnel }) => ProjecttFunnel)
     .catch((error: unknown) => {
       pendingProjecttFunnel = undefined;
       throw error;
-    });
+    })
+    .finally(() => window.removeEventListener("vite:preloadError", claimProjecttFunnelPreloadError, true));
+  return pendingProjecttFunnel;
 }
 const DEFAULT_MESSAGE = "Olá! Gostaria de solicitar uma avaliação da campanha OTI × PROJECTT — segurança eletrônica.";
 const campaignMarkupWithBrand = campaignMarkup
@@ -419,7 +430,11 @@ export default function ProjecttSecurityCampaign() {
       {Funnel && <Funnel intent={funnelIntent} onClose={closeFunnel} />}
       {funnelIntent && !Funnel && (
         <aside data-projectt-funnel-notice="1" aria-label="Carregamento da avaliação"
-          className="fixed bottom-4 left-4 right-4 z-[130] rounded-xl border border-slate-600 bg-[#081426] p-4 text-sm text-white shadow-2xl sm:left-auto sm:max-w-sm">
+          style={{
+            bottom: "calc(1rem + var(--consent-banner-h, 0px) + env(safe-area-inset-bottom, 0px))",
+            maxHeight: "calc(100dvh - 2rem - var(--consent-banner-h, 0px) - env(safe-area-inset-bottom, 0px))",
+          }}
+          className="fixed left-4 right-4 z-[130] overflow-y-auto rounded-xl border border-slate-600 bg-[#081426] p-4 text-sm text-white shadow-2xl sm:left-auto sm:max-w-sm">
           <p role={funnelLoadFailed ? "alert" : "status"}>{funnelLoadFailed
             ? "Não foi possível abrir a avaliação. Nenhuma solicitação foi enviada."
             : "Preparando sua avaliação…"}</p>
