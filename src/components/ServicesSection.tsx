@@ -1,3 +1,4 @@
+import { kit4 } from "../../config/cftv-catalog.mjs";
 import { REGRA_SUPORTE_REMOTO, VALOR_SUPORTE_REMOTO_LABEL, TEMPO_SUPORTE_REMOTO_LABEL } from "@/lib/precosConfig";
 import { Link } from "@/lib/router-compat";
 import { useMemo } from "react";
@@ -159,8 +160,8 @@ const allServices: Service[] = [
     solution: "Kit Intelbras com instalação, cabeamento, DVR/NVR e aplicativo.",
     benefit: "Acesso remoto configurado e funcionando no seu celular.",
     link: "/cftv",
-    preco: "R$ 1.350 instalado",
-    tempo: "1 dia",
+    preco: `Kit 4 a partir de ${kit4.priceLabel}`,
+    tempo: "Prazo sob avaliação",
     waMessage: "Olá! Quero instalar câmeras de segurança (CFTV). Pode me passar o valor do atendimento?",
     details: { what: "Instalação, cabeamento, DVR/NVR e aplicativo.", bring: "Fotos do local e quantidade de pontos desejada." },
   },
