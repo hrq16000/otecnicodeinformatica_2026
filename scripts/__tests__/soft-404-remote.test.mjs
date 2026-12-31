@@ -64,7 +64,13 @@ async function exercise(broken) {
       return send(301, "", { Location: "/servicos" });
     if (broken && url.pathname === "/rota-inexistente-001")
       return send(200, "<h1>Home</h1>");
-    if (broken && url.pathname === "/wp-admin") return send(403);
+    if (
+      broken &&
+      ["/wp-admin", "/wp-login.php", "/.env", "/teste.php"].includes(
+        url.pathname,
+      )
+    )
+      return send(403);
     if (valid.has(url.pathname)) return send(200, "<h1>Rota válida</h1>");
     return send(404, notFound);
   });
@@ -111,7 +117,7 @@ test("gate aceita 301/308 próprios e salto único", async () => {
   assert.ok(report.checks > 0);
 });
 
-test("gate rejeita redirects inválidos, soft-404 e 403", async () => {
+test("gate rejeita redirects inválidos e soft-404, mas aceita bloqueio 403 de sondagem", async () => {
   const { code, report, redirects, chain } = await exercise(true);
   assert.equal(code, 1);
   assert.equal(report.status, "failed");
@@ -121,12 +127,18 @@ test("gate rejeita redirects inválidos, soft-404 e 403", async () => {
     `[alias] ${redirects[3].from} → 302`,
     `[alias] destino ${chain.to} → 301`,
     "[404] /rota-inexistente-001 → 200",
-    "[404] /wp-admin → 403",
+    "[404] /teste.php → 403",
   ];
   for (const finding of expected) {
     assert.ok(
       report.failures.some((line) => line.includes(finding)),
       finding,
+    );
+  }
+  for (const probe of ["/wp-admin", "/wp-login.php", "/.env"]) {
+    assert.ok(
+      !report.failures.some((line) => line.includes(`[404] ${probe} → 403`)),
+      `403 do WAF para ${probe} deve ser aceito como bloqueio seguro`,
     );
   }
 });
